@@ -29,6 +29,13 @@ namespace EduGallery
 
             var grab = grabbable.gameObject.AddComponent<XRGrabInteractable>();
             grab.throwOnDetach = true;
+            // The held object is moved by physics, not placed in the hand: it stops against walls
+            // and tables instead of going through them (and getting lost on the other side).
+            grab.movementType = XRBaseInteractable.MovementType.VelocityTracking;
+            // Checks collisions between frames too, so a fast hand or a throw cannot cross a thin wall.
+            grabbable.GetComponent<Rigidbody>().collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+            // Pushed against a wall for long, physics would still let it through: drop it on our side.
+            grabbable.gameObject.AddComponent<XRHoldLimit>();
             grab.enabled = grabbable.CanBeGrabbed;
             grabbable.GrabAllowedChanged += g => grab.enabled = g.CanBeGrabbed;
 
