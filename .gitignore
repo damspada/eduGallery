@@ -86,3 +86,6 @@ Desktop.ini
 
 # Unity / Mono crash dumps
 mono_crash.*
+
+# Unity temporary files
+.utmp/
