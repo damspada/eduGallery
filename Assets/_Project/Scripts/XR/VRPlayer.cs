@@ -9,6 +9,9 @@ namespace EduGallery
 
         public override Transform Head => headCamera;
 
+        // Lets the controllers grab, press and select the game objects (made for the mouse).
+        private void Start() => XRInteractionBridge.ConnectScene();
+
         public override void TeleportTo(Vector3 position, Quaternion rotation)
         {
             // Turn the rig so the player faces the wanted direction...
