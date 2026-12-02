@@ -16,6 +16,8 @@ namespace EduGallery
         public bool throwOnRelease;
         [Tooltip("Desktop only: the object points where the player looks while held (flashlight).")]
         public bool alignWithViewWhenHeld;
+        [Tooltip("Lying farther than this from its start (metres), the object goes back to its start.")]
+        public float maxDistanceFromHome = 15f;
 
         public event Action<Grabbable> Grabbed;
         public event Action<Grabbable> Released;
@@ -59,6 +61,11 @@ namespace EduGallery
         {
             // Safety net: an object that falls out of the room goes back to its start position.
             if (transform.position.y < homePosition.y + FallLimit) ReturnHome();
+            // Same if it lies somewhere too far away (thrown out of the room). Objects in a socket are
+            // kinematic and stay where they are.
+            else if (!IsHeld && !Body.isKinematic &&
+                     (transform.position - homePosition).sqrMagnitude > maxDistanceFromHome * maxDistanceFromHome)
+                ReturnHome();
         }
 
         public void NotifyGrabbed()
