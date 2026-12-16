@@ -32,6 +32,8 @@ namespace EduGallery
         [SerializeField] private float turnSensitivity = 0.4f;
         [SerializeField] private float throwSpeed = 9f;
 
+        private const float UseSeconds = 0.18f;   // length of the small "reach out" movement of a tool
+
         private CharacterController controller;
         private Grabbable held;
         private Collider[] heldColliders;
@@ -39,6 +41,8 @@ namespace EduGallery
         private float holdDistance;
         private Quaternion holdRotation;   // rotation of the held object, relative to the camera
         private Vector3 heldVelocity;
+        private Vector3 usePoint;
+        private float useUntil;
         private Highlightable hovered;
         private float pitch;
         private string currentPrompt = "";
@@ -48,6 +52,7 @@ namespace EduGallery
         private float aimedDistance;
         private IInteractable aimedInteractable;
         private SnapSocket aimedSocket;
+        private IToolTarget aimedToolTarget;
         private Vector3 aimedPoint;
 
         public override Transform Head => playerCamera.transform;
@@ -130,6 +135,7 @@ namespace EduGallery
             aimedGrabbable = null;
             aimedInteractable = null;
             aimedSocket = null;
+            aimedToolTarget = null;
             currentPrompt = "";
             if (held != null && !held.gameObject.activeInHierarchy) held = null;
 
@@ -194,6 +200,13 @@ namespace EduGallery
                     socket.ShowAim();
                     break;
                 }
+                var toolTarget = hit.collider.GetComponent<IToolTarget>();
+                if (toolTarget != null && toolTarget.PromptFor(held) != null)
+                {
+                    aimedToolTarget = toolTarget;
+                    aimedPoint = hit.point;
+                    break;
+                }
                 if (!hit.collider.isTrigger)
                 {
                     solidDistance = hit.distance;   // a wall or a table: nothing behind it counts
@@ -202,7 +215,7 @@ namespace EduGallery
             }
 
             // Aim assist: pointing next to the right place (or at the statue under it) is enough.
-            if (aimedSocket == null)
+            if (aimedSocket == null && aimedToolTarget == null)
             {
                 RaycastHit[] near = Physics.SphereCastAll(ray, socketAssistRadius, Mathf.Min(reach, solidDistance + 0.3f),
                     SightMask, QueryTriggerInteraction.Collide);
@@ -218,6 +231,7 @@ namespace EduGallery
             }
 
             if (aimedSocket != null) currentPrompt = "Click: put it here";
+            else if (aimedToolTarget != null) currentPrompt = aimedToolTarget.PromptFor(held);
             else currentPrompt = (held.throwOnRelease ? "Click: throw" : "Click: let go") +
                                  "    Wheel: closer / farther    Hold R + mouse: turn";
         }
@@ -238,6 +252,13 @@ namespace EduGallery
                 Grabbable placed = held;
                 ReleaseHeld(false);
                 socket.TryPlace(placed);
+            }
+            else if (aimedToolTarget != null)
+            {
+                // The tool reaches out to the target for a moment, then comes back to the hand.
+                usePoint = aimedPoint;
+                useUntil = Time.time + UseSeconds;
+                aimedToolTarget.UseTool(held);
             }
             else
             {
@@ -273,6 +294,7 @@ namespace EduGallery
                 ? Quaternion.identity
                 : Quaternion.Inverse(playerCamera.transform.rotation) * held.transform.rotation;
             heldVelocity = Vector3.zero;
+            useUntil = 0f;
 
             // In the hand the object is not a physical body: it cannot get stuck, shake or push the player.
             held.Body.isKinematic = true;
@@ -324,6 +346,12 @@ namespace EduGallery
             if (held == null) return;
             Transform cam = playerCamera.transform;
             Vector3 target;
+            if (Time.time < useUntil)
+            {
+                target = usePoint - cam.forward * 0.08f;
+            }
+            else
+            {
                 Vector3 offset = cam.forward * holdDistance + cam.right * (0.14f + heldRadius * 0.45f) -
                                  cam.up * (0.1f + heldRadius * 0.3f);
                 // The hand does not go through walls and tables.
@@ -336,6 +364,7 @@ namespace EduGallery
                     length = Mathf.Min(length, Mathf.Max(0.2f, hit.distance - heldRadius));
                 }
                 target = cam.position + offset.normalized * length;
+            }
 
             float blend = 1f - Mathf.Exp(-followSpeed * Time.deltaTime);
             Vector3 position = Vector3.Lerp(held.transform.position, target, blend);
