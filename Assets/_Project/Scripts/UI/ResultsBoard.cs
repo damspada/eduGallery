@@ -1,12 +1,14 @@
+using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace EduGallery
 {
-    /// <summary>The final screen: score, time and records.</summary>
+    /// <summary>The final screen: score, time, records and how each puzzle went.</summary>
     public class ResultsBoard : MonoBehaviour
     {
         public Text summaryLabel;
+        public Text detailsLabel;
         public Clickable playAgainButton;
         public Clickable quitButton;
         [Tooltip("The boards and buttons of the results: hidden until the game is finished.")]
@@ -59,6 +61,13 @@ namespace EduGallery
                 $"Artworks read: {run.artworksRead}\n" +
                 $"Best score: {save.bestScore}";
 
+            var details = new StringBuilder("How it went\n\n");
+            foreach (PuzzleRecord puzzle in run.puzzles)
+            {
+                details.AppendLine($"{puzzle.puzzleId} - {TimeFormat.Clock(puzzle.seconds)}, " +
+                                   $"{puzzle.attempts} wrong{(puzzle.hintUsed ? ", hint used" : "")}");
+            }
+            detailsLabel.text = details.ToString();
         }
     }
 }
