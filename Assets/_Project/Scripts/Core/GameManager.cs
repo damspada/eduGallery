@@ -42,9 +42,30 @@ namespace EduGallery
 
         public void StartNewGame()
         {
+            SaveSystem.ClearCheckpoint();
             ElapsedSeconds = 0f;
+            BeginAt(0);
+        }
+
+        public void ContinueGame()
+        {
+            SaveData save = SaveSystem.Load();
+            if (!save.hasCheckpoint)
+            {
+                StartNewGame();
+                return;
+            }
+            ElapsedSeconds = save.checkpointSeconds;
+            ScoreManager.Instance.SetScore(save.checkpointScore);
+            if (SessionTracker.Instance != null) SessionTracker.Instance.Restore(save.checkpointRun);
+            BeginAt(save.checkpointRoom);
+        }
+
+        private void BeginAt(int roomIndex)
+        {
             SetState(GameState.Playing);
-            EnterRoom(0, false);
+            // A new game starts where the player stands, in the lobby. A saved game starts inside its room.
+            EnterRoom(roomIndex, roomIndex > 0);
         }
 
         /// <summary>Called by the exit door when the player walks through it.</summary>
@@ -56,6 +77,11 @@ namespace EduGallery
             EnterRoom(next, false);
             bool isFinalHall = next == rooms.Length - 1;
             if (isFinalHall) SetState(GameState.Finished);
+            else
+            {
+                SaveSystem.SaveCheckpoint(next, ScoreManager.Instance.Score, ElapsedSeconds,
+                    SessionTracker.Instance != null ? SessionTracker.Instance.Snapshot() : null);
+            }
         }
 
         public void RestartGame() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
