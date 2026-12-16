@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d836088aa9d140aa181868d5ddcfe0, type: 3}
+  m_Name: LibertyLeadingThePeople
+  m_EditorClassIdentifier: Assembly-CSharp::EduGallery.ArtworkData
+  title: Liberty Leading the People
+  artist: "Eug\xE8ne Delacroix"
+  year: 1830
+  era: Romanticism
+  description: 'A woman with the French flag leads the people of Paris in the revolution of 1830. She is not a real person: she is the idea of freedom.'
+  image: {fileID: 2800000, guid: 58a9787947a4c3536bd85218d8efcf56, type: 3}
