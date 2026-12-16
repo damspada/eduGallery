@@ -13,6 +13,10 @@ namespace EduGallery
     {
         [Tooltip("If not empty, only the grabbable with this id snaps in.")]
         public string acceptedId;
+        [Tooltip("If not empty (and no accepted id is set), only grabbables whose id starts like this snap in.")]
+        public string acceptedPrefix;
+        [Tooltip("Optional: shown while the player holds an object that can go here (the free places light up).")]
+        public GameObject freeMarker;
         [Tooltip("The id this socket expects (used by puzzles to check the answer).")]
         public string expectedId;
         [Tooltip("Optional: glows while the player holds a fitting object over the socket.")]
@@ -43,8 +47,32 @@ namespace EduGallery
         /// <summary>True if this object can go in the socket now.</summary>
         public bool Accepts(Grabbable grabbable)
         {
-            if (grabbable == null || Occupant != null || Locked) return false;
-            return string.IsNullOrEmpty(acceptedId) || grabbable.id == acceptedId;
+            // An object that slides into another socket may pass through this one: it is not for us.
+            if (grabbable == null || Occupant != null || Locked || grabbable.IsInSocket) return false;
+            if (!string.IsNullOrEmpty(acceptedId)) return grabbable.id == acceptedId;
+            return string.IsNullOrEmpty(acceptedPrefix) || grabbable.id.StartsWith(acceptedPrefix);
+        }
+
+        private Grabbable carried;
+
+        private void OnEnable() => GameEvents.ObjectGrabbed += OnObjectGrabbed;
+
+        private void OnDisable() => GameEvents.ObjectGrabbed -= OnObjectGrabbed;
+
+        private void Start()
+        {
+            if (freeMarker != null) freeMarker.SetActive(false);
+        }
+
+        private void OnObjectGrabbed(Grabbable grabbable) => carried = grabbable;
+
+        private void Update()
+        {
+            // While the player carries an object that fits, every free place shows itself.
+            if (freeMarker == null) return;
+            if (carried != null && !carried.IsHeld) carried = null;
+            bool show = carried != null && Accepts(carried);
+            if (freeMarker.activeSelf != show) freeMarker.SetActive(show);
         }
 
         /// <summary>Puts a released object in the socket from any distance (desktop: point and click).</summary>
@@ -78,6 +106,7 @@ namespace EduGallery
         private void Snap(Grabbable grabbable)
         {
             Occupant = grabbable;
+            grabbable.IsInSocket = true;
             grabbable.Body.isKinematic = true;
             grabbable.Grabbed += OnOccupantGrabbed;
             StartCoroutine(SlideIntoPlace(grabbable));
@@ -121,6 +150,7 @@ namespace EduGallery
         private void Release()
         {
             Occupant.Grabbed -= OnOccupantGrabbed;
+            Occupant.IsInSocket = false;
             Occupant = null;
         }
     }
