@@ -60,6 +60,12 @@ namespace EduGallery
                 StartNewGame();
                 return;
             }
+            // A checkpoint is always in a room with puzzles: never the lobby, never the final hall.
+            if (save.checkpointRoom < 1 || save.checkpointRoom > rooms.Length - 2)
+            {
+                StartNewGame();
+                return;
+            }
             ElapsedSeconds = save.checkpointSeconds;
             ScoreManager.Instance.SetScore(save.checkpointScore);
             if (SessionTracker.Instance != null) SessionTracker.Instance.Restore(save.checkpointRun);
