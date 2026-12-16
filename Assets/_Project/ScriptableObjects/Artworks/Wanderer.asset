@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d836088aa9d140aa181868d5ddcfe0, type: 3}
+  m_Name: Wanderer
+  m_EditorClassIdentifier: Assembly-CSharp::EduGallery.ArtworkData
+  title: Wanderer above the Sea of Fog
+  artist: Caspar David Friedrich
+  year: 1818
+  era: Romanticism
+  description: A man stands alone on a rock and looks at the mountains in the fog. We see him from behind, so we look at nature with him. Nature is huge, the person is small.
+  image: {fileID: 2800000, guid: 947bb7b8fc7829f7880a35c04622deb6, type: 3}
