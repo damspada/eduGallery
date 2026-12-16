@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d836088aa9d140aa181868d5ddcfe0, type: 3}
+  m_Name: RaftOfTheMedusa
+  m_EditorClassIdentifier: Assembly-CSharp::EduGallery.ArtworkData
+  title: The Raft of the Medusa
+  artist: "Th\xE9odore G\xE9ricault"
+  year: 1819
+  era: Romanticism
+  description: 'A true story: after a shipwreck, 150 people were left on a raft and only 15 survived. The bodies form a pyramid that rises to the man who waves at a far ship.'
+  image: {fileID: 2800000, guid: 7c2f37532aaaac2de94f19431480f73c, type: 3}
