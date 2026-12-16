@@ -32,6 +32,7 @@ namespace EduGallery
         [SerializeField] private float turnSensitivity = 0.4f;
         [SerializeField] private float throwSpeed = 9f;
 
+        private readonly System.Collections.Generic.List<SnapSocket> places = new System.Collections.Generic.List<SnapSocket>();
         private const float UseSeconds = 0.18f;   // length of the small "reach out" movement of a tool
 
         private CharacterController controller;
@@ -196,10 +197,11 @@ namespace EduGallery
                 var socket = hit.collider.GetComponent<SnapSocket>();
                 if (socket != null && socket.Accepts(held))
                 {
-                    aimedSocket = socket;
-                    socket.ShowAim();
-                    break;
+                    // Places can be side by side (a jigsaw): keep looking, the best one is chosen below.
+                    places.Add(socket);
+                    continue;
                 }
+                if (places.Count > 0 && hit.collider.isTrigger) continue;
                 var toolTarget = hit.collider.GetComponent<IToolTarget>();
                 if (toolTarget != null && toolTarget.PromptFor(held) != null)
                 {
@@ -213,6 +215,25 @@ namespace EduGallery
                     break;
                 }
             }
+
+            // Of the places the pointer goes through, the one nearest to the point it lands on wins.
+            if (places.Count > 0 && aimedToolTarget == null)
+            {
+                Vector3 landing = ray.GetPoint(solidDistance);
+                float best = float.MaxValue;
+                foreach (SnapSocket place in places)
+                {
+                    Vector3 middle = place.GetComponent<Collider>().bounds.center;
+                    float distance = solidDistance < reach
+                        ? Vector3.Distance(middle, landing)
+                        : Vector3.Cross(ray.direction, middle - ray.origin).magnitude;
+                    if (distance >= best) continue;
+                    best = distance;
+                    aimedSocket = place;
+                }
+                aimedSocket.ShowAim();
+            }
+            places.Clear();
 
             // Aim assist: pointing next to the right place (or at the statue under it) is enough.
             if (aimedSocket == null && aimedToolTarget == null)
