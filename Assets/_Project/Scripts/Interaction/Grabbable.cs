@@ -25,6 +25,9 @@ namespace EduGallery
 
         public bool IsHeld { get; private set; }
 
+        /// <summary>True while the object sits in a socket: no other socket may take it.</summary>
+        public bool IsInSocket { get; set; }
+
         /// <summary>False when the object is fixed in place (a piece of a solved puzzle).</summary>
         public bool CanBeGrabbed
         {
