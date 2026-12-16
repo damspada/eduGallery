@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace EduGallery
 {
-    /// <summary>The final screen: score and time.</summary>
+    /// <summary>The final screen: score, time and records.</summary>
     public class ResultsBoard : MonoBehaviour
     {
         public Text summaryLabel;
@@ -39,18 +39,25 @@ namespace EduGallery
 
         private void OnGameStateChanged(GameState state)
         {
+            // Wait a moment so the session tracker has saved the run before we read it.
             if (state != GameState.Finished) return;
             if (resultsRoot != null) resultsRoot.SetActive(true);
             if (hideWhenFinished != null) hideWhenFinished.SetActive(false);
-            ShowResults();
+            Invoke(nameof(ShowResults), 0.2f);
         }
 
         private void ShowResults()
         {
+            RunRecord run = SessionTracker.Instance.CurrentRun;
+            SaveData save = SessionTracker.Instance.LastSave;
+            bool newRecord = run.score >= save.bestScore;
+
             summaryLabel.text =
                 $"You escaped the museum!\n\n" +
-                $"Score: {ScoreManager.Instance.Score}\n" +
-                $"Time: {TimeFormat.Clock(GameManager.Instance.ElapsedSeconds)}";
+                $"Score: {run.score}{(newRecord ? "  (new record!)" : "")}\n" +
+                $"Time: {TimeFormat.Clock(run.seconds)}\n" +
+                $"Artworks read: {run.artworksRead}\n" +
+                $"Best score: {save.bestScore}";
 
         }
     }

@@ -8,6 +8,7 @@ namespace EduGallery
     {
         public Text infoLabel;
         public Clickable startButton;
+        public Clickable continueButton;
         public Clickable quitButton;
         [Tooltip("Everything that disappears when the game starts.")]
         public GameObject menuRoot;
@@ -15,6 +16,7 @@ namespace EduGallery
         private void OnEnable()
         {
             startButton.Clicked += OnStart;
+            continueButton.Clicked += OnContinue;
             quitButton.Clicked += OnQuit;
             GameEvents.GameStateChanged += OnGameStateChanged;
         }
@@ -22,16 +24,23 @@ namespace EduGallery
         private void OnDisable()
         {
             startButton.Clicked -= OnStart;
+            continueButton.Clicked -= OnContinue;
             quitButton.Clicked -= OnQuit;
             GameEvents.GameStateChanged -= OnGameStateChanged;
         }
 
         private void Start()
         {
-            infoLabel.text = "Explore four art eras.\nSolve the puzzles to open each door.";
+            SaveData save = SaveSystem.Load();
+            continueButton.gameObject.SetActive(save.hasCheckpoint);
+            infoLabel.text = save.runs.Count == 0
+                ? "Explore four art eras.\nSolve the puzzles to open each door."
+                : $"Best score: {save.bestScore}\nBest time: {TimeFormat.Clock(save.bestSeconds)}\nGames played: {save.runs.Count}";
         }
 
         private void OnStart(Clickable button) => GameManager.Instance.StartNewGame();
+
+        private void OnContinue(Clickable button) => GameManager.Instance.ContinueGame();
 
         private void OnQuit(Clickable button) => GameManager.Instance.QuitGame();
 
