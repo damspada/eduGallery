@@ -15,6 +15,7 @@ namespace EduGallery
 
         public void Touch(PaintPot pot)
         {
+            GameEvents.RaiseSound(pot.pigment == Pigment.None ? Sounds.BrushWash : Sounds.BrushDip, pot.transform.position);
             if (pot.pigment == Pigment.None) puzzle.CleanBrush();
             else puzzle.Dip(pot.pigment);
         }

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 012eeb7b57ce8a930afce0c3e592ee30, type: 3}
+  m_Name: MenuStyle
+  m_EditorClassIdentifier: EduGallery::EduGallery.MenuStyle
+  headingFont: {fileID: 12800000, guid: c6b8aad745570d5fc9f2e294ef871d78, type: 3}
+  bodyFont: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
+  buttonFont: {fileID: 12800000, guid: d03938e0aa386d52c90aa61cc71039f0, type: 3}
+  panelTexture: {fileID: 2800000, guid: 7afba29d594e626bd9c59a33e6c60186, type: 3}
+  panelTint: {r: 1, g: 0.97, b: 0.9, a: 1}
+  frameColor: {r: 0.62, g: 0.47, b: 0.2, a: 1}
+  textColor: {r: 0.2, g: 0.14, b: 0.09, a: 1}
+  accentColor: {r: 0.5, g: 0.33, b: 0.08, a: 1}
+  dimBehind: 0.6
+  buttonColor: {r: 0.13, g: 0.24, b: 0.2, a: 1}
+  buttonHoverColor: {r: 0.22, g: 0.38, b: 0.31, a: 1}
+  buttonTextColor: {r: 0.98, g: 0.93, b: 0.8, a: 1}
+  buttonFrameColor: {r: 0.74, g: 0.58, b: 0.27, a: 1}
+  warningColor: {r: 0.55, g: 0.16, b: 0.12, a: 1}

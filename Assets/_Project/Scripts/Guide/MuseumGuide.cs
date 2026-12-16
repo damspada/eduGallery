@@ -10,13 +10,17 @@ namespace EduGallery
     /// game starts, flies from room to room and tells the story: what happened in each room and a fact about
     /// every puzzle that is solved.
     ///
-    /// Voice: every line has a name (see <see cref="RoomLineId"/> and <see cref="PuzzleLineId"/>). If a sound
-    /// file with that name is in Resources/Voice, it is played. If not, only the subtitles are shown.
+    /// When a hint appears he says it, and the first time a lost object comes back he tells the player.
+    ///
+    /// Voice: every line has a name (see <see cref="RoomLineId"/>, <see cref="PuzzleLineId"/> and
+    /// <see cref="HintLineId"/>). If a sound file with that name is in Resources/Voice, it is played.
+    /// If not, only the subtitles are shown. The volume and the subtitles follow the options of the player.
     /// </summary>
     public class MuseumGuide : MonoBehaviour
     {
         public const string VoiceFolder = "Voice";
         public const string DoorOpenLineId = "door_open";
+        public const string ItemReturnedLineId = "item_returned";
 
         [Header("Parts")]
         [Tooltip("The bust. It nods and spins inside the guide, which only moves and turns to the player.")]
@@ -30,6 +34,7 @@ namespace EduGallery
 
         [Header("Story")]
         [TextArea(1, 3)] public string doorOpenLine = "The door is open! On we go.";
+        [TextArea(1, 3)] public string itemReturnedLine = "Oops! That one wandered off. I put it back in its place.";
 
         [Header("Movement")]
         [SerializeField] private float flySpeed = 3.5f;
@@ -55,6 +60,7 @@ namespace EduGallery
         private float hopTime = -1f;
         private float talk;         // 0 = silent, 1 = talking: the bust nods and glows more
         private Vector3 hoverPoint;
+        private bool toldAboutLostObjects;
 
         public bool IsSpeaking => sentences.Count > 0 || Time.time < sentenceEnd;
 
@@ -64,6 +70,9 @@ namespace EduGallery
         /// <summary>The name of the sound file for the fact told when a puzzle is solved.</summary>
         public static string PuzzleLineId(PuzzleBase puzzle) => "solved_" + Slug(puzzle.puzzleId);
 
+        /// <summary>The name of the sound file for the hint of a puzzle.</summary>
+        public static string HintLineId(PuzzleBase puzzle) => "hint_" + Slug(puzzle.puzzleId);
+
         private static string Slug(string name) => Regex.Replace(name.ToLowerInvariant(), "[^a-z0-9]+", "_").Trim('_');
 
         private void OnEnable()
@@ -72,6 +81,9 @@ namespace EduGallery
             GameEvents.RoomEntered += OnRoomEntered;
             GameEvents.PuzzleSolved += OnPuzzleSolved;
             GameEvents.RoomCompleted += OnRoomCompleted;
+            GameEvents.HintShown += OnHintShown;
+            GameEvents.ObjectRecovered += OnObjectRecovered;
+            GameSettings.Changed += ApplySettings;
         }
 
         private void OnDisable()
@@ -80,6 +92,9 @@ namespace EduGallery
             GameEvents.RoomEntered -= OnRoomEntered;
             GameEvents.PuzzleSolved -= OnPuzzleSolved;
             GameEvents.RoomCompleted -= OnRoomCompleted;
+            GameEvents.HintShown -= OnHintShown;
+            GameEvents.ObjectRecovered -= OnObjectRecovered;
+            GameSettings.Changed -= ApplySettings;
         }
 
         private void Start()
@@ -88,6 +103,14 @@ namespace EduGallery
             transform.SetPositionAndRotation(restPoint.position, restPoint.rotation);
             subtitlePanel.SetActive(false);
             glow.intensity = 0f;
+            ApplySettings();
+        }
+
+        private void ApplySettings()
+        {
+            voice.volume = GameSettings.VoiceVolume;
+            if (!GameSettings.Subtitles) subtitlePanel.SetActive(false);
+            else if (IsSpeaking) subtitlePanel.SetActive(true);
         }
 
         // ------------------------------------------------------------------
@@ -100,6 +123,7 @@ namespace EduGallery
             // Waking up: the bust lifts off the pedestal and spins once.
             awake = true;
             spinLeft = 360f;
+            GameEvents.RaiseSound(Sounds.MarcusWake, transform.position);
         }
 
         private void OnRoomEntered(RoomManager room)
@@ -110,7 +134,10 @@ namespace EduGallery
             // The guide flies through the door of the room before, like the player.
             path.Clear();
             if (index > 0 && rooms[index - 1].door != null)
+            {
                 path.Enqueue(rooms[index - 1].door.transform.position + Vector3.up * 1.5f);
+                GameEvents.RaiseSound(Sounds.Whoosh, transform.position);
+            }
             hoverPoint = room.guidePoint != null ? room.guidePoint.position : restPoint.position + Vector3.up * 0.35f;
             // A new room: what was left to say about the room before is dropped.
             waiting.Clear();
@@ -137,6 +164,20 @@ namespace EduGallery
             // The tutorial has its own "well done" line.
             if (!awake || room == GameManager.Instance.rooms[0]) return;
             Say(DoorOpenLineId, doorOpenLine);
+        }
+
+        private void OnHintShown(PuzzleBase puzzle)
+        {
+            if (!awake || string.IsNullOrWhiteSpace(puzzle.hint)) return;
+            Say(HintLineId(puzzle), puzzle.hint);
+        }
+
+        // Only the first time: after that the sound of the object coming back is enough.
+        private void OnObjectRecovered(Grabbable grabbable)
+        {
+            if (!awake || toldAboutLostObjects) return;
+            toldAboutLostObjects = true;
+            Say(ItemReturnedLineId, itemReturnedLine);
         }
 
         public void Say(string id, string text)
@@ -169,7 +210,7 @@ namespace EduGallery
         {
             string sentence = sentences.Dequeue();
             subtitle.text = sentence;
-            subtitlePanel.SetActive(true);
+            subtitlePanel.SetActive(GameSettings.Subtitles);
             float pause = voice.isPlaying ? 0f : 0.9f;
             sentenceEnd = Time.time + sentence.Length * secondsPerLetterNow + pause;
         }
