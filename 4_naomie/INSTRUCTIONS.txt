@@ -1,0 +1,75 @@
+EduGallery - milestone S5 (16 December 2026) - pack for Naomie
+
+You are number 4 of 7 in the commit order of this milestone:
+  Ange Nolwen -> Isaac -> Sounika -> Naomie -> Nicolò -> Minju -> Damiano
+Start when Sounika has merged into main.
+
+Before you start
+  - Close Unity. Do not open the project until the whole milestone is merged.
+  - Git LFS must be installed (run once: git lfs install).
+  - Your repository must be clean: `git status` shows nothing to commit.
+
+The quick way
+  bash apply.sh /path/to/eduGallery
+  It updates main, creates the branch feature/naomie-s5, copies the files and makes the 2 commit(s) below.
+  Then: git push -u origin feature/naomie-s5  -> open a pull request -> merge it into main -> tell the next person.
+
+By hand (same result)
+  1. git checkout main && git pull
+  2. git checkout -b feature/naomie-s5
+  3. For every commit, in order: copy everything inside commit_N/files/ into the root of the repository
+     (merge the folders, replace the files that already exist); delete the files listed in commit_N/DELETE.txt
+     if that file exists; then:  git add -A  &&  git commit -m "<message below>"
+  4. git push -u origin feature/naomie-s5  -> pull request -> merge -> tell the next person.
+
+Commit 1 of 2
+  Message: Add Impressionism puzzle content: paint pots, patches, hidden details, Thinker pieces
+  New files: 32   Changed files: 0   Deleted files: 0
+    new      Assets/_Project/Art/Generated/BrushTip.mat
+    new      Assets/_Project/Art/Generated/Marker.mat
+    new      Assets/_Project/Art/Generated/Paint_blue.mat
+    new      Assets/_Project/Art/Generated/Paint_red.mat
+    new      Assets/_Project/Art/Generated/Paint_water.mat
+    new      Assets/_Project/Art/Generated/Paint_yellow.mat
+    new      Assets/_Project/Art/Generated/Patch0.mat
+    new      Assets/_Project/Art/Generated/Patch1.mat
+    new      Assets/_Project/Art/Generated/Patch2.mat
+    new      Assets/_Project/Art/Generated/PotMetal.mat
+    new      Assets/_Project/Art/Generated/ThinkerPiece_0.asset
+    new      Assets/_Project/Art/Generated/ThinkerPiece_1.asset
+    new      Assets/_Project/Art/Generated/ThinkerPiece_2.asset
+    new      Assets/_Project/Scripts/Puzzles/GazeSearchPuzzle.cs
+    new      Assets/_Project/Scripts/Puzzles/PaintPatch.cs
+    new      Assets/_Project/Scripts/Puzzles/PaintPot.cs
+    (every file comes with its .meta file)
+
+Commit 2 of 2
+  Message: Add Modern Art puzzle content: cubist tiles, targets, paint balls
+  New files: 52   Changed files: 0   Deleted files: 0
+    new      Assets/_Project/Art/Generated/Canvas.mat
+    new      Assets/_Project/Art/Generated/CubistTile_0.asset
+    new      Assets/_Project/Art/Generated/CubistTile_1.asset
+    new      Assets/_Project/Art/Generated/CubistTile_10.asset
+    new      Assets/_Project/Art/Generated/CubistTile_11.asset
+    new      Assets/_Project/Art/Generated/CubistTile_2.asset
+    new      Assets/_Project/Art/Generated/CubistTile_3.asset
+    new      Assets/_Project/Art/Generated/CubistTile_4.asset
+    new      Assets/_Project/Art/Generated/CubistTile_5.asset
+    new      Assets/_Project/Art/Generated/CubistTile_6.asset
+    new      Assets/_Project/Art/Generated/CubistTile_7.asset
+    new      Assets/_Project/Art/Generated/CubistTile_8.asset
+    new      Assets/_Project/Art/Generated/CubistTile_9.asset
+    new      Assets/_Project/Art/Generated/PaintBall0.mat
+    new      Assets/_Project/Art/Generated/PaintBall1.mat
+    new      Assets/_Project/Art/Generated/PaintBall2.mat
+    new      Assets/_Project/Art/Generated/PaintBall3.mat
+    new      Assets/_Project/Art/Generated/PaintBall4.mat
+    new      Assets/_Project/Art/Generated/Target0.mat
+    new      Assets/_Project/Art/Generated/Target1.mat
+    new      Assets/_Project/Art/Generated/Target2.mat
+    new      Assets/_Project/Art/Generated/Target3.mat
+    new      Assets/_Project/Art/Generated/Target4.mat
+    new      Assets/_Project/Art/Generated/TargetCentre.mat
+    new      Assets/_Project/Scripts/Puzzles/PaintCanvas.cs
+    new      Assets/_Project/Scripts/Puzzles/ThrowTarget.cs
+    (every file comes with its .meta file)
