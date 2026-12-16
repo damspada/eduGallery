@@ -29,9 +29,14 @@ namespace EduGallery
             Instance = this;
         }
 
+        private void OnEnable() => GameEvents.RoomCompleted += OnRoomCompleted;
+
+        private void OnDisable() => GameEvents.RoomCompleted -= OnRoomCompleted;
+
         private void Start()
         {
             MovePlayerTo(rooms[0]);
+            UpdateLights();
             SetState(GameState.MainMenu);
         }
 
@@ -51,6 +56,12 @@ namespace EduGallery
         {
             SaveData save = SaveSystem.Load();
             if (!save.hasCheckpoint)
+            {
+                StartNewGame();
+                return;
+            }
+            // A checkpoint is always in a room with puzzles: never the lobby, never the final hall.
+            if (save.checkpointRoom < 1 || save.checkpointRoom > rooms.Length - 2)
             {
                 StartNewGame();
                 return;
@@ -99,6 +110,7 @@ namespace EduGallery
         {
             CurrentRoomIndex = index;
             if (movePlayer) MovePlayerTo(CurrentRoom);
+            UpdateLights();
             CurrentRoom.Enter();
         }
 
@@ -107,6 +119,20 @@ namespace EduGallery
             if (PlayerRig.Current == null) return;
             PlayerRig.Current.TeleportTo(room.spawnPoint.position, room.spawnPoint.rotation);
         }
+
+        /// <summary>
+        /// Lights the room of the player, the one before it, and the next one as soon as the door to it opens.
+        /// The other rooms stay dark: nobody can see them.
+        /// </summary>
+        private void UpdateLights()
+        {
+            var lit = new System.Collections.Generic.HashSet<RoomManager> { CurrentRoom.Space };
+            if (CurrentRoomIndex > 0) lit.Add(rooms[CurrentRoomIndex - 1].Space);
+            if (CurrentRoom.IsCompleted && CurrentRoomIndex + 1 < rooms.Length) lit.Add(rooms[CurrentRoomIndex + 1].Space);
+            foreach (RoomManager room in rooms) room.Space.SetLit(lit.Contains(room.Space));
+        }
+
+        private void OnRoomCompleted(RoomManager room) => UpdateLights();
 
         private void SetState(GameState state)
         {

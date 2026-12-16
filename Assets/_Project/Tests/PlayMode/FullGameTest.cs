@@ -64,6 +64,40 @@ namespace EduGallery.Tests
             Time.timeScale = 1f;
         }
 
+        [UnityTest]
+        public IEnumerator TutorialSolvedBeforeStart_DoesNotBreakTheDoor()
+        {
+            SceneManager.LoadScene("Museum");
+            yield return null;
+            yield return null;
+            Time.timeScale = 4f;
+
+            GameManager game = GameManager.Instance;
+            RoomManager lobby = game.rooms[0];
+            yield return Solve(lobby.puzzles[0]);
+            yield return WaitUntil(() => lobby.puzzles[0].IsSolved, "The tutorial is solved in the main menu");
+
+            // In the menu, standing at the door must not send the player anywhere.
+            PlayerRig.Current.TeleportTo(lobby.door.transform.position, Quaternion.identity);
+            yield return new WaitForSeconds(3f);
+            Assert.AreEqual(GameState.MainMenu, game.State);
+            Assert.AreEqual(0, game.CurrentRoomIndex, "The player is still in the lobby.");
+
+            // After START the same door works.
+            game.StartNewGame();
+            yield return WaitUntil(() =>
+            {
+                if (game.CurrentRoomIndex == 1) return true;
+                PlayerRig.Current.TeleportTo(lobby.door.transform.position, Quaternion.identity);
+                return false;
+            }, "The player goes from the lobby to the first room");
+
+            // The key is fixed on the plate: a solved puzzle cannot be taken apart.
+            Grabbable key = Object.FindObjectsByType<Grabbable>().First(g => g.id == "key");
+            Assert.IsFalse(key.CanBeGrabbed, "The key of the solved tutorial cannot be grabbed.");
+            Time.timeScale = 1f;
+        }
+
         /// <summary>
         /// The desktop player works by pointing and clicking. This test uses the same two calls as the
         /// mouse (aim, click): take the key from very close, put it on the cushion, then mix a colour with the brush.
