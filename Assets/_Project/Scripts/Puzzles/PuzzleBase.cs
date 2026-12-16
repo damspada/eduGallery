@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace EduGallery
 {
     /// <summary>
-    /// Shared logic of every puzzle: state, attempts and time spent.
+    /// Shared logic of every puzzle: state, attempts, time spent and the hint timer.
     /// A new puzzle only has to call <see cref="Solve"/> and <see cref="Fail"/>.
     /// </summary>
     public abstract class PuzzleBase : MonoBehaviour
@@ -16,6 +16,12 @@ namespace EduGallery
         [TextArea(2, 5)] public string hint;
         [TextArea(2, 5)] public string solvedText;
         public ArtworkData artwork;
+
+        [Header("Hint rules")]
+        [Tooltip("Seconds without a solution before the hint appears.")]
+        public float hintDelay = 45f;
+        [Tooltip("Wrong attempts before the hint appears.")]
+        public int wrongAttemptsForHint = 3;
 
         [Header("Scene references")]
         [Tooltip("Text near the puzzle that shows instructions, hint and result.")]
@@ -33,6 +39,7 @@ namespace EduGallery
         public bool HintIsFree { get; private set; }
 
         private bool started;
+        private float idleSeconds;
 
         /// <summary>Called by the room when the player enters it.</summary>
         public void Activate()
@@ -53,7 +60,16 @@ namespace EduGallery
             if (!IsActive || IsSolved) return;
             // A room has several puzzles: the clock of a puzzle runs only once the player works on it.
             if (started) SecondsSpent += Time.deltaTime;
+            else idleSeconds += Time.deltaTime;
             Tick();
+            if (HintWasShown) return;
+            if (SecondsSpent >= hintDelay || Attempts >= wrongAttemptsForHint) ShowHint();
+            else if (!started && idleSeconds >= hintDelay * 2f)
+            {
+                // The player has not found how to begin: help for free.
+                HintIsFree = true;
+                ShowHint();
+            }
         }
 
         /// <summary>Puzzles call this at the first action of the player on them.</summary>
@@ -73,6 +89,13 @@ namespace EduGallery
             MarkStarted();
             Attempts++;
             GameEvents.RaiseWrongAnswer(this);
+        }
+
+        private void ShowHint()
+        {
+            HintWasShown = true;
+            SetStatus($"{instructions}\n\nHint: {hint}");
+            GameEvents.RaiseHintShown(this);
         }
 
         protected void SetStatus(string text)
