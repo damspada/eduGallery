@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d836088aa9d140aa181868d5ddcfe0, type: 3}
+  m_Name: GrisPortraitOfPicasso
+  m_EditorClassIdentifier: Assembly-CSharp::EduGallery.ArtworkData
+  title: Portrait of Pablo Picasso
+  artist: Juan Gris
+  year: 1912
+  era: Cubism
+  description: Cubist painters show a person from many sides at the same time, broken into flat geometric pieces. Gris painted his friend Picasso, the inventor of Cubism.
+  image: {fileID: 2800000, guid: 6842b86873afa8ce8b3648473d2b7def, type: 3}
