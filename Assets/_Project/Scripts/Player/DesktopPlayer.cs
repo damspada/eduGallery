@@ -80,10 +80,19 @@ namespace EduGallery
             var mouse = Mouse.current;
             if (keyboard == null || mouse == null) return;
 
-            if (keyboard.escapeKey.wasPressedThisFrame) LockCursor(false);
+            // Esc opens the pause menu (see PauseMenu): the pointer stays locked, to aim at its buttons.
             if (mouse.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
             {
                 LockCursor(true);
+                return;
+            }
+
+            if (PauseMenu.IsOpen)
+            {
+                Look(mouse);
+                AimAtMenu();
+                if (mouse.leftButton.wasPressedThisFrame && MenuButton.DesktopHovered != null)
+                    MenuButton.DesktopHovered.Interact();
                 return;
             }
 
@@ -129,6 +138,18 @@ namespace EduGallery
         // ------------------------------------------------------------------
         // Pointing: what is under the pointer, and what a click would do
         // ------------------------------------------------------------------
+
+        /// <summary>While the game is paused only the buttons of the menu can be pointed at.</summary>
+        private void AimAtMenu()
+        {
+            SetHovered(null);
+            var ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+            MenuButton button = null;
+            if (Physics.Raycast(ray, out RaycastHit hit, reach, SightMask, QueryTriggerInteraction.Ignore))
+                button = hit.collider.GetComponent<MenuButton>();
+            MenuButton.DesktopHovered = button;
+            currentPrompt = button != null ? button.Prompt : "";
+        }
 
         /// <summary>Finds what the player points at and updates the glow and the prompt.</summary>
         public void UpdateAim()

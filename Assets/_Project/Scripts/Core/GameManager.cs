@@ -19,6 +19,10 @@ namespace EduGallery
         public RoomManager CurrentRoom => rooms[CurrentRoomIndex];
         public float ElapsedSeconds { get; private set; }
 
+        /// <summary>What to do when the scene has loaded again (pause menu: restart the room or the game).</summary>
+        private enum StartRequest { None, NewGame, Continue }
+        private static StartRequest startOnLoad = StartRequest.None;
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -38,6 +42,11 @@ namespace EduGallery
             MovePlayerTo(rooms[0]);
             UpdateLights();
             SetState(GameState.MainMenu);
+
+            StartRequest request = startOnLoad;
+            startOnLoad = StartRequest.None;
+            if (request == StartRequest.NewGame) StartNewGame();
+            else if (request == StartRequest.Continue) ContinueGame();
         }
 
         private void Update()
@@ -96,6 +105,40 @@ namespace EduGallery
         }
 
         public void RestartGame() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+
+        /// <summary>True in a room with puzzles: it can be played again from its start.</summary>
+        public bool CanRestartRoom =>
+            State == GameState.Playing && CurrentRoomIndex >= 1 && CurrentRoomIndex <= rooms.Length - 2;
+
+        /// <summary>
+        /// Plays the current room again, from the moment the player came in: the checkpoint saved at the door
+        /// has the score and the time of that moment. In the lobby it is the same as a new game.
+        /// </summary>
+        public void RestartRoom()
+        {
+            if (!CanRestartRoom || !SaveSystem.Load().hasCheckpoint)
+            {
+                RestartFromScratch();
+                return;
+            }
+            startOnLoad = StartRequest.Continue;
+            RestartGame();
+        }
+
+        /// <summary>A new game straight away, without going back to the start menu.</summary>
+        public void RestartFromScratch()
+        {
+            SaveSystem.ClearCheckpoint();
+            startOnLoad = StartRequest.NewGame;
+            RestartGame();
+        }
+
+        /// <summary>Back to the start menu in the lobby. The checkpoint is kept: CONTINUE goes on from it.</summary>
+        public void ReturnToMainMenu()
+        {
+            startOnLoad = StartRequest.None;
+            RestartGame();
+        }
 
         public void QuitGame()
         {
