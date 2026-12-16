@@ -20,6 +20,7 @@ namespace EduGallery
         private Vector3 closedPosition;
         private float progress;
         private bool used;
+        private bool soundPlayed;
 
         private void Awake() => closedPosition = panel.localPosition;
 
@@ -29,6 +30,11 @@ namespace EduGallery
         {
             // The door stays shut until the game is running (the tutorial can be solved before START).
             if (!IsOpen || GameManager.Instance.State != GameState.Playing) return;
+            if (!soundPlayed)
+            {
+                soundPlayed = true;
+                GameEvents.RaiseSound(Sounds.DoorOpen, panel.position);
+            }
             progress = Mathf.MoveTowards(progress, 1f, Time.deltaTime / openSeconds);
             panel.localPosition = closedPosition + openOffset * Mathf.SmoothStep(0f, 1f, progress);
             if (progress >= 1f && !used && PlayerIsAtDoor()) PassThrough();

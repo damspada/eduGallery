@@ -7,6 +7,8 @@ namespace EduGallery
     public class Clickable : MonoBehaviour, IInteractable
     {
         [SerializeField] private string prompt = "Press";
+        [Tooltip("Sound played when pressed (a file in Resources/Audio/SFX). Empty: no sound.")]
+        [SerializeField] private string sound = Sounds.Button;
 
         public event Action<Clickable> Clicked;
 
@@ -14,6 +16,16 @@ namespace EduGallery
 
         public void SetPrompt(string text) => prompt = text;
 
-        public void Interact() => Clicked?.Invoke(this);
+        public string Sound
+        {
+            get => sound;
+            set => sound = value;
+        }
+
+        public void Interact()
+        {
+            if (!string.IsNullOrEmpty(sound)) GameEvents.RaiseSound(sound, transform.position);
+            Clicked?.Invoke(this);
+        }
     }
 }

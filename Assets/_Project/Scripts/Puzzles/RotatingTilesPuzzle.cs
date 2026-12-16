@@ -26,7 +26,12 @@ namespace EduGallery
             foreach (var tile in tiles) tile.Clicked -= OnTileClicked;
         }
 
-        private void Start() => Scramble();
+        private void Start()
+        {
+            // A tile turns with a wooden click instead of the sound of a button.
+            foreach (var tile in tiles) tile.Sound = Sounds.TileTurn;
+            Scramble();
+        }
 
         private void Scramble()
         {

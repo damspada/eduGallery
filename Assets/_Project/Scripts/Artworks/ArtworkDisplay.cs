@@ -22,6 +22,7 @@ namespace EduGallery
         public void Interact()
         {
             infoPanel.SetActive(!infoPanel.activeSelf);
+            GameEvents.RaiseSound(Sounds.Page, infoPanel.transform.position);
             if (infoPanel.activeSelf) GameEvents.RaiseArtworkInspected(artwork);
         }
     }
