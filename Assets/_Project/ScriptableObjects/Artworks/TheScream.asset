@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16d836088aa9d140aa181868d5ddcfe0, type: 3}
+  m_Name: TheScream
+  m_EditorClassIdentifier: Assembly-CSharp::EduGallery.ArtworkData
+  title: The Scream
+  artist: Edvard Munch
+  year: 1893
+  era: Expressionism
+  description: A figure on a bridge holds its face under a red sky. Expressionist painters change shapes and colours to show an emotion, here fear and anxiety.
+  image: {fileID: 2800000, guid: 7ebe58685d49bb82fa2e3ac6c3ab8022, type: 3}
