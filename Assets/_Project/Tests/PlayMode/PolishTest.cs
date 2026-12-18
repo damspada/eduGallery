@@ -146,7 +146,6 @@ namespace EduGallery.Tests
         }
 
         [UnityTest]
-        [Ignore("The music, ambience and effect files are added in a later commit.")]
         public IEnumerator EverySound_HasItsFile()
         {
             yield return LoadMuseum();
