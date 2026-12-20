@@ -11,6 +11,12 @@ namespace EduGallery.Tests
     /// <summary>Pause menu, lost objects, restarting a room, and the sound and voice files.</summary>
     public class PolishTest
     {
+        [SetUp]
+        public void UseTemporarySaveFolder() => TestData.UseTemporaryFolder();
+
+        [TearDown]
+        public void RemoveTemporarySaveFolder() => TestData.RemoveTemporaryFolder();
+
         private static IEnumerator LoadMuseum()
         {
             Time.timeScale = 1f;
@@ -100,6 +106,36 @@ namespace EduGallery.Tests
         }
 
         [UnityTest]
+        public IEnumerator ContinuedGame_DoesNotCountAnArtworkTwice()
+        {
+            yield return LoadMuseum();
+            GameManager game = GameManager.Instance;
+            game.StartNewGame();
+            yield return null;
+            game.GoToNextRoom();
+            yield return null;
+            ArtworkDisplay display = Object.FindObjectsByType<ArtworkDisplay>(FindObjectsSortMode.None)
+                .First(d => d.artwork != null);
+            display.Interact();
+            int scoreAfterReading = ScoreManager.Instance.Score;
+            display.Interact();
+            game.GoToNextRoom();   // checkpoint at the door of the next room
+            yield return null;
+
+            game.RestartRoom();     // loads the scene again and continues from the checkpoint
+            yield return null;
+            yield return null;
+            yield return null;
+            Assert.AreEqual(scoreAfterReading, ScoreManager.Instance.Score, "The checkpoint kept the score.");
+            ArtworkDisplay again = Object.FindObjectsByType<ArtworkDisplay>(FindObjectsSortMode.None)
+                .First(d => d.artwork == display.artwork);
+            again.Interact();
+            Assert.AreEqual(scoreAfterReading, ScoreManager.Instance.Score, "An artwork read before gives no points again.");
+            Assert.AreEqual(1, SessionTracker.Instance.Snapshot().artworksRead, "The artwork is counted once.");
+            SaveSystem.ClearCheckpoint();
+        }
+
+        [UnityTest]
         public IEnumerator PaintBall_WeakThrowTowardsTheCanvas_HitsATarget()
         {
             yield return LoadMuseum();
@@ -138,10 +174,15 @@ namespace EduGallery.Tests
                 {
                     CheckVoice(MuseumGuide.PuzzleLineId(puzzle), missing);
                     CheckVoice(MuseumGuide.HintLineId(puzzle), missing);
+                    if (!string.IsNullOrWhiteSpace(puzzle.vrHint)) CheckVoice(MuseumGuide.HintLineId(puzzle) + "_vr", missing);
                 }
             }
+            foreach (ArtworkDisplay display in Object.FindObjectsByType<ArtworkDisplay>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                CheckVoice(MuseumGuide.ArtworkLineId(display.artwork), missing);
             CheckVoice(MuseumGuide.DoorOpenLineId, missing);
             CheckVoice(MuseumGuide.ItemReturnedLineId, missing);
+            CheckVoice(MuseumGuide.ControlsVRLineId, missing);
+            CheckVoice(MuseumGuide.ControlsDesktopLineId, missing);
             Assert.IsEmpty(missing, "Missing voice files: " + string.Join(", ", missing));
         }
 

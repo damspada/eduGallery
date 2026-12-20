@@ -14,6 +14,9 @@ namespace EduGallery
         public Text bodyLabel;
         public Text statsLabel;
 
+        // What the board shows now: the text is built again only when one of these changes.
+        private int shownSolved = -1, shownScore = -1, shownSecond = -1;
+
         private void Start()
         {
             titleLabel.text = room.roomName;
@@ -23,13 +26,20 @@ namespace EduGallery
         private void Update()
         {
             if (GameManager.Instance == null || ScoreManager.Instance == null) return;
+            int solved = room.SolvedCount;
+            int score = ScoreManager.Instance.Score;
+            int second = Mathf.FloorToInt(GameManager.Instance.ElapsedSeconds);
+            if (solved == shownSolved && score == shownScore && second == shownSecond) return;
+            shownSolved = solved;
+            shownScore = score;
+            shownSecond = second;
+
             string progress = room.puzzles.Length == 0
                 ? ""
                 : room.IsCompleted
                     ? "All puzzles solved! The door is open.\n"
-                    : $"Puzzles solved: {room.SolvedCount}/{room.puzzles.Length}\n";
-            statsLabel.text = $"{progress}Score: {ScoreManager.Instance.Score}   " +
-                              $"Time: {TimeFormat.Clock(GameManager.Instance.ElapsedSeconds)}";
+                    : $"Puzzles solved: {solved}/{room.puzzles.Length}\n";
+            statsLabel.text = $"{progress}Score: {score}   Time: {TimeFormat.Clock(GameManager.Instance.ElapsedSeconds)}";
         }
     }
 }

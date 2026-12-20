@@ -442,19 +442,21 @@ namespace EduGallery
             Cursor.visible = !locked;
         }
 
+        // Created once: a new style in every OnGUI call would make garbage every frame.
+        private GUIStyle pointerStyle, promptStyle;
+
         // Pointer and prompt. OnGUI keeps the desktop HUD independent from the scene UI.
         private void OnGUI()
         {
+            pointerStyle ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
+            promptStyle ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 18 };
             bool canAct = held != null || !string.IsNullOrEmpty(currentPrompt);
-            var pointer = new GUIStyle(GUI.skin.label)
-            {
-                alignment = TextAnchor.MiddleCenter, fontSize = canAct ? 26 : 16
-            };
-            pointer.normal.textColor = canAct ? new Color(1f, 0.85f, 0.4f) : Color.white;
-            GUI.Label(new Rect(Screen.width / 2f - 20, Screen.height / 2f - 20, 40, 40), canAct ? "◎" : "•", pointer);
+            pointerStyle.fontSize = canAct ? 26 : 16;
+            pointerStyle.normal.textColor = canAct ? new Color(1f, 0.85f, 0.4f) : Color.white;
+            GUI.Label(new Rect(Screen.width / 2f - 20, Screen.height / 2f - 20, 40, 40), canAct ? "◎" : "•", pointerStyle);
 
             if (string.IsNullOrEmpty(currentPrompt)) return;
-            var prompt = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 18 };
+            GUIStyle prompt = promptStyle;
             var area = new Rect(Screen.width / 2f - 350, Screen.height / 2f + 30, 700, 30);
             GUI.color = new Color(0f, 0f, 0f, 0.55f);
             GUI.DrawTexture(new Rect(area.x + 150, area.y, 400, area.height), Texture2D.whiteTexture);

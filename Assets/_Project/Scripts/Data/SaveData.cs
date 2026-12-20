@@ -22,6 +22,8 @@ namespace EduGallery
         public int score;
         public float seconds;
         public int artworksRead;
+        /// <summary>Which artworks were read (names of their data assets), so a continued game does not count them twice.</summary>
+        public List<string> artworkIds = new List<string>();
         public List<PuzzleRecord> puzzles = new List<PuzzleRecord>();
     }
 

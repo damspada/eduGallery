@@ -43,11 +43,21 @@ namespace EduGallery
             set => SetBool("smoothTurn", value);
         }
 
-        /// <summary>VR: walk with the left stick. Off: the left stick teleports.</summary>
+        /// <summary>
+        /// VR: walk with the left stick. Off (the default): the left stick teleports, which does not make
+        /// beginners feel sick.
+        /// </summary>
         public static bool SmoothMove
         {
-            get => PlayerPrefs.GetInt("smoothMove", 1) == 1;
+            get => PlayerPrefs.GetInt("smoothMove", 0) == 1;
             set => SetBool("smoothMove", value);
+        }
+
+        /// <summary>VR: the edges of the view get dark while the player walks, turns or teleports.</summary>
+        public static bool ComfortVignette
+        {
+            get => PlayerPrefs.GetInt("comfortVignette", 1) == 1;
+            set => SetBool("comfortVignette", value);
         }
 
         /// <summary>

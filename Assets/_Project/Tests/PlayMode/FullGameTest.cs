@@ -14,6 +14,12 @@ namespace EduGallery.Tests
     /// </summary>
     public class FullGameTest
     {
+        [SetUp]
+        public void UseTemporarySaveFolder() => TestData.UseTemporaryFolder();
+
+        [TearDown]
+        public void RemoveTemporarySaveFolder() => TestData.RemoveTemporaryFolder();
+
         private const float StepTimeout = 20f;
 
         [UnityTest]

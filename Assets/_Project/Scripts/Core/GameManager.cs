@@ -78,6 +78,7 @@ namespace EduGallery
             ElapsedSeconds = save.checkpointSeconds;
             ScoreManager.Instance.SetScore(save.checkpointScore);
             if (SessionTracker.Instance != null) SessionTracker.Instance.Restore(save.checkpointRun);
+            ScoreManager.Instance.RestoreReadArtworks(save.checkpointRun?.artworkIds);
             BeginAt(save.checkpointRoom);
         }
 

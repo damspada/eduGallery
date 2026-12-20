@@ -11,6 +11,7 @@ namespace EduGallery
     /// every puzzle that is solved.
     ///
     /// When a hint appears he says it, and the first time a lost object comes back he tells the player.
+    /// In the lobby he explains the controls, and he reads aloud the plaque of every artwork the player opens.
     ///
     /// Voice: every line has a name (see <see cref="RoomLineId"/>, <see cref="PuzzleLineId"/> and
     /// <see cref="HintLineId"/>). If a sound file with that name is in Resources/Voice, it is played.
@@ -21,6 +22,9 @@ namespace EduGallery
         public const string VoiceFolder = "Voice";
         public const string DoorOpenLineId = "door_open";
         public const string ItemReturnedLineId = "item_returned";
+        public const string ControlsVRLineId = "controls_vr";
+        public const string ControlsDesktopLineId = "controls_desktop";
+        private const string ArtworkLinePrefix = "art_";
 
         [Header("Parts")]
         [Tooltip("The bust. It nods and spins inside the guide, which only moves and turns to the player.")]
@@ -35,6 +39,15 @@ namespace EduGallery
         [Header("Story")]
         [TextArea(1, 3)] public string doorOpenLine = "The door is open! On we go.";
         [TextArea(1, 3)] public string itemReturnedLine = "Oops! That one wandered off. I put it back in its place.";
+        [Tooltip("Said in the lobby, after the welcome, to players in VR.")]
+        [TextArea(2, 5)] public string controlsLineVR =
+            "Your controllers: the grip button on the side takes things, and the trigger under your finger presses " +
+            "buttons and opens the plaques. To move, push a stick forward, aim at the floor and let go. " +
+            "Push the right stick to the side to turn. The menu button on the left controller pauses the game.";
+        [Tooltip("Said in the lobby, after the welcome, to players on a computer.")]
+        [TextArea(2, 5)] public string controlsLineDesktop =
+            "Walk with the W, A, S and D keys and look around with the mouse. Click to take things, press buttons " +
+            "and open the plaques. Press Escape to pause the game.";
 
         [Header("Movement")]
         [SerializeField] private float flySpeed = 3.5f;
@@ -61,6 +74,7 @@ namespace EduGallery
         private float talk;         // 0 = silent, 1 = talking: the bust nods and glows more
         private Vector3 hoverPoint;
         private bool toldAboutLostObjects;
+        private string currentLineId = "";
 
         public bool IsSpeaking => sentences.Count > 0 || Time.time < sentenceEnd;
 
@@ -70,10 +84,17 @@ namespace EduGallery
         /// <summary>The name of the sound file for the fact told when a puzzle is solved.</summary>
         public static string PuzzleLineId(PuzzleBase puzzle) => "solved_" + Slug(puzzle.puzzleId);
 
-        /// <summary>The name of the sound file for the hint of a puzzle.</summary>
-        public static string HintLineId(PuzzleBase puzzle) => "hint_" + Slug(puzzle.puzzleId);
+        /// <summary>The name of the sound file for the hint of a puzzle ("_vr" at the end for the VR version).</summary>
+        public static string HintLineId(PuzzleBase puzzle) =>
+            "hint_" + Slug(puzzle.puzzleId) + (puzzle.UsesVRHint ? "_vr" : "");
 
-        private static string Slug(string name) => Regex.Replace(name.ToLowerInvariant(), "[^a-z0-9]+", "_").Trim('_');
+        /// <summary>The name of the sound file for the plaque of an artwork (from the name of its data asset).</summary>
+        public static string ArtworkLineId(ArtworkData artwork) => ArtworkLinePrefix + Slug(artwork.name);
+
+        /// <summary>What Marcus reads from the plaque of an artwork.</summary>
+        public static string ArtworkLine(ArtworkData artwork) => $"{artwork.title}, by {artwork.artist}. {artwork.description}";
+
+        private static string Slug(string name) => Sounds.Slug(name);
 
         private void OnEnable()
         {
@@ -83,6 +104,8 @@ namespace EduGallery
             GameEvents.RoomCompleted += OnRoomCompleted;
             GameEvents.HintShown += OnHintShown;
             GameEvents.ObjectRecovered += OnObjectRecovered;
+            GameEvents.ArtworkInspected += OnArtworkInspected;
+            GameEvents.ArtworkClosed += OnArtworkClosed;
             GameSettings.Changed += ApplySettings;
         }
 
@@ -94,6 +117,8 @@ namespace EduGallery
             GameEvents.RoomCompleted -= OnRoomCompleted;
             GameEvents.HintShown -= OnHintShown;
             GameEvents.ObjectRecovered -= OnObjectRecovered;
+            GameEvents.ArtworkInspected -= OnArtworkInspected;
+            GameEvents.ArtworkClosed -= OnArtworkClosed;
             GameSettings.Changed -= ApplySettings;
         }
 
@@ -145,6 +170,12 @@ namespace EduGallery
             sentenceEnd = 0f;
             voice.Stop();
             Say(RoomLineId(room), room.guideLine);
+            // In the lobby: how to play, after the welcome.
+            if (index == 0)
+            {
+                if (PlayerRig.Current is VRPlayer) Say(ControlsVRLineId, controlsLineVR);
+                else Say(ControlsDesktopLineId, controlsLineDesktop);
+            }
         }
 
         private void OnPuzzleSolved(PuzzleBase puzzle)
@@ -168,8 +199,38 @@ namespace EduGallery
 
         private void OnHintShown(PuzzleBase puzzle)
         {
-            if (!awake || string.IsNullOrWhiteSpace(puzzle.hint)) return;
-            Say(HintLineId(puzzle), puzzle.hint);
+            if (!awake || string.IsNullOrWhiteSpace(puzzle.Hint)) return;
+            Say(HintLineId(puzzle), puzzle.Hint);
+        }
+
+        // Marcus reads the plaque aloud (it helps young and weak readers). Opening another plaque replaces it.
+        private void OnArtworkInspected(ArtworkData artwork)
+        {
+            if (!awake || artwork == null) return;
+            StopReadingArtworks();
+            Say(ArtworkLineId(artwork), ArtworkLine(artwork));
+        }
+
+        private void OnArtworkClosed(ArtworkData artwork)
+        {
+            if (artwork == null) return;
+            string id = ArtworkLineId(artwork);
+            waiting.RemoveAll(l => l.id == id);
+            if (currentLineId == id) StopCurrentLine();
+        }
+
+        private void StopReadingArtworks()
+        {
+            waiting.RemoveAll(l => l.id.StartsWith(ArtworkLinePrefix));
+            if (currentLineId.StartsWith(ArtworkLinePrefix)) StopCurrentLine();
+        }
+
+        private void StopCurrentLine()
+        {
+            sentences.Clear();
+            sentenceEnd = 0f;
+            voice.Stop();
+            currentLineId = "";
         }
 
         // Only the first time: after that the sound of the object coming back is enough.
@@ -190,6 +251,7 @@ namespace EduGallery
         {
             Line line = waiting[0];
             waiting.RemoveAt(0);
+            currentLineId = line.id;
             foreach (string sentence in Regex.Split(line.text.Trim(), @"(?<=[.!?])\s+"))
                 if (sentence.Length > 0) sentences.Enqueue(sentence);
 

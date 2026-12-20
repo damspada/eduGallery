@@ -15,6 +15,10 @@ namespace EduGallery
         [TextArea(2, 5)] public string instructions;
         [TextArea(2, 5)] public string hint;
         [TextArea(2, 5)] public string solvedText;
+        [Tooltip("Instructions for VR players, when they differ from the desktop ones. Empty: same text.")]
+        [TextArea(2, 5)] public string vrInstructions;
+        [Tooltip("Hint for VR players, when it differs from the desktop one. Empty: same text.")]
+        [TextArea(2, 5)] public string vrHint;
         public ArtworkData artwork;
 
         [Header("Hint rules")]
@@ -38,6 +42,20 @@ namespace EduGallery
         /// <summary>True when the hint appeared before the player touched the puzzle: it costs no points.</summary>
         public bool HintIsFree { get; private set; }
 
+        /// <summary>True when the player is in VR and this puzzle has a VR hint: Marcus says its own recording.</summary>
+        public bool UsesVRHint => IsVR && !string.IsNullOrWhiteSpace(vrHint);
+
+        /// <summary>The hint for the platform of the player.</summary>
+        public string Hint => UsesVRHint ? vrHint : hint;
+
+        /// <summary>The instructions for the platform of the player.</summary>
+        protected string Instructions => IsVR && !string.IsNullOrWhiteSpace(vrInstructions) ? vrInstructions : instructions;
+
+        /// <summary>What the label shows before the hint. Puzzles with steps show the current step.</summary>
+        protected virtual string CurrentInstructions => Instructions;
+
+        protected static bool IsVR => PlayerRig.Current is VRPlayer;
+
         private bool started;
         private float idleSeconds;
 
@@ -46,8 +64,8 @@ namespace EduGallery
         {
             if (IsSolved) return;
             IsActive = true;
-            SetStatus(instructions);
             OnActivated();
+            SetStatus(CurrentInstructions);
         }
 
         protected virtual void OnActivated() { }
@@ -94,7 +112,7 @@ namespace EduGallery
         private void ShowHint()
         {
             HintWasShown = true;
-            SetStatus($"{instructions}\n\nHint: {hint}");
+            SetStatus($"{CurrentInstructions}\n\nHint: {Hint}");
             GameEvents.RaiseHintShown(this);
         }
 

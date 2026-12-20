@@ -31,6 +31,7 @@ namespace EduGallery
 
         private const float PanelWidth = 860f, PanelHeight = 1080f;
         private const float ButtonWidth = 620f, ButtonHeight = 80f, ButtonGap = 16f;
+        private const float RowStep = 84f;   // options page: distance between two rows
 
         private MenuStyle style;
         private CanvasGroup group;
@@ -42,11 +43,11 @@ namespace EduGallery
         private readonly List<Behaviour> frozen = new List<Behaviour>();
         private readonly Dictionary<string, Image[]> bars = new Dictionary<string, Image[]>();
         private MenuButton subtitlesButton, turnButton, moveButton;
-        private GameObject turnRow, moveRow, heightRow;
-        private MenuButton heightButton;
+        private GameObject turnRow, moveRow, vignetteRow, heightRow;
+        private MenuButton vignetteButton, heightButton;
         private MenuButton backButton;
 
-        private InputAction toggleAction, leftTrigger, rightTrigger;
+        private InputAction toggleAction;
         private bool open;
         private bool vr;
         private float appear;
@@ -81,8 +82,6 @@ namespace EduGallery
             toggleAction.AddBinding("<XRController>{LeftHand}/{MenuButton}");
             toggleAction.AddBinding("<Keyboard>/escape");
             toggleAction.AddBinding("<Gamepad>/start");
-            leftTrigger = new InputAction("MenuPressLeft", InputActionType.Button, "<XRController>{LeftHand}/{TriggerButton}");
-            rightTrigger = new InputAction("MenuPressRight", InputActionType.Button, "<XRController>{RightHand}/{TriggerButton}");
         }
 
         private void Start()
@@ -91,27 +90,23 @@ namespace EduGallery
             if (vr) foreach (MenuButton button in buttons) button.EnableVR();
             turnRow.SetActive(vr);
             moveRow.SetActive(vr);
+            vignetteRow.SetActive(vr);
             heightRow.SetActive(vr);
             // Below the last row: the VR rows are only there in VR.
-            ((RectTransform)backButton.transform).anchoredPosition = new Vector2(0f, vr ? -400f : -130f);
+            ((RectTransform)backButton.transform).anchoredPosition = new Vector2(0f, vr ? -412f : -80f);
             footer.text = vr ? "Press the menu button  ≡  on the left controller to go back to the game"
                              : "Press Esc to go back to the game";
-            ApplyLocomotionSettings();
         }
 
         private void OnEnable()
         {
             toggleAction.Enable();
-            leftTrigger.Enable();
-            rightTrigger.Enable();
             GameSettings.Changed += OnSettingsChanged;
         }
 
         private void OnDisable()
         {
             toggleAction.Disable();
-            leftTrigger.Disable();
-            rightTrigger.Disable();
             GameSettings.Changed -= OnSettingsChanged;
         }
 
@@ -119,8 +114,6 @@ namespace EduGallery
         {
             if (open) SetPaused(false);
             toggleAction.Dispose();
-            leftTrigger.Dispose();
-            rightTrigger.Dispose();
             if (Instance == this) Instance = null;
         }
 
@@ -138,8 +131,8 @@ namespace EduGallery
             if (!open) return;
 
             // VR: the trigger presses the button the controller points at (the grip works too).
-            if (leftTrigger.WasPressedThisFrame()) PressHovered(InteractorHandedness.Left);
-            if (rightTrigger.WasPressedThisFrame()) PressHovered(InteractorHandedness.Right);
+            if (VRTriggers.WasPressedThisFrame(InteractorHandedness.Left)) PressHovered(InteractorHandedness.Left);
+            if (VRTriggers.WasPressedThisFrame(InteractorHandedness.Right)) PressHovered(InteractorHandedness.Right);
 
             appear = Mathf.MoveTowards(appear, 1f, Time.unscaledDeltaTime / 0.18f);
             float eased = Mathf.SmoothStep(0f, 1f, appear);
@@ -333,25 +326,8 @@ namespace EduGallery
             subtitlesButton.SetText(GameSettings.Subtitles ? "On" : "Off");
             turnButton.SetText(GameSettings.SmoothTurn ? "Smooth" : "In steps");
             moveButton.SetText(GameSettings.SmoothMove ? "Walk" : "Teleport");
+            vignetteButton.SetText(GameSettings.ComfortVignette ? "On" : "Off");
             heightButton.SetText(GameSettings.HeightBoost == 0 ? "Real height" : $"+{GameSettings.HeightBoost} cm taller");
-            ApplyLocomotionSettings();
-        }
-
-        /// <summary>
-        /// Tells the controllers of the VR rig (XRI starter assets) how to turn and move. The rig is found by the
-        /// name of its component, so the game does not depend on the sample code.
-        /// </summary>
-        private static void ApplyLocomotionSettings()
-        {
-            foreach (MonoBehaviour behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            {
-                System.Type type = behaviour.GetType();
-                if (type.Name != "ControllerInputActionManager") continue;
-                type.GetProperty("smoothTurnEnabled")?.SetValue(behaviour, GameSettings.SmoothTurn);
-                // Only the left hand walks: the right stick keeps teleport and turning.
-                if (behaviour.name.Contains("Left"))
-                    type.GetProperty("smoothMotionEnabled")?.SetValue(behaviour, GameSettings.SmoothMove);
-            }
         }
 
         private static float Step(float value, int direction) => Mathf.Clamp01(Mathf.Round(value * 10f + direction) / 10f);
@@ -438,6 +414,10 @@ namespace EduGallery
             var move = ChoiceRow(page, "Left stick", ref y, () => GameSettings.SmoothMove = !GameSettings.SmoothMove);
             moveButton = move.button;
             moveRow = move.row;
+            var comfort = ChoiceRow(page, "Comfort mode", ref y,
+                () => GameSettings.ComfortVignette = !GameSettings.ComfortVignette);
+            vignetteButton = comfort.button;
+            vignetteRow = comfort.row;
             var height = ChoiceRow(page, "My height", ref y, () =>
                 GameSettings.HeightBoost = GameSettings.HeightBoost >= GameSettings.MaxHeightBoost
                     ? 0 : GameSettings.HeightBoost + 10);
@@ -458,7 +438,7 @@ namespace EduGallery
             bars[key] = segments;
             buttons.Add(minus);
             buttons.Add(plus);
-            y -= 92f;
+            y -= RowStep;
         }
 
         private (GameObject row, MenuButton button) ChoiceRow(Transform page, string title, ref float y, System.Action toggle)
@@ -467,7 +447,7 @@ namespace EduGallery
             MenuButton choice = Button(row, "", toggle);
             Resize(choice, new Vector2(330f, 70f));
             ((RectTransform)choice.transform).anchoredPosition = new Vector2(205f, 0f);
-            y -= 92f;
+            y -= RowStep;
             return (row.gameObject, choice);
         }
 

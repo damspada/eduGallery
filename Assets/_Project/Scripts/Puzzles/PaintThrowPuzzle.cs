@@ -64,7 +64,9 @@ namespace EduGallery
             target.MarkHit(color);
             int left = targets.Count(t => !t.IsHit);
             if (left == 0) Solve();
-            else SetStatus($"{instructions}\n\nTargets left: {left}");
+            else SetStatus(HintWasShown
+                ? $"{CurrentInstructions}\n\nTargets left: {left}\n\nHint: {Hint}"
+                : $"{CurrentInstructions}\n\nTargets left: {left}");
         }
     }
 }

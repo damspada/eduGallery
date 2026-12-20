@@ -26,8 +26,14 @@ namespace EduGallery
                 Material shared = renderers[i].sharedMaterial;
                 if (shared != null && shared.IsKeywordEnabled("_EMISSION") && shared.HasProperty(EmissionColor))
                     ownGlow[i] = shared.GetColor(EmissionColor);
-                // The glow uses the emission of the material, which must be switched on once.
-                foreach (Material material in renderers[i].materials) material.EnableKeyword("_EMISSION");
+                // The glow uses the emission of the material. The shared materials of the project have it switched
+                // on already (black when they do not glow). Only a material without it gets its own copy.
+                foreach (Material material in renderers[i].sharedMaterials)
+                {
+                    if (material == null || material.IsKeywordEnabled("_EMISSION")) continue;
+                    foreach (Material copy in renderers[i].materials) copy.EnableKeyword("_EMISSION");
+                    break;
+                }
             }
         }
 

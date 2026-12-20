@@ -1,12 +1,13 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace EduGallery
 {
     /// <summary>
-    /// Lets the VR controllers "click" any <see cref="IInteractable"/>
-    /// (buttons, artworks, tiles) by selecting it.
+    /// Lets the VR controllers "click" any <see cref="IInteractable"/> (buttons, artworks, tiles):
+    /// point at it and press the trigger, or the grip (the "select" button of the XRI rig).
     /// </summary>
     [RequireComponent(typeof(XRSimpleInteractable))]
     public class XRClickBridge : MonoBehaviour
@@ -47,5 +48,18 @@ namespace EduGallery
         }
 
         private void OnSelectEntered(SelectEnterEventArgs args) => target?.Interact();
+
+        private void Update()
+        {
+            if (target == null || !interactable.isHovered) return;
+            foreach (var hovering in interactable.interactorsHovering)
+            {
+                // Grip and trigger together: the grip already pressed it.
+                if (hovering is IXRSelectInteractor selector && interactable.IsSelected(selector)) continue;
+                if (!VRTriggers.WasPressedThisFrame(hovering.handedness)) continue;
+                target.Interact();
+                return;
+            }
+        }
     }
 }
