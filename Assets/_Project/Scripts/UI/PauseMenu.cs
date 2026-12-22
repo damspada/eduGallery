@@ -237,10 +237,12 @@ namespace EduGallery
                 wanted = Mathf.Min(wanted, Mathf.Max(0.45f, hit.distance - 0.15f));
             }
 
-            Vector3 position = head.position + forward * wanted + Vector3.down * 0.08f;
+            // On the small screen of a phone the menu fills the height of the screen.
+            bool phone = TouchControls.Active;
+            Vector3 position = head.position + forward * wanted + (phone ? Vector3.zero : Vector3.down * 0.08f);
             Quaternion rotation = Quaternion.LookRotation(forward, Vector3.up);
             // Closer to a wall the menu gets smaller, so it looks the same size.
-            Vector3 size = Vector3.one * (wanted / distance);
+            Vector3 size = Vector3.one * (wanted / distance) * (phone ? 1.55f : 1f);
             if (snap)
             {
                 transform.SetPositionAndRotation(position, rotation);
