@@ -1,0 +1,976 @@
+{
+"entries": [
+{
+"en": "The door is open! On we go.",
+"fr": "La porte est ouverte ! En avant !"
+},
+{
+"en": "Oops! That one wandered off. I put it back in its place.",
+"fr": "Oups ! Cet objet s'était égaré. Je l'ai remis à sa place."
+},
+{
+"en": "Your controllers: the grip button on the side takes things, and the trigger under your finger presses buttons and opens the plaques. To move, push a stick forward, aim at the floor and let go. Push the right stick to the side to turn. The menu button on the left controller pauses the game.",
+"fr": "Tes manettes : la gâchette latérale (grip) sert à prendre les objets, et la gâchette sous ton index (trigger) appuie sur les boutons et ouvre les plaques. Pour te déplacer, pousse un joystick vers l'avant, vise le sol et relâche. Pousse le joystick droit sur le côté pour tourner. Le bouton menu de la manette gauche met le jeu en pause."
+},
+{
+"en": "Walk with the W, A, S and D keys and look around with the mouse. Click to take things, press buttons and open the plaques. Press Escape to pause the game.",
+"fr": "Marche avec les touches Z, Q, S et D (ou les flèches) et regarde autour de toi avec la souris. Clique pour prendre les objets, appuyer sur les boutons et ouvrir les plaques. Appuie sur Échap pour mettre le jeu en pause."
+},
+{
+"en": "Water Lilies\nClaude Monet, 1906",
+"fr": "Nymphéas\nClaude Monet, 1906"
+},
+{
+"en": "blue",
+"fr": "bleu"
+},
+{
+"en": "red",
+"fr": "rouge"
+},
+{
+"en": "1870-1900, France.\nPainted outdoors, fast, to catch the light of one moment.",
+"fr": "1870-1900, France.\nOn peint dehors, vite, pour saisir la lumière d'un instant."
+},
+{
+"en": "Impressionism",
+"fr": "Impressionnisme"
+},
+{
+"en": "Welcome to Impressionism. These artists painted outdoors, fast, to catch the light of one moment. Oh no! The Thinker is in pieces, and somebody washed the colours out of the Water Lilies. And is that really Monet's sunrise? Look closely.",
+"fr": "Bienvenue dans la salle de l'Impressionnisme. Ces artistes peignaient dehors, vite, pour saisir la lumière d'un instant. Oh non ! Le Penseur est en morceaux, et quelqu'un a effacé les couleurs des Nymphéas. Et c'est vraiment le soleil levant de Monet ? Regarde bien."
+},
+{
+"en": "Look closely",
+"fr": "Regarde bien"
+},
+{
+"en": "Look at the big painting and find the details.",
+"fr": "Regarde le grand tableau et trouve les détails."
+},
+{
+"en": "Step back to see the whole painting, then look straight at the detail for a moment. The signature is in the bottom left corner.",
+"fr": "Recule pour voir tout le tableau, puis fixe le détail pendant un moment. La signature est dans le coin en bas à gauche."
+},
+{
+"en": "You have sharp eyes! This painting (1872) gave Impressionism its name: a critic used the title to laugh at the new style.",
+"fr": "Tu as l'œil ! Ce tableau (1872) a donné son nom à l'impressionnisme : un critique s'est servi du titre pour se moquer de ce nouveau style."
+},
+{
+"en": "Point at the detail with a controller and hold the trigger until the ring is full. The signature is in the bottom left corner.",
+"fr": "Vise le détail avec une manette et garde la gâchette (index) appuyée jusqu'à ce que le cercle soit plein. La signature est dans le coin en bas à gauche."
+},
+{
+"en": "the orange sun",
+"fr": "le soleil orange"
+},
+{
+"en": "the small boat with the fisherman",
+"fr": "la petite barque du pêcheur"
+},
+{
+"en": "the signature of the painter",
+"fr": "la signature du peintre"
+},
+{
+"en": "Mix the colours",
+"fr": "Mélange les couleurs"
+},
+{
+"en": "Three patches are white. Dip the brush in TWO pots to mix a colour, then paint the patch with that name. Water cleans the brush.",
+"fr": "Trois taches sont blanches. Trempe le pinceau dans DEUX pots pour mélanger une couleur, puis peins la tache qui porte ce nom. L'eau nettoie le pinceau."
+},
+{
+"en": "Red + yellow = orange.  Yellow + blue = green.  Red + blue = violet.",
+"fr": "Rouge + jaune = orange.  Jaune + bleu = vert.  Rouge + bleu = violet."
+},
+{
+"en": "The Water Lilies are complete! Monet painted his garden pond about 250 times.",
+"fr": "Les Nymphéas sont complets ! Monet a peint le bassin de son jardin environ 250 fois."
+},
+{
+"en": "The broken statue",
+"fr": "La statue brisée"
+},
+{
+"en": "The Thinker is in three pieces! Rebuild it on the pedestal, from the bottom to the top.",
+"fr": "Le Penseur est en trois morceaux ! Reconstruis-le sur le socle, de bas en haut."
+},
+{
+"en": "Start with the piece that has the rock and the legs. The head goes on last.",
+"fr": "Commence par le morceau avec le rocher et les jambes. La tête se pose en dernier."
+},
+{
+"en": "The Thinker is back! Rodin made him for a huge bronze door about Dante's poem, The Divine Comedy.",
+"fr": "Le Penseur est de retour ! Rodin l'a créé pour une immense porte en bronze inspirée du poème de Dante, La Divine Comédie."
+},
+{
+"en": "yellow",
+"fr": "jaune"
+},
+{
+"en": "green",
+"fr": "vert"
+},
+{
+"en": "Dance at Le Moulin de la Galette\nPierre-Auguste Renoir, 1876",
+"fr": "Bal du moulin de la Galette\nPierre-Auguste Renoir, 1876"
+},
+{
+"en": "Modern Art",
+"fr": "Art moderne"
+},
+{
+"en": "Impression, Sunrise\nClaude Monet, 1872",
+"fr": "Impression, soleil levant\nClaude Monet, 1872"
+},
+{
+"en": "water",
+"fr": "eau"
+},
+{
+"en": "violet",
+"fr": "violet"
+},
+{
+"en": "orange",
+"fr": "orange"
+},
+{
+"en": "The Thinker\nAuguste Rodin, 1904",
+"fr": "Le Penseur\nAuguste Rodin, 1904"
+},
+{
+"en": "wood",
+"fr": "bois"
+},
+{
+"en": "1400-1550, Italy.\nArtists study nature and the human body: art looks real again.",
+"fr": "1400-1550, Italie.\nLes artistes étudient la nature et le corps humain : l'art redevient réaliste."
+},
+{
+"en": "marble",
+"fr": "marbre"
+},
+{
+"en": "bronze",
+"fr": "bronze"
+},
+{
+"en": "Renaissance",
+"fr": "Renaissance"
+},
+{
+"en": "Room one: the Renaissance. Five hundred years ago, in Italy, artists began to study nature and the human body, and art looked real again. But look: a word is missing from David's label, and the Birth of Venus is in pieces!",
+"fr": "Salle un : la Renaissance. Il y a cinq cents ans, en Italie, les artistes ont commencé à étudier la nature et le corps humain, et l'art est redevenu réaliste. Mais regarde : il manque un mot sur l'étiquette de David, et La Naissance de Vénus est en morceaux !"
+},
+{
+"en": "The missing word",
+"fr": "Le mot manquant"
+},
+{
+"en": "Read the sentence. Grab the right word and place it on the plate.",
+"fr": "Lis la phrase. Prends le bon mot et pose-le sur le socle."
+},
+{
+"en": "Look at the statue in the middle of the room: it is made of white stone.",
+"fr": "Regarde la statue au milieu de la salle : elle est faite d'une pierre blanche."
+},
+{
+"en": "Correct! Michelangelo was 26 when he carved David (1501-1504).",
+"fr": "Exact ! Michel-Ange avait 26 ans quand il a sculpté David (1501-1504)."
+},
+{
+"en": "Michelangelo carved the statue of David from a single block of ____.",
+"fr": "Michel-Ange a sculpté la statue de David dans un seul bloc de ____."
+},
+{
+"en": "The broken painting",
+"fr": "Le tableau en morceaux"
+},
+{
+"en": "This painting is in pieces! Find the 6 pieces around the room and put each one in its place in the frame.",
+"fr": "Ce tableau est en morceaux ! Trouve les 6 morceaux dans la salle et remets chacun à sa place dans le cadre."
+},
+{
+"en": "The pieces lean low against the two side walls. Venus stands on a shell in the middle of the painting.",
+"fr": "Les morceaux sont posés en bas, contre les deux murs latéraux. Vénus se tient sur un coquillage, au milieu du tableau."
+},
+{
+"en": "The Birth of Venus is whole again! Botticelli painted it around 1485.",
+"fr": "La Naissance de Vénus est de nouveau entière ! Botticelli l'a peinte vers 1485."
+},
+{
+"en": "David\nMichelangelo, 1504",
+"fr": "David\nMichel-Ange, 1504"
+},
+{
+"en": "Romanticism",
+"fr": "Romantisme"
+},
+{
+"en": "QUIT",
+"fr": "QUITTER"
+},
+{
+"en": "Four rooms, four ages of art",
+"fr": "Quatre salles, quatre époques de l'art"
+},
+{
+"en": "Tutorial: grab the golden key and put it on the red cushion.",
+"fr": "Tutoriel : prends la clé dorée et pose-la sur le coussin rouge."
+},
+{
+"en": "Exit",
+"fr": "Sortie"
+},
+{
+"en": "START",
+"fr": "COMMENCER"
+},
+{
+"en": "The Starry Night\nVincent van Gogh, 1889",
+"fr": "La Nuit étoilée\nVincent van Gogh, 1889"
+},
+{
+"en": "Pietà\nMichelangelo, 1499",
+"fr": "Pietà\nMichel-Ange, 1499"
+},
+{
+"en": "PLAY AGAIN",
+"fr": "REJOUER"
+},
+{
+"en": "Venus de Milo\nAlexandros of Antioch, about 130 BC",
+"fr": "Vénus de Milo\nAlexandros d'Antioche, vers 130 av. J.-C."
+},
+{
+"en": "Lobby",
+"fr": "Hall d'entrée"
+},
+{
+"en": "Mona Lisa\nLeonardo da Vinci, 1503",
+"fr": "La Joconde\nLéonard de Vinci, 1503"
+},
+{
+"en": "Something went wrong in the museum last night...\n\nPress START to wake up Marcus, your guide.",
+"fr": "Il s'est passé quelque chose au musée cette nuit...\n\nAppuie sur COMMENCER pour réveiller Marcus, ton guide."
+},
+{
+"en": "Psst! Up here! I am Marcus, the oldest face in this museum. Last night somebody played tricks in every room: paintings in pieces, a broken statue, locked doors. I have no hands, so I need yours! First, a little test: put the golden key on the red cushion.",
+"fr": "Psst ! Là-haut ! Je suis Marcus, le plus vieux visage de ce musée. Cette nuit, quelqu'un a joué des tours dans toutes les salles : des tableaux en morceaux, une statue cassée, des portes verrouillées. Je n'ai pas de mains, alors j'ai besoin des tiennes ! D'abord, un petit test : pose la clé dorée sur le coussin rouge."
+},
+{
+"en": "Tutorial",
+"fr": "Tutoriel"
+},
+{
+"en": "Point at the key and click to take it. Then point at the red cushion and click again to put it down.",
+"fr": "Vise la clé et clique pour la prendre. Puis vise le coussin rouge et clique encore pour la poser."
+},
+{
+"en": "Well done! The door on the left is open. Follow me into the museum!",
+"fr": "Bravo ! La porte de gauche est ouverte. Suis-moi dans le musée !"
+},
+{
+"en": "Point at the key and press the grip button to take it. Carry it above the red cushion and let go.",
+"fr": "Vise la clé et appuie sur la gâchette latérale (grip) pour la prendre. Porte-la au-dessus du coussin rouge et lâche-la."
+},
+{
+"en": "<b>HOW TO PLAY</b>\n\nW A S D or arrows: walk      Mouse: look\nLeft click: take, press, read a plaque\nHolding an object: point where it goes and click\nR + mouse: turn the object you hold\nEsc: pause, options, restart",
+"fr": "<b>COMMENT JOUER</b>\n\nZ Q S D ou flèches : marcher      Souris : regarder\nClic gauche : prendre, appuyer, lire une plaque\nObjet en main : vise sa place et clique\nR + souris : tourner l'objet en main\nÉchap : pause, options, recommencer"
+},
+{
+"en": "<b>HOW TO PLAY</b>\n\nGrip (side button): take, and let go\nTrigger (index finger): press, read a plaque\nStick forward: aim at the floor, let go to move\nRight stick left or right: turn\nMenu button (left controller): pause, options",
+"fr": "<b>COMMENT JOUER</b>\n\nGâchette latérale (grip) : prendre et lâcher\nGâchette (index) : appuyer, lire une plaque\nJoystick vers l'avant : viser le sol, lâcher pour bouger\nJoystick droit à gauche ou à droite : tourner\nBouton menu (manette gauche) : pause, options"
+},
+{
+"en": "Marcus\nRoman portrait bust",
+"fr": "Marcus\nBuste-portrait romain"
+},
+{
+"en": "CONTINUE",
+"fr": "CONTINUER"
+},
+{
+"en": "Wanderer above the Sea of Fog\nCaspar David Friedrich, 1818",
+"fr": "Le Voyageur contemplant une mer de nuages\nCaspar David Friedrich, 1818"
+},
+{
+"en": "Entrance",
+"fr": "Entrée"
+},
+{
+"en": "Hall of Fame",
+"fr": "Salle d'honneur"
+},
+{
+"en": "You did it! Every room is in order and the museum can open in the morning. Thank you, my friend: today you were my hands. Your results are on the wall.",
+"fr": "Tu as réussi ! Toutes les salles sont en ordre et le musée pourra ouvrir demain matin. Merci de tout cœur : aujourd'hui, tu as été mes mains. Tes résultats sont affichés au mur."
+},
+{
+"en": "EduGallery",
+"fr": "EduGallery"
+},
+{
+"en": "Action painting! Take the paint balls from the table and hit the 5 targets.",
+"fr": "Action painting ! Prends les boules de peinture sur la table et touche les 5 cibles."
+},
+{
+"en": "1880-1950.\nNo more copying reality: strong colours, simple shapes, new ideas.",
+"fr": "1880-1950.\nFini de copier la réalité : couleurs fortes, formes simples, idées nouvelles."
+},
+{
+"en": "Composition with Red, Blue and Yellow\nPiet Mondrian, 1930",
+"fr": "Composition en rouge, bleu et jaune\nPiet Mondrian, 1930"
+},
+{
+"en": "Turn the tile",
+"fr": "Tourner la tuile"
+},
+{
+"en": "The Scream\nEdvard Munch, 1893",
+"fr": "Le Cri\nEdvard Munch, 1893"
+},
+{
+"en": "Composition VIII\nWassily Kandinsky, 1923",
+"fr": "Composition VIII\nWassily Kandinsky, 1923"
+},
+{
+"en": "Portrait of Pablo Picasso\nJuan Gris, 1912",
+"fr": "Portrait de Pablo Picasso\nJuan Gris, 1912"
+},
+{
+"en": "The last room: modern art. These artists stopped copying reality. Cubists showed a face from many sides at once, and others threw paint at the canvas! Put the portrait in order, then make a masterpiece of your own.",
+"fr": "La dernière salle : l'art moderne. Ces artistes ont arrêté de copier la réalité. Les cubistes montraient un visage sous plusieurs angles à la fois, et d'autres lançaient de la peinture sur la toile ! Remets le portrait en ordre, puis crée ton propre chef-d'œuvre."
+},
+{
+"en": "The scrambled portrait",
+"fr": "Le portrait mélangé"
+},
+{
+"en": "This portrait is scrambled. Select a tile to turn it, until the picture is right.",
+"fr": "Ce portrait est mélangé. Sélectionne une tuile pour la faire tourner, jusqu'à retrouver la bonne image."
+},
+{
+"en": "Start from the edges: the dark background must stay outside. Each press turns a tile by a quarter.",
+"fr": "Commence par les bords : le fond sombre doit rester à l'extérieur. Chaque appui fait tourner une tuile d'un quart de tour."
+},
+{
+"en": "Portrait of Pablo Picasso by Juan Gris (1912): a Cubist painting of one of the two inventors of Cubism.",
+"fr": "Portrait de Pablo Picasso de Juan Gris (1912) : un tableau cubiste qui représente l'un des deux inventeurs du cubisme."
+},
+{
+"en": "Action painting",
+"fr": "Action painting"
+},
+{
+"en": "Go closer to the canvas before you throw. Aim with the pointer and click to throw a ball.",
+"fr": "Approche-toi de la toile avant de lancer. Vise avec le pointeur et clique pour lancer une boule."
+},
+{
+"en": "A masterpiece! Jackson Pollock painted like this: he dripped and threw paint, and the movement of the artist was part of the artwork.",
+"fr": "Un chef-d'œuvre ! Jackson Pollock peignait comme ça : il faisait couler et projetait la peinture, et le mouvement de l'artiste faisait partie de l'œuvre."
+},
+{
+"en": "Go closer to the canvas. Hold a ball with the grip button, swing your arm towards a target and let go.",
+"fr": "Approche-toi de la toile. Tiens une boule avec la gâchette latérale (grip), balance ton bras vers une cible et lâche la boule."
+},
+{
+"en": "The Raft of the Medusa\nThéodore Géricault, 1819",
+"fr": "Le Radeau de La Méduse\nThéodore Géricault, 1819"
+},
+{
+"en": "Hang the four cards in order of time, from the oldest (1) to the newest (4). The years are on the plaques of the artworks.",
+"fr": "Accroche les quatre cartes dans l'ordre chronologique, de la plus ancienne (1) à la plus récente (4). Les années sont sur les plaques des œuvres."
+},
+{
+"en": "1st digit: 1",
+"fr": "1er chiffre : 1"
+},
+{
+"en": "Liberty Leading the People\nEugène Delacroix, 1830",
+"fr": "La Liberté guidant le peuple\nEugène Delacroix, 1830"
+},
+{
+"en": "4 - newest",
+"fr": "4 - la plus récente"
+},
+{
+"en": "Bronze horse\nRomantic artists loved wild animals.\nYou may pick it up.",
+"fr": "Cheval en bronze\nLes artistes romantiques aimaient les animaux sauvages.\nTu peux le prendre."
+},
+{
+"en": "Mona Lisa",
+"fr": "La Joconde"
+},
+{
+"en": "1 - oldest",
+"fr": "1 - la plus ancienne"
+},
+{
+"en": "The Raft of the Medusa",
+"fr": "Le Radeau de La Méduse"
+},
+{
+"en": "A 4-digit code opens this lock. Three digits are in invisible ink on the walls: use the UV flashlight. The fourth is under the bronze horse.",
+"fr": "Un code à 4 chiffres ouvre ce cadenas. Trois chiffres sont écrits à l'encre invisible sur les murs : utilise la lampe UV. Le quatrième est sous le cheval en bronze."
+},
+{
+"en": "Impression, Sunrise",
+"fr": "Impression, soleil levant"
+},
+{
+"en": "1800-1850.\nStrong feelings: storms, heroes, wild nature and dramatic light.",
+"fr": "1800-1850.\nDes émotions fortes : tempêtes, héros, nature sauvage et lumière dramatique."
+},
+{
+"en": "This is Romanticism. The Romantic painters loved strong feelings: storms, heroes, wild animals. The trickster locked this door with a secret code, and mixed up my timeline cards. Take the flashlight: it shows what the eye cannot see.",
+"fr": "Voici la salle du Romantisme. Les peintres romantiques aimaient les émotions fortes : les tempêtes, les héros, les animaux sauvages. Le farceur a verrouillé cette porte avec un code secret, et il a mélangé mes cartes de la frise chronologique. Prends la lampe torche : elle montre ce que l'œil ne voit pas."
+},
+{
+"en": "The secret code",
+"fr": "Le code secret"
+},
+{
+"en": "Point the flashlight at the walls, also near the corners. Then pick up the bronze horse and look under its base. The code is the year Friedrich painted the Wanderer.",
+"fr": "Éclaire les murs avec la lampe, même près des coins. Ensuite, prends le cheval en bronze et regarde sous son socle. Le code, c'est l'année où Friedrich a peint Le Voyageur."
+},
+{
+"en": "1818: the year of Wanderer above the Sea of Fog. Art experts really use UV light to find hidden details in paintings!",
+"fr": "1818 : l'année du Voyageur contemplant une mer de nuages. Les experts en art utilisent vraiment la lumière UV pour trouver des détails cachés dans les tableaux !"
+},
+{
+"en": "The timeline",
+"fr": "La frise chronologique"
+},
+{
+"en": "The Mona Lisa is from the Renaissance, so it is the oldest. Impression, Sunrise is the newest.",
+"fr": "La Joconde date de la Renaissance, c'est donc la plus ancienne. Impression, soleil levant est la plus récente."
+},
+{
+"en": "Right! Mona Lisa (1503), The Raft of the Medusa (1819), Liberty Leading the People (1830), Impression, Sunrise (1872).",
+"fr": "C'est juste ! La Joconde (1503), Le Radeau de La Méduse (1819), La Liberté guidant le peuple (1830), Impression, soleil levant (1872)."
+},
+{
+"en": "Liberty Leading the People",
+"fr": "La Liberté guidant le peuple"
+},
+{
+"en": "4th digit: 8",
+"fr": "4e chiffre : 8"
+},
+{
+"en": "3rd digit: 1",
+"fr": "3e chiffre : 1"
+},
+{
+"en": "2nd digit: 8",
+"fr": "2e chiffre : 8"
+},
+{
+"en": "The Scream",
+"fr": "Le Cri"
+},
+{
+"en": "Expressionism",
+"fr": "Expressionnisme"
+},
+{
+"en": "A figure on a bridge holds its face under a red sky. Expressionist painters change shapes and colours to show an emotion, here fear and anxiety.",
+"fr": "Un personnage sur un pont se tient le visage sous un ciel rouge. Les peintres expressionnistes déforment les formes et les couleurs pour montrer une émotion, ici la peur et l'angoisse."
+},
+{
+"en": "A woman with the French flag leads the people of Paris in the revolution of 1830. She is not a real person: she is the idea of freedom.",
+"fr": "Une femme qui porte le drapeau français guide le peuple de Paris pendant la révolution de 1830. Ce n'est pas une vraie personne : elle représente l'idée de liberté."
+},
+{
+"en": "Wanderer above the Sea of Fog",
+"fr": "Le Voyageur contemplant une mer de nuages"
+},
+{
+"en": "A man stands alone on a rock and looks at the mountains in the fog. We see him from behind, so we look at nature with him. Nature is huge, the person is small.",
+"fr": "Un homme se tient seul sur un rocher et regarde les montagnes dans le brouillard. On le voit de dos, alors on regarde la nature avec lui. La nature est immense, l'être humain est tout petit."
+},
+{
+"en": "The Birth of Venus",
+"fr": "La Naissance de Vénus"
+},
+{
+"en": "Venus, the goddess of love, arrives from the sea on a shell. Renaissance artists loved the stories of ancient Greece and Rome.",
+"fr": "Vénus, la déesse de l'amour, arrive de la mer sur un coquillage. Les artistes de la Renaissance adoraient les histoires de la Grèce et de la Rome antiques."
+},
+{
+"en": "The harbour of Le Havre at sunrise, painted quickly with visible brush strokes. The name \"Impressionism\" comes from the title of this painting.",
+"fr": "Le port du Havre au lever du soleil, peint rapidement, avec des coups de pinceau bien visibles. Le mot « impressionnisme » vient du titre de ce tableau."
+},
+{
+"en": "A true story: after a shipwreck, 150 people were left on a raft and only 15 survived. The bodies form a pyramid that rises to the man who waves at a far ship.",
+"fr": "Une histoire vraie : après un naufrage, 150 personnes se sont retrouvées sur un radeau, et seulement 15 ont survécu. Les corps forment une pyramide qui monte jusqu'à l'homme qui fait signe à un bateau au loin."
+},
+{
+"en": "The School of Athens",
+"fr": "L'École d'Athènes"
+},
+{
+"en": "The great thinkers of ancient Greece meet in one building. In the centre are Plato and Aristotle. Raphael painted Plato with the face of Leonardo da Vinci.",
+"fr": "Les grands penseurs de la Grèce antique se retrouvent dans un même bâtiment. Au centre, il y a Platon et Aristote. Raphaël a peint Platon avec le visage de Léonard de Vinci."
+},
+{
+"en": "The Starry Night",
+"fr": "La Nuit étoilée"
+},
+{
+"en": "Post-Impressionism",
+"fr": "Post-impressionnisme"
+},
+{
+"en": "The view from Van Gogh's window, painted from memory. The sky moves like waves: he painted what he felt, not only what he saw.",
+"fr": "La vue depuis la fenêtre de Van Gogh, peinte de mémoire. Le ciel bouge comme des vagues : il a peint ce qu'il ressentait, pas seulement ce qu'il voyait."
+},
+{
+"en": "Water Lilies",
+"fr": "Nymphéas"
+},
+{
+"en": "Monet built a pond in his garden and painted it for 30 years, at every hour and in every season, to show how light changes colours.",
+"fr": "Monet a créé un bassin dans son jardin et l'a peint pendant 30 ans, à toute heure et en toute saison, pour montrer comment la lumière change les couleurs."
+},
+{
+"en": "The Thinker",
+"fr": "Le Penseur"
+},
+{
+"en": "Modern sculpture",
+"fr": "Sculpture moderne"
+},
+{
+"en": "A man thinks so hard that his whole body is tense, down to his toes. Rodin left the surface rough, with the marks of his fingers, like brush strokes in bronze.",
+"fr": "Un homme réfléchit si fort que tout son corps est tendu, jusqu'aux orteils. Rodin a laissé la surface rugueuse, avec les traces de ses doigts, comme des coups de pinceau dans le bronze."
+},
+{
+"en": "The most famous portrait in the world. Leonardo used \"sfumato\": soft, smoky edges with no hard lines. Her eyes seem to follow you around the room.",
+"fr": "Le portrait le plus célèbre du monde. Léonard a utilisé le « sfumato » : des contours doux et vaporeux, sans lignes dures. Ses yeux semblent te suivre partout dans la salle."
+},
+{
+"en": "Venus de Milo",
+"fr": "Vénus de Milo"
+},
+{
+"en": "about 130 BC",
+"fr": "vers 130 av. J.-C."
+},
+{
+"en": "Ancient Greece",
+"fr": "Grèce antique"
+},
+{
+"en": "A marble goddess found in 1820 on the Greek island of Milos. Nobody knows what her lost arms were doing. Renaissance artists studied ancient statues like this one.",
+"fr": "Une déesse en marbre découverte en 1820 sur l'île grecque de Milos. Personne ne sait ce que faisaient ses bras disparus. Les artistes de la Renaissance étudiaient des statues antiques comme celle-ci."
+},
+{
+"en": "Pietà",
+"fr": "Pietà"
+},
+{
+"en": "Mary holds the body of Jesus. Michelangelo was only 24 when he finished it. It is the only work he ever signed: his name is on the band across Mary's chest.",
+"fr": "Marie tient le corps de Jésus. Michel-Ange n'avait que 24 ans quand il l'a terminée. C'est la seule œuvre qu'il ait jamais signée : son nom est gravé sur le ruban qui traverse la poitrine de Marie."
+},
+{
+"en": "Dance at Le Moulin de la Galette",
+"fr": "Bal du moulin de la Galette"
+},
+{
+"en": "A Sunday afternoon dance in Paris. Look at the spots of sunlight that fall through the trees on the people: Renoir painted light, not details.",
+"fr": "Un bal, un dimanche après-midi, à Paris. Regarde les taches de soleil qui tombent sur les gens à travers les arbres : Renoir a peint la lumière, pas les détails."
+},
+{
+"en": "Composition VIII",
+"fr": "Composition VIII"
+},
+{
+"en": "Abstract art",
+"fr": "Art abstrait"
+},
+{
+"en": "Circles, triangles and lines, like music you can see. Kandinsky was one of the first painters of abstract art: paintings that show no objects at all.",
+"fr": "Des cercles, des triangles et des lignes, comme une musique qu'on peut voir. Kandinsky a été l'un des premiers peintres de l'art abstrait : des tableaux qui ne montrent aucun objet."
+},
+{
+"en": "Portrait of Pablo Picasso",
+"fr": "Portrait de Pablo Picasso"
+},
+{
+"en": "Cubism",
+"fr": "Cubisme"
+},
+{
+"en": "Cubist painters show a person from many sides at the same time, broken into flat geometric pieces. Gris painted his friend Picasso, the inventor of Cubism.",
+"fr": "Les peintres cubistes montrent une personne sous plusieurs angles en même temps, découpée en morceaux géométriques plats. Gris a peint son ami Picasso, l'un des inventeurs du cubisme."
+},
+{
+"en": "The Last Supper",
+"fr": "La Cène"
+},
+{
+"en": "A wall painting in Milan. All the lines of the room meet behind the head of Jesus: this is linear perspective, a great discovery of the Renaissance.",
+"fr": "Une peinture murale à Milan. Toutes les lignes de la salle se rejoignent derrière la tête de Jésus : c'est la perspective linéaire, une grande découverte de la Renaissance."
+},
+{
+"en": "David",
+"fr": "David"
+},
+{
+"en": "A marble statue more than 5 metres tall. It shows the young hero David before he fights the giant Goliath. Michelangelo studied the human body to make it look alive.",
+"fr": "Une statue en marbre de plus de 5 mètres de haut. Elle représente le jeune héros David avant son combat contre le géant Goliath. Michel-Ange a étudié le corps humain pour qu'elle ait l'air vivante."
+},
+{
+"en": "Composition with Red, Blue and Yellow",
+"fr": "Composition en rouge, bleu et jaune"
+},
+{
+"en": "Only black lines, white, and the three primary colours. Mondrian wanted an art made of pure order and balance, with nothing copied from the real world.",
+"fr": "Seulement des lignes noires, du blanc et les trois couleurs primaires. Mondrian voulait un art fait d'ordre pur et d'équilibre, sans rien copier du monde réel."
+},
+{
+"en": "Close",
+"fr": "Fermer"
+},
+{
+"en": "Read about \"{0}\"",
+"fr": "Lire « {0} »"
+},
+{
+"en": "Click: grab",
+"fr": "Clic : prendre"
+},
+{
+"en": "Click: put it here",
+"fr": "Clic : poser ici"
+},
+{
+"en": "Wheel: closer / farther    Hold R + mouse: turn",
+"fr": "Molette : rapprocher / éloigner    R + souris : tourner"
+},
+{
+"en": "Click: throw",
+"fr": "Clic : lancer"
+},
+{
+"en": "Click: let go",
+"fr": "Clic : lâcher"
+},
+{
+"en": "How it went",
+"fr": "Ton bilan"
+},
+{
+"en": "{0} wrong",
+"fr": "erreurs : {0}"
+},
+{
+"en": "hint",
+"fr": "indice"
+},
+{
+"en": "You escaped the museum!",
+"fr": "Évasion réussie !"
+},
+{
+"en": "Score: {0}",
+"fr": "Score : {0}"
+},
+{
+"en": "(new record!)",
+"fr": "(nouveau record !)"
+},
+{
+"en": "Time: {0}",
+"fr": "Temps : {0}"
+},
+{
+"en": "Artworks read: {0} / {1}",
+"fr": "Œuvres lues : {0} / {1}"
+},
+{
+"en": "Medals: {0} gold, {1} silver, {2} bronze",
+"fr": "Médailles : {0} or, {1} argent, {2} bronze"
+},
+{
+"en": "Best score: {0}",
+"fr": "Meilleur score : {0}"
+},
+{
+"en": "A perfect visit: every puzzle solved without help!",
+"fr": "Une visite parfaite : toutes les énigmes résolues sans aide !"
+},
+{
+"en": "Next time, look again at \"{0}\" in {1}: it was your hardest puzzle.",
+"fr": "La prochaine fois, revois « {0} » ({1}) : c'était ton énigme la plus difficile."
+},
+{
+"en": "Next time, take your time in {0}: it had your hardest puzzle.",
+"fr": "La prochaine fois, prends ton temps ici : {0}. C'est là qu'était ton énigme la plus difficile."
+},
+{
+"en": "Explore four art eras.\nSolve the puzzles to open each door.",
+"fr": "Explore quatre époques de l'art.\nRésous les énigmes pour ouvrir chaque porte."
+},
+{
+"en": "Best score: {0}\nBest time: {1}\nGames played: {2}",
+"fr": "Meilleur score : {0}\nMeilleur temps : {1}\nParties jouées : {2}"
+},
+{
+"en": "All puzzles solved! The door is open.",
+"fr": "Toutes les énigmes sont résolues ! La porte est ouverte."
+},
+{
+"en": "Puzzles solved: {0}/{1}",
+"fr": "Énigmes résolues : {0}/{1}"
+},
+{
+"en": "Welcome to EduGallery",
+"fr": "Bienvenue dans EduGallery"
+},
+{
+"en": "Score {0}",
+"fr": "Score {0}"
+},
+{
+"en": "Nothing is lost in this room",
+"fr": "Aucun objet perdu ici"
+},
+{
+"en": "+{0} cm taller",
+"fr": "+{0} cm"
+},
+{
+"en": "On",
+"fr": "Oui"
+},
+{
+"en": "Smooth",
+"fr": "Fluide"
+},
+{
+"en": "Walk",
+"fr": "Marcher"
+},
+{
+"en": "Resume",
+"fr": "Reprendre"
+},
+{
+"en": "Restart this room",
+"fr": "Recommencer la salle"
+},
+{
+"en": "Restart the game",
+"fr": "Recommencer le jeu"
+},
+{
+"en": "Bring back lost objects",
+"fr": "Ramener les objets perdus"
+},
+{
+"en": "Options",
+"fr": "Options"
+},
+{
+"en": "Main menu",
+"fr": "Menu principal"
+},
+{
+"en": "Quit",
+"fr": "Quitter"
+},
+{
+"en": "Subtitles",
+"fr": "Sous-titres"
+},
+{
+"en": "Language",
+"fr": "Langue"
+},
+{
+"en": "Turning",
+"fr": "Rotation"
+},
+{
+"en": "Left stick",
+"fr": "Stick gauche"
+},
+{
+"en": "Comfort mode",
+"fr": "Mode confort"
+},
+{
+"en": "My height",
+"fr": "Ma taille"
+},
+{
+"en": "Back",
+"fr": "Retour"
+},
+{
+"en": "Off",
+"fr": "Non"
+},
+{
+"en": "In steps",
+"fr": "Par crans"
+},
+{
+"en": "Teleport",
+"fr": "Téléportation"
+},
+{
+"en": "Click:",
+"fr": "Clic :"
+},
+{
+"en": "Sure? Press again",
+"fr": "Vraiment ? Appuie encore"
+},
+{
+"en": "{0}, by {1}.",
+"fr": "{0}, de {1}."
+},
+{
+"en": "Find on the painting ({0}/{1}):",
+"fr": "Trouve sur le tableau ({0}/{1}) :"
+},
+{
+"en": "Point at it and hold the trigger.",
+"fr": "Vise le détail et garde la gâchette appuyée."
+},
+{
+"en": "Look at the painting and find ({0}/{1}):",
+"fr": "Regarde le tableau et trouve ({0}/{1}) :"
+},
+{
+"en": "Click: wash the brush",
+"fr": "Clic : laver le pinceau"
+},
+{
+"en": "Click: dip the brush",
+"fr": "Clic : tremper le pinceau"
+},
+{
+"en": "Targets left: {0}",
+"fr": "Cibles restantes : {0}"
+},
+{
+"en": "Hint:",
+"fr": "Indice :"
+},
+{
+"en": "The museum's word",
+"fr": "Le mot du musée"
+},
+{
+"en": "The last lock! Each door you opened showed a golden letter. Put the four letters on the lectern in the order of your visit.",
+"fr": "Le dernier cadenas ! Chaque porte que tu as ouverte a fait apparaître une lettre dorée. Pose les quatre lettres sur le pupitre dans l'ordre de ta visite."
+},
+{
+"en": "The letters were M, U, S and E. Start with the letter of the Renaissance.",
+"fr": "Les lettres étaient M, U, S et E. Commence par la lettre de la Renaissance."
+},
+{
+"en": "MUSE! In ancient Greece the Muses were the nine goddesses of the arts, and a museum is the house of the Muses. You did it: the museum can open in the morning. Thank you, my friend: today you were my hands. Your results are on the wall!",
+"fr": "MUSE ! Dans la Grèce antique, les Muses étaient les neuf déesses des arts, et un musée, c'est la maison des Muses. Tu as réussi : le musée pourra ouvrir demain matin. Merci de tout cœur : aujourd'hui, tu as été mes mains. Tes résultats sont affichés au mur !"
+},
+{
+"en": "Welcome back to the lobby! Every room is in order, but the trickster left one last lock. Remember the golden letters above the four doors? Put them in order on the lectern.",
+"fr": "Bon retour dans le hall d'entrée ! Toutes les salles sont en ordre, mais le farceur a laissé un dernier cadenas. Tu te souviens des lettres dorées au-dessus des quatre portes ? Remets-les dans l'ordre sur le pupitre."
+},
+{
+"en": "Look above the door: a golden letter appeared. M! Remember it.",
+"fr": "Regarde au-dessus de la porte : une lettre dorée est apparue. M ! Retiens-la."
+},
+{
+"en": "Another golden letter, above the door: U.",
+"fr": "Encore une lettre dorée, au-dessus de la porte : U."
+},
+{
+"en": "A new letter shines above the door: S.",
+"fr": "Une nouvelle lettre brille au-dessus de la porte : S."
+},
+{
+"en": "And the last letter, above the door: E. Keep all four in mind!",
+"fr": "Et voici la dernière lettre, au-dessus de la porte : E. Garde bien les quatre en tête !"
+},
+{
+"en": "The word of the museum",
+"fr": "Le mot du musée"
+},
+{
+"en": "Gold",
+"fr": "Or"
+},
+{
+"en": "Silver",
+"fr": "Argent"
+},
+{
+"en": "Bronze",
+"fr": "Bronze"
+},
+{
+"en": "Real height",
+"fr": "Taille réelle"
+},
+{
+"en": "Click: paint here",
+"fr": "Clic : peindre ici"
+},
+{
+"en": "Music",
+"fr": "Musique"
+},
+{
+"en": "Sounds",
+"fr": "Sons"
+},
+{
+"en": "Marcus's voice",
+"fr": "Voix de Marcus"
+},
+{
+"en": "Paused",
+"fr": "Pause"
+},
+{
+"en": "Press the menu button  ≡  on the left controller to go back to the game",
+"fr": "Appuie sur le bouton menu  ≡  de la manette gauche pour revenir au jeu"
+},
+{
+"en": "Press Esc to go back to the game",
+"fr": "Appuie sur Échap pour revenir au jeu"
+},
+{
+"en": "Solved!",
+"fr": "Résolu !"
+},
+{
+"en": "Michelangelo",
+"fr": "Michel-Ange"
+},
+{
+"en": "Leonardo da Vinci",
+"fr": "Léonard de Vinci"
+},
+{
+"en": "Raphael",
+"fr": "Raphaël"
+},
+{
+"en": "Alexandros of Antioch",
+"fr": "Alexandros d'Antioche"
+},
+{
+"en": "Every room is in order again.\n\nOne last lock: the word on the lectern.",
+"fr": "Toutes les salles sont de nouveau en ordre.\n\nUn dernier cadenas : le mot sur le pupitre."
+}
+]
+}

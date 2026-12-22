@@ -842,6 +842,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: EduGallery::EduGallery.VRPlayer
   headCamera: {fileID: 1595672408}
+  foveation: 0.5
 --- !u!114 &1595672410 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1748222016861356527, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}

@@ -45,19 +45,21 @@ namespace EduGallery
         /// <summary>True when the player is in VR and this puzzle has a VR hint: Marcus says its own recording.</summary>
         public bool UsesVRHint => IsVR && !string.IsNullOrWhiteSpace(vrHint);
 
-        /// <summary>The hint for the platform of the player.</summary>
+        /// <summary>The hint for the platform of the player (in English: Marcus and the label translate it).</summary>
         public string Hint => UsesVRHint ? vrHint : hint;
 
-        /// <summary>The instructions for the platform of the player.</summary>
+        /// <summary>The instructions for the platform of the player (in English).</summary>
         protected string Instructions => IsVR && !string.IsNullOrWhiteSpace(vrInstructions) ? vrInstructions : instructions;
 
-        /// <summary>What the label shows before the hint. Puzzles with steps show the current step.</summary>
-        protected virtual string CurrentInstructions => Instructions;
+        /// <summary>What the label shows before the hint, in the language of the player. Puzzles with steps show the current step.</summary>
+        protected virtual string CurrentInstructions => Localization.T(Instructions);
 
         protected static bool IsVR => PlayerRig.Current is VRPlayer;
 
         private bool started;
         private float idleSeconds;
+
+        private bool listensToLanguage;
 
         /// <summary>Called by the room when the player enters it.</summary>
         public void Activate()
@@ -65,8 +67,35 @@ namespace EduGallery
             if (IsSolved) return;
             IsActive = true;
             OnActivated();
-            SetStatus(CurrentInstructions);
+            RefreshStatus();
+            if (!listensToLanguage)
+            {
+                listensToLanguage = true;
+                GameSettings.Changed += OnSettingsChanged;
+            }
         }
+
+        // The label is written again in the new language. (Not OnEnable: several puzzles have their own.)
+        private void OnSettingsChanged()
+        {
+            if (this == null)
+            {
+                GameSettings.Changed -= OnSettingsChanged;
+                return;
+            }
+            if (IsActive || IsSolved) RefreshStatus();
+        }
+
+        /// <summary>The text of the label now: instructions, then the hint once it is shown, or the solved text.</summary>
+        protected virtual string StatusText()
+        {
+            if (IsSolved) return Localization.T(string.IsNullOrEmpty(solvedText) ? "Solved!" : solvedText);
+            return HintWasShown
+                ? $"{CurrentInstructions}\n\n{Localization.T("Hint:")} {Localization.T(Hint)}"
+                : CurrentInstructions;
+        }
+
+        protected void RefreshStatus() => SetStatus(StatusText());
 
         protected virtual void OnActivated() { }
 
@@ -97,7 +126,7 @@ namespace EduGallery
         {
             if (IsSolved) return;
             IsSolved = true;
-            SetStatus(string.IsNullOrEmpty(solvedText) ? "Solved!" : solvedText);
+            RefreshStatus();
             GameEvents.RaisePuzzleSolved(this);
         }
 
@@ -112,7 +141,7 @@ namespace EduGallery
         private void ShowHint()
         {
             HintWasShown = true;
-            SetStatus($"{CurrentInstructions}\n\nHint: {Hint}");
+            RefreshStatus();
             GameEvents.RaiseHintShown(this);
         }
 

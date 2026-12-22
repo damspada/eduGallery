@@ -126,14 +126,12 @@ namespace EduGallery
         }
 
         protected override string CurrentInstructions => vr
-            ? $"Find on the painting ({current + 1}/{details.Length}):\n{clues[current]}\n" +
-              "Point at it and hold the trigger."
-            : $"Look at the painting and find ({current + 1}/{details.Length}):\n{clues[current]}";
+            ? Localization.F("Find on the painting ({0}/{1}):", current + 1, details.Length) + "\n" +
+              Localization.T(clues[current]) + "\n" + Localization.T("Point at it and hold the trigger.")
+            : Localization.F("Look at the painting and find ({0}/{1}):", current + 1, details.Length) + "\n" +
+              Localization.T(clues[current]);
 
-        private void ShowCurrentClue()
-        {
-            // A hint that was already shown stays visible for the next details.
-            SetStatus(HintWasShown ? $"{CurrentInstructions}\n\nHint: {Hint}" : CurrentInstructions);
-        }
+        // A hint that was already shown stays visible for the next details.
+        private void ShowCurrentClue() => RefreshStatus();
     }
 }

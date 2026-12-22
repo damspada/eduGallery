@@ -23,18 +23,31 @@ namespace EduGallery
         public bool needsConfirmation;
 
         private XRSimpleInteractable xr;
-        private string text;
+        private string text;      // in English
+        private string shown;     // in the language of the player
         private float confirmUntil = -1f;
         private float hover;
         private bool wasHovered;
 
-        public string Prompt => "Click: " + text;
+        public string Prompt => Localization.T("Click:") + " " + shown;
         public bool IsHovered => DesktopHovered == this || (xr != null && xr.isHovered);
 
         public void SetText(string value)
         {
             text = value;
-            if (Time.unscaledTime >= confirmUntil) label.text = value;
+            Translate();
+        }
+
+        private void Translate()
+        {
+            shown = Localization.T(text);
+            if (label != null && Time.unscaledTime >= confirmUntil) label.text = shown;
+        }
+
+        private void OnEnable()
+        {
+            GameSettings.Changed += Translate;
+            Translate();
         }
 
         /// <summary>Makes the button usable with the VR controllers.</summary>
@@ -60,20 +73,21 @@ namespace EduGallery
             if (needsConfirmation && Time.unscaledTime >= confirmUntil)
             {
                 confirmUntil = Time.unscaledTime + 3f;
-                label.text = "Sure? Press again";
+                label.text = Localization.T("Sure? Press again");
                 GameEvents.RaiseSound(Sounds.UIClick, transform.position);
                 return;
             }
             confirmUntil = -1f;
-            label.text = text;
+            label.text = shown;
             GameEvents.RaiseSound(Sounds.UIClick, transform.position);
             Pressed?.Invoke();
         }
 
         private void OnDisable()
         {
+            GameSettings.Changed -= Translate;
             confirmUntil = -1f;
-            if (label != null) label.text = text;
+            if (label != null) label.text = shown;
             hover = 0f;
             wasHovered = false;
             if (DesktopHovered == this) DesktopHovered = null;
@@ -86,7 +100,7 @@ namespace EduGallery
             wasHovered = hovered;
 
             bool confirming = Time.unscaledTime < confirmUntil;
-            if (!confirming && label.text != text) label.text = text;
+            if (!confirming && label.text != shown) label.text = shown;
             hover = Mathf.MoveTowards(hover, hovered ? 1f : 0f, Time.unscaledDeltaTime * 8f);
             Color idle = confirming ? style.warningColor : style.buttonColor;
             background.color = Color.Lerp(idle, confirming ? style.warningColor * 1.3f : style.buttonHoverColor, hover);

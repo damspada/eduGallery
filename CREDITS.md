@@ -28,6 +28,7 @@ Add a line for every external asset you import (images, models, audio, fonts). P
 | Fonts Lato, Crimson Text, Cinzel Decorative | Google Fonts | SIL Open Font License |
 | XR Interaction Toolkit Starter Assets and Interaction Simulator (`Assets/Samples`) | Unity Technologies | Unity Companion License |
 | Marcus's voice (`Resources/Voice`) | Generated with Kokoro TTS (hexgrad/Kokoro-82M), voices bm_george + bm_fable | Apache 2.0 |
+| Marcus's French voice (`Resources/Voice/fr`) | Generated with Piper TTS (GPL-3.0) and the voice fr_FR-tom-medium by Tjiho (forge.lutaines.eu/Tjiho/French-tts-model-piper) | AGPL-3.0 (voice model) |
 
 ## Audio (`Resources/Audio`)
 

@@ -62,6 +62,20 @@ namespace EduGallery.Tests
                 }, $"The player moves from room {index} to room {expectedNext}");
             }
 
+            // The final lock: the golden letters of the four rooms.
+            Assert.AreEqual(game.rooms.Length - 1, game.CurrentRoomIndex, "The player is in the final hall.");
+            foreach (RoomManager room in game.rooms.Skip(1).Take(game.rooms.Length - 2))
+                Assert.IsTrue(room.revealWhenCompleted == null || room.revealWhenCompleted.activeSelf,
+                    $"The golden letter of '{room.roomName}' is shown.");
+            // The lectern has just appeared: physics needs a moment before its tiles can be moved.
+            yield return new WaitForSeconds(0.5f);
+            foreach (PuzzleBase puzzle in game.CurrentRoom.puzzles)
+            {
+                yield return Solve(puzzle);
+                yield return WaitUntil(() => puzzle.IsSolved, $"Puzzle '{puzzle.puzzleId}' is solved");
+            }
+            yield return WaitUntil(() => game.State == GameState.Finished, "The game ends when the final lock opens");
+
             Assert.AreEqual(GameState.Finished, game.State, "The game ends in the final hall.");
             Assert.Greater(ScoreManager.Instance.Score, 0, "The player has a score.");
             int scoredPuzzles = game.rooms.SelectMany(r => r.puzzles).Count(p => p.countsForScore);

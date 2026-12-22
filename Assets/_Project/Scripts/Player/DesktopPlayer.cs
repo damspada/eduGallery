@@ -189,7 +189,7 @@ namespace EduGallery
             }
 
             SetHovered(hitSomething ? hit.collider.GetComponentInParent<Highlightable>() : null);
-            if (aimedGrabbable != null) currentPrompt = "Click: grab";
+            if (aimedGrabbable != null) currentPrompt = Localization.T("Click: grab");
             else if (aimedInteractable != null) currentPrompt = aimedInteractable.Prompt;
         }
 
@@ -272,10 +272,10 @@ namespace EduGallery
                 }
             }
 
-            if (aimedSocket != null) currentPrompt = "Click: put it here";
-            else if (aimedToolTarget != null) currentPrompt = aimedToolTarget.PromptFor(held);
-            else currentPrompt = (held.throwOnRelease ? "Click: throw" : "Click: let go") +
-                                 "    Wheel: closer / farther    Hold R + mouse: turn";
+            if (aimedSocket != null) currentPrompt = Localization.T("Click: put it here");
+            else if (aimedToolTarget != null) currentPrompt = Localization.T(aimedToolTarget.PromptFor(held));
+            else currentPrompt = Localization.T(held.throwOnRelease ? "Click: throw" : "Click: let go") + "    " +
+                                 Localization.T("Wheel: closer / farther    Hold R + mouse: turn");
         }
 
         /// <summary>Does what a left click does: grab, press, use the held object, or let it go.</summary>

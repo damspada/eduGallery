@@ -36,10 +36,10 @@ Comfort options (pause menu → Options): teleport or walk, turning in steps or 
 
 1. **Lobby**: press START, Marcus wakes up; tutorial (put the golden key on the cushion).
 2. **Renaissance**: rebuild *The Birth of Venus*, find the material of David.
-3. **Impressionism**: rebuild *The Thinker*, mix colours for the *Water Lilies*, find the details of *Impression, Sunrise*.
-4. **Romanticism**: hang the timeline in order, find the secret code with the UV flashlight.
+3. **Romanticism**: hang the timeline in order, find the secret code with the UV flashlight.
+4. **Impressionism**: rebuild *The Thinker*, mix colours for the *Water Lilies*, find the details of *Impression, Sunrise*.
 5. **Modern Art**: fix the Cubist portrait, hit the targets with paint balls (action painting).
-6. **Hall of Fame**: results with score, time, a medal for each puzzle and one piece of advice.
+6. **Hall of Fame**: back in the lobby, the last lock. Every room completed showed a golden letter above its door: put the four letters in order on the lectern to spell the word of the museum. Then the results: score, time, a medal for each puzzle and one piece of advice.
 
 Hints appear after a while or after mistakes (Marcus says them). The game saves a checkpoint at every door: CONTINUE restarts from the last room.
 

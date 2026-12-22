@@ -19,6 +19,7 @@ namespace EduGallery
     /// </summary>
     public class MuseumGuide : MonoBehaviour
     {
+        /// <summary>The English voice. The French one is in Voice/fr (see <see cref="Localization.VoiceFolder"/>).</summary>
         public const string VoiceFolder = "Voice";
         public const string DoorOpenLineId = "door_open";
         public const string ItemReturnedLineId = "item_returned";
@@ -81,6 +82,9 @@ namespace EduGallery
         /// <summary>The name of the sound file for the line said when the player enters a room.</summary>
         public static string RoomLineId(RoomManager room) => "room_" + Slug(room.roomName);
 
+        /// <summary>The name of the sound file for the golden letter of a completed room.</summary>
+        public static string LetterLineId(RoomManager room) => "letter_" + Slug(room.roomName);
+
         /// <summary>The name of the sound file for the fact told when a puzzle is solved.</summary>
         public static string PuzzleLineId(PuzzleBase puzzle) => "solved_" + Slug(puzzle.puzzleId);
 
@@ -92,7 +96,9 @@ namespace EduGallery
         public static string ArtworkLineId(ArtworkData artwork) => ArtworkLinePrefix + Slug(artwork.name);
 
         /// <summary>What Marcus reads from the plaque of an artwork.</summary>
-        public static string ArtworkLine(ArtworkData artwork) => $"{artwork.title}, by {artwork.artist}. {artwork.description}";
+        public static string ArtworkLine(ArtworkData artwork) =>
+            Localization.F("{0}, by {1}.", Localization.T(artwork.title), Localization.T(artwork.artist)) + " " +
+            Localization.T(artwork.description);
 
         private static string Slug(string name) => Sounds.Slug(name);
 
@@ -192,9 +198,11 @@ namespace EduGallery
 
         private void OnRoomCompleted(RoomManager room)
         {
-            // The tutorial has its own "well done" line.
-            if (!awake || room == GameManager.Instance.rooms[0]) return;
+            // The tutorial has its own "well done" line; the final lock ends the game.
+            RoomManager[] rooms = GameManager.Instance.rooms;
+            if (!awake || room == rooms[0] || room == rooms[rooms.Length - 1]) return;
             Say(DoorOpenLineId, doorOpenLine);
+            Say(LetterLineId(room), room.completedLine);
         }
 
         private void OnHintShown(PuzzleBase puzzle)
@@ -252,18 +260,19 @@ namespace EduGallery
             Line line = waiting[0];
             waiting.RemoveAt(0);
             currentLineId = line.id;
-            foreach (string sentence in Regex.Split(line.text.Trim(), @"(?<=[.!?])\s+"))
+            string text = Localization.T(line.text);
+            foreach (string sentence in Regex.Split(text.Trim(), @"(?<=[.!?])\s+"))
                 if (sentence.Length > 0) sentences.Enqueue(sentence);
 
             // With a recorded voice the subtitles follow the length of the recording.
-            AudioClip clip = Resources.Load<AudioClip>($"{VoiceFolder}/{line.id}");
+            AudioClip clip = Resources.Load<AudioClip>($"{Localization.VoiceFolder}/{line.id}");
             secondsPerLetterNow = secondsPerLetter;
             if (clip != null)
             {
                 voice.Stop();
                 voice.clip = clip;
                 voice.Play();
-                secondsPerLetterNow = clip.length / Mathf.Max(1, line.text.Length);
+                secondsPerLetterNow = clip.length / Mathf.Max(1, text.Length);
             }
             NextSentence();
         }

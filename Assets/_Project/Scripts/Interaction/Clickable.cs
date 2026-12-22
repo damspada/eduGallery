@@ -12,7 +12,7 @@ namespace EduGallery
 
         public event Action<Clickable> Clicked;
 
-        public string Prompt => prompt;
+        public string Prompt => Localization.T(prompt);
 
         public void SetPrompt(string text) => prompt = text;
 

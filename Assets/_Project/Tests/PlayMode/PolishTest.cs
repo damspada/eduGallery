@@ -183,7 +183,15 @@ namespace EduGallery.Tests
             CheckVoice(MuseumGuide.ItemReturnedLineId, missing);
             CheckVoice(MuseumGuide.ControlsVRLineId, missing);
             CheckVoice(MuseumGuide.ControlsDesktopLineId, missing);
+            foreach (RoomManager room in GameManager.Instance.rooms)
+                if (!string.IsNullOrWhiteSpace(room.completedLine)) CheckVoice(MuseumGuide.LetterLineId(room), missing);
             Assert.IsEmpty(missing, "Missing voice files: " + string.Join(", ", missing));
+
+            // Marcus speaks French too: every English file has its French twin.
+            var missingFrench = new List<string>();
+            foreach (AudioClip clip in Resources.LoadAll<AudioClip>(MuseumGuide.VoiceFolder))
+                if (Resources.Load<AudioClip>("Voice/fr/" + clip.name) == null) missingFrench.Add(clip.name);
+            Assert.IsEmpty(missingFrench, "Missing French voice files: " + string.Join(", ", missingFrench));
         }
 
         [UnityTest]

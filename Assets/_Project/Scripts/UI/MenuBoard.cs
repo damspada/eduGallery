@@ -31,11 +31,20 @@ namespace EduGallery
 
         private void Start()
         {
+            continueButton.gameObject.SetActive(SaveSystem.Load().hasCheckpoint);
+            ShowInfo();
+            GameSettings.Changed += ShowInfo;
+        }
+
+        private void OnDestroy() => GameSettings.Changed -= ShowInfo;
+
+        private void ShowInfo()
+        {
             SaveData save = SaveSystem.Load();
-            continueButton.gameObject.SetActive(save.hasCheckpoint);
             infoLabel.text = save.runs.Count == 0
-                ? "Explore four art eras.\nSolve the puzzles to open each door."
-                : $"Best score: {save.bestScore}\nBest time: {TimeFormat.Clock(save.bestSeconds)}\nGames played: {save.runs.Count}";
+                ? Localization.T("Explore four art eras.\nSolve the puzzles to open each door.")
+                : Localization.F("Best score: {0}\nBest time: {1}\nGames played: {2}",
+                    save.bestScore, TimeFormat.Clock(save.bestSeconds), save.runs.Count);
         }
 
         private void OnStart(Clickable button) => GameManager.Instance.StartNewGame();

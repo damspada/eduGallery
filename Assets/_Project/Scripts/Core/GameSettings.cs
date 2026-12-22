@@ -77,6 +77,19 @@ namespace EduGallery
 
         public const int MaxHeightBoost = 40;
 
+        /// <summary>English or French. The first time, the language of the device.</summary>
+        public static Language Language
+        {
+            get => (Language)PlayerPrefs.GetInt("language",
+                Application.systemLanguage == SystemLanguage.French ? (int)Language.French : (int)Language.English);
+            set
+            {
+                PlayerPrefs.SetInt("language", (int)value);
+                PlayerPrefs.Save();
+                Changed?.Invoke();
+            }
+        }
+
         private static void SetFloat(string key, float value)
         {
             PlayerPrefs.SetFloat(key, Mathf.Clamp01(value));

@@ -16,7 +16,16 @@ namespace EduGallery
         private void Start()
         {
             if (label == null) label = GetComponent<Text>();
-            label.text = PlayerRig.Current is VRPlayer ? vrText : desktopText;
+            Show();
+        }
+
+        private void OnEnable() => GameSettings.Changed += Show;
+
+        private void OnDisable() => GameSettings.Changed -= Show;
+
+        private void Show()
+        {
+            if (label != null) label.text = Localization.T(PlayerRig.Current is VRPlayer ? vrText : desktopText);
         }
     }
 }

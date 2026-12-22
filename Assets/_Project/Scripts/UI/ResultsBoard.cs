@@ -71,7 +71,7 @@ namespace EduGallery
 
             int[] medals = new int[3];
             PuzzleRecord hardest = null;
-            var details = new StringBuilder("How it went\n\n");
+            var details = new StringBuilder(Localization.T("How it went") + "\n\n");
             foreach (PuzzleRecord record in run.puzzles)
             {
                 Medal medal = MedalFor(record);
@@ -79,19 +79,22 @@ namespace EduGallery
                 if (medal != Medal.Gold && (hardest == null || Difficulty(record) > Difficulty(hardest))) hardest = record;
                 string title = puzzles.TryGetValue(record.puzzleId, out PuzzleBase found) && !string.IsNullOrEmpty(found.title)
                     ? found.title : record.puzzleId;
-                details.AppendLine($"{medal}  -  {title} ({record.room})  {TimeFormat.Clock(record.seconds)}" +
-                                   $"{(record.attempts > 0 ? $", {record.attempts} wrong" : "")}" +
-                                   $"{(record.hintUsed ? ", hint" : "")}");
+                details.Append($"{Localization.T(medal.ToString())}  -  {Localization.T(title)} ({Localization.T(record.room)})  " +
+                               TimeFormat.Clock(record.seconds));
+                if (record.attempts > 0) details.Append(", " + Localization.F("{0} wrong", record.attempts));
+                if (record.hintUsed) details.Append(", " + Localization.T("hint"));
+                details.AppendLine();
             }
             detailsLabel.text = details.ToString();
 
             summaryLabel.text =
-                $"You escaped the museum!\n\n" +
-                $"Score: {run.score}{(newRecord ? "  (new record!)" : "")}\n" +
-                $"Time: {TimeFormat.Clock(run.seconds)}\n" +
-                $"Artworks read: {run.artworksRead} / {ArtworksOnShow()}\n" +
-                $"Medals: {medals[(int)Medal.Gold]} gold, {medals[(int)Medal.Silver]} silver, {medals[(int)Medal.Bronze]} bronze\n" +
-                $"Best score: {Mathf.Max(save.bestScore, run.score)}\n\n" +
+                Localization.T("You escaped the museum!") + "\n\n" +
+                Localization.F("Score: {0}", run.score) + (newRecord ? "  " + Localization.T("(new record!)") : "") + "\n" +
+                Localization.F("Time: {0}", TimeFormat.Clock(run.seconds)) + "\n" +
+                Localization.F("Artworks read: {0} / {1}", run.artworksRead, ArtworksOnShow()) + "\n" +
+                Localization.F("Medals: {0} gold, {1} silver, {2} bronze",
+                    medals[(int)Medal.Gold], medals[(int)Medal.Silver], medals[(int)Medal.Bronze]) + "\n" +
+                Localization.F("Best score: {0}", Mathf.Max(save.bestScore, run.score)) + "\n\n" +
                 (run.puzzles.Count == 0 ? "" : Advice(hardest, puzzles));
         }
 
@@ -100,11 +103,13 @@ namespace EduGallery
         /// <summary>One sentence for the player, from the puzzle that was hardest for them.</summary>
         private static string Advice(PuzzleRecord hardest, Dictionary<string, PuzzleBase> puzzles)
         {
-            if (hardest == null) return "A perfect visit: every puzzle solved without help!";
+            if (hardest == null) return Localization.T("A perfect visit: every puzzle solved without help!");
             ArtworkData artwork = puzzles.TryGetValue(hardest.puzzleId, out PuzzleBase puzzle) ? puzzle.artwork : null;
+            string room = Localization.T(hardest.room);
             return artwork != null
-                ? $"Next time, look again at \"{artwork.title}\" in {hardest.room}: it was your hardest puzzle."
-                : $"Next time, take your time in {hardest.room}: it had your hardest puzzle.";
+                ? Localization.F("Next time, look again at \"{0}\" in {1}: it was your hardest puzzle.",
+                    Localization.T(artwork.title), room)
+                : Localization.F("Next time, take your time in {0}: it had your hardest puzzle.", room);
         }
 
         /// <summary>How many different artworks have a plaque in the museum.</summary>

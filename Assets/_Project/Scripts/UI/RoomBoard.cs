@@ -17,10 +17,34 @@ namespace EduGallery
         // What the board shows now: the text is built again only when one of these changes.
         private int shownSolved = -1, shownScore = -1, shownSecond = -1;
 
-        private void Start()
+        private void Start() => ShowTexts();
+
+        private void OnEnable()
         {
-            titleLabel.text = room.roomName;
-            bodyLabel.text = room.introduction;
+            GameSettings.Changed += ShowTexts;
+            GameEvents.RoomEntered += OnRoomEntered;
+        }
+
+        private void OnDisable()
+        {
+            GameSettings.Changed -= ShowTexts;
+            GameEvents.RoomEntered -= OnRoomEntered;
+        }
+
+        /// <summary>The lobby is also the final hall: its board follows the moment of the game.</summary>
+        private void OnRoomEntered(RoomManager entered)
+        {
+            if (entered.Space != room.Space || entered == room) return;
+            room = entered;
+            shownSolved = -1;
+            ShowTexts();
+        }
+
+        private void ShowTexts()
+        {
+            titleLabel.text = Localization.T(room.roomName);
+            bodyLabel.text = Localization.T(room.introduction);
+            shownSecond = -1;   // the stats too, next frame
         }
 
         private void Update()
@@ -37,9 +61,10 @@ namespace EduGallery
             string progress = room.puzzles.Length == 0
                 ? ""
                 : room.IsCompleted
-                    ? "All puzzles solved! The door is open.\n"
-                    : $"Puzzles solved: {solved}/{room.puzzles.Length}\n";
-            statsLabel.text = $"{progress}Score: {score}   Time: {TimeFormat.Clock(GameManager.Instance.ElapsedSeconds)}";
+                    ? Localization.T("All puzzles solved! The door is open.") + "\n"
+                    : Localization.F("Puzzles solved: {0}/{1}", solved, room.puzzles.Length) + "\n";
+            statsLabel.text = progress + Localization.F("Score: {0}", score) + "   " +
+                              Localization.F("Time: {0}", TimeFormat.Clock(GameManager.Instance.ElapsedSeconds));
         }
     }
 }
