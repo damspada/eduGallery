@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
+using UnityEngine.XR;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Comfort;
 
 namespace EduGallery
@@ -40,6 +41,18 @@ namespace EduGallery
             }
             if (GetComponent<ControllerHaptics>() == null) gameObject.AddComponent<ControllerHaptics>();
             ApplyComfortSettings();
+            ApplyFoveation();
+        }
+
+        [Tooltip("Fixed foveated rendering on the Quest (0 = off, 1 = strongest): the edges of the view are drawn " +
+                 "with fewer pixels, where the eye does not see the difference. It frees time for the GPU.")]
+        [SerializeField, Range(0f, 1f)] private float foveation = 0.5f;
+
+        private void ApplyFoveation()
+        {
+            var displays = new List<XRDisplaySubsystem>();
+            SubsystemManager.GetSubsystems(displays);
+            foreach (XRDisplaySubsystem display in displays) display.foveatedRenderingLevel = foveation;
         }
 
         protected override void OnEnable()
