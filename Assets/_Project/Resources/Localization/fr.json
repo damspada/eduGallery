@@ -645,6 +645,10 @@
 "fr": "Clic : prendre"
 },
 {
+"en": "This place is taken",
+"fr": "Cette place est déjà prise"
+},
+{
 "en": "Click: put it here",
 "fr": "Clic : poser ici"
 },

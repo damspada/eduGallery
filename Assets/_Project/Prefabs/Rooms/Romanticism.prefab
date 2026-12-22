@@ -12878,6 +12878,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: EduGallery::EduGallery.SnapSocket
   acceptedId: 
   acceptedPrefix: 
+  acceptedIds:
+  - MonaLisa
+  - RaftOfTheMedusa
+  - LibertyLeadingThePeople
+  - ImpressionSunrise
   freeMarker: {fileID: 0}
   expectedId: MonaLisa
   indicator: {fileID: 7552607594204790377}
@@ -22867,6 +22872,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: EduGallery::EduGallery.SnapSocket
   acceptedId: 
   acceptedPrefix: 
+  acceptedIds:
+  - MonaLisa
+  - RaftOfTheMedusa
+  - LibertyLeadingThePeople
+  - ImpressionSunrise
   freeMarker: {fileID: 0}
   expectedId: LibertyLeadingThePeople
   indicator: {fileID: 3142588776961015188}
@@ -26487,6 +26497,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: EduGallery::EduGallery.SnapSocket
   acceptedId: 
   acceptedPrefix: 
+  acceptedIds:
+  - MonaLisa
+  - RaftOfTheMedusa
+  - LibertyLeadingThePeople
+  - ImpressionSunrise
   freeMarker: {fileID: 0}
   expectedId: RaftOfTheMedusa
   indicator: {fileID: 1271317814674652047}
@@ -37975,6 +37990,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: EduGallery::EduGallery.SnapSocket
   acceptedId: 
   acceptedPrefix: 
+  acceptedIds:
+  - MonaLisa
+  - RaftOfTheMedusa
+  - LibertyLeadingThePeople
+  - ImpressionSunrise
   freeMarker: {fileID: 0}
   expectedId: ImpressionSunrise
   indicator: {fileID: 3956646454324060691}

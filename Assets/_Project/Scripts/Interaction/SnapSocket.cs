@@ -15,6 +15,8 @@ namespace EduGallery
         public string acceptedId;
         [Tooltip("If not empty (and no accepted id is set), only grabbables whose id starts like this snap in.")]
         public string acceptedPrefix;
+        [Tooltip("If not empty, only the grabbables with one of these ids snap in.")]
+        public string[] acceptedIds;
         [Tooltip("Optional: shown while the player holds an object that can go here (the free places light up).")]
         public GameObject freeMarker;
         [Tooltip("The id this socket expects (used by puzzles to check the answer).")]
@@ -41,15 +43,19 @@ namespace EduGallery
         private bool locked;
         public bool HasCorrectOccupant => Occupant != null && Occupant.id == expectedId;
 
-        private bool heldObjectInside;
+        private Grabbable touching;
         private float aimedUntil;
 
         /// <summary>True if this object can go in the socket now.</summary>
-        public bool Accepts(Grabbable grabbable)
+        public bool Accepts(Grabbable grabbable) => Occupant == null && Fits(grabbable);
+
+        /// <summary>True if this kind of object goes here, even if the place is taken at the moment.</summary>
+        public bool Fits(Grabbable grabbable)
         {
             // An object that slides into another socket may pass through this one: it is not for us.
-            if (grabbable == null || Occupant != null || Locked || grabbable.IsInSocket) return false;
+            if (grabbable == null || Locked || grabbable.IsInSocket) return false;
             if (!string.IsNullOrEmpty(acceptedId)) return grabbable.id == acceptedId;
+            if (acceptedIds != null && acceptedIds.Length > 0) return Array.IndexOf(acceptedIds, grabbable.id) >= 0;
             return string.IsNullOrEmpty(acceptedPrefix) || grabbable.id.StartsWith(acceptedPrefix);
         }
 
@@ -89,18 +95,21 @@ namespace EduGallery
         private void OnTriggerStay(Collider other)
         {
             var grabbable = other.GetComponentInParent<Grabbable>();
-            if (!Accepts(grabbable)) return;
-
-            if (grabbable.IsHeld) heldObjectInside = true;
-            else Snap(grabbable);
+            if (!Accepts(grabbable) || grabbable.PlacedByPointing) return;
+            touching = grabbable;
+            grabbable.Touch(this);
         }
 
         private void FixedUpdate()
         {
-            // OnTriggerStay runs after FixedUpdate, so this shows the result of the last physics step.
-            bool wanted = heldObjectInside || Time.time < aimedUntil;
+            // OnTriggerStay runs after FixedUpdate, so this uses the result of the last physics step.
+            // An object can touch two places that are side by side: only the nearest one glows and takes it.
+            Grabbable touched = touching;
+            touching = null;
+            bool nearest = touched != null && touched.NearestPlace == this && Accepts(touched);
+            if (nearest && !touched.IsHeld) Snap(touched);
+            bool wanted = nearest || Time.time < aimedUntil;
             if (indicator != null) indicator.SetHighlighted(wanted && Occupant == null);
-            heldObjectInside = false;
         }
 
         private void Snap(Grabbable grabbable)

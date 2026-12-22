@@ -38583,6 +38583,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: EduGallery::EduGallery.SnapSocket
   acceptedId: 
   acceptedPrefix: 
+  acceptedIds:
+  - marble
+  - bronze
+  - wood
   freeMarker: {fileID: 0}
   expectedId: marble
   indicator: {fileID: 4562707531666920080}

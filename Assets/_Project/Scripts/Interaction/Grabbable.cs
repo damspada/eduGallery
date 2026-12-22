@@ -34,7 +34,24 @@ namespace EduGallery
         public bool IsHeld { get; private set; }
 
         /// <summary>True while the object sits in a socket: no other socket may take it.</summary>
-        public bool IsInSocket { get; set; }
+        public bool IsInSocket
+        {
+            get => isInSocket;
+            set
+            {
+                isInSocket = value;
+                if (value) StopInterpolation();
+            }
+        }
+
+        /// <summary>
+        /// Desktop: the player points at the place where the object goes. The places it touches on the way, in the
+        /// hand or while it falls, do not take it: it would end up somewhere else than where the player points.
+        /// </summary>
+        public bool PlacedByPointing { get; set; }
+
+        /// <summary>Of the places the object touches, the one that needs the shortest move (see <see cref="Touch"/>).</summary>
+        public SnapSocket NearestPlace { get; private set; }
 
         /// <summary>False when the object is fixed in place (a piece of a solved puzzle).</summary>
         public bool CanBeGrabbed
@@ -52,6 +69,10 @@ namespace EduGallery
         public RoomManager HomeRoom { get; private set; }
 
         private bool canBeGrabbed = true;
+        private bool isInSocket;
+        private float nearestDistance;
+        private float touchStep = -1f;
+        private RigidbodyInterpolation looseInterpolation;
         public Rigidbody Body { get; private set; }
 
         private static readonly List<Grabbable> all = new List<Grabbable>();
@@ -82,6 +103,7 @@ namespace EduGallery
             homeRotation = transform.rotation;
             homeParent = transform.parent;
             homeKinematic = Body.isKinematic;
+            looseInterpolation = Body.interpolation;
             homeScale = transform.localScale;
         }
 
@@ -150,6 +172,8 @@ namespace EduGallery
         public void NotifyGrabbed()
         {
             IsHeld = true;
+            PlacedByPointing = false;
+            Body.interpolation = looseInterpolation;
             lostSeconds = 0f;
             Grabbed?.Invoke(this);
             GameEvents.RaiseObjectGrabbed(this);
@@ -161,8 +185,26 @@ namespace EduGallery
             Released?.Invoke(this);
         }
 
+        /// <summary>
+        /// Interpolation makes a loose object move smoothly between two physics steps. On an object that is moved by a
+        /// script it does harm: it puts it back a little behind, and a piece stayed crooked in front of its place.
+        /// It is on again when the object is taken.
+        /// </summary>
+        private void StopInterpolation() => Body.interpolation = RigidbodyInterpolation.None;
+
+        /// <summary>A place says that the object touches it in this physics step. The nearest one is remembered.</summary>
+        public void Touch(SnapSocket place)
+        {
+            float distance = Vector3.Distance(transform.position, place.transform.position);
+            if (touchStep == Time.fixedTime && distance >= nearestDistance) return;
+            touchStep = Time.fixedTime;
+            nearestDistance = distance;
+            NearestPlace = place;
+        }
+
         public void ReturnHome()
         {
+            StopInterpolation();
             transform.SetParent(homeParent, true);
             if (!Body.isKinematic)
             {
