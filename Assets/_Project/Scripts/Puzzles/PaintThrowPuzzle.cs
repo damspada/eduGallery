@@ -62,9 +62,16 @@ namespace EduGallery
             MarkStarted();
             if (!IsActive || IsSolved || target.IsHit) return;
             target.MarkHit(color);
+            if (targets.All(t => t.IsHit)) Solve();
+            else RefreshStatus();
+        }
+
+        protected override string StatusText()
+        {
             int left = targets.Count(t => !t.IsHit);
-            if (left == 0) Solve();
-            else SetStatus($"{instructions}\n\nTargets left: {left}");
+            if (IsSolved || left == targets.Length) return base.StatusText();
+            string text = CurrentInstructions + "\n\n" + Localization.F("Targets left: {0}", left);
+            return HintWasShown ? $"{text}\n\n{Localization.T("Hint:")} {Localization.T(Hint)}" : text;
         }
     }
 }

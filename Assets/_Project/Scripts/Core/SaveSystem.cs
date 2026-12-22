@@ -11,8 +11,17 @@ namespace EduGallery
     /// </summary>
     public static class SaveSystem
     {
-        private static string SavePath => Path.Combine(Application.persistentDataPath, "edugallery_save.json");
-        public static string CsvPath => Path.Combine(Application.persistentDataPath, "edugallery_sessions.csv");
+        /// <summary>Where the files are written. Tests point it to a temporary folder, so they never touch real data.</summary>
+        public static string Folder
+        {
+            get => folder ??= Application.persistentDataPath;
+            set => folder = value;
+        }
+
+        private static string folder;
+
+        private static string SavePath => Path.Combine(Folder, "edugallery_save.json");
+        public static string CsvPath => Path.Combine(Folder, "edugallery_sessions.csv");
 
         public static SaveData Load()
         {

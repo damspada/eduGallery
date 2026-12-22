@@ -1,5 +1,5 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
@@ -15,6 +15,10 @@ namespace EduGallery
         [TextArea(2, 5)] public string instructions;
         [TextArea(2, 5)] public string hint;
         [TextArea(2, 5)] public string solvedText;
+        [Tooltip("Instructions for VR players, when they differ from the desktop ones. Empty: same text.")]
+        [TextArea(2, 5)] public string vrInstructions;
+        [Tooltip("Hint for VR players, when it differs from the desktop one. Empty: same text.")]
+        [TextArea(2, 5)] public string vrHint;
         public ArtworkData artwork;
 
         [Header("Hint rules")]
@@ -25,7 +29,7 @@ namespace EduGallery
 
         [Header("Scene references")]
         [Tooltip("Text near the puzzle that shows instructions, hint and result.")]
-        public Text statusLabel;
+        public TMP_Text statusLabel;
         [Tooltip("Tutorial puzzles do not change the score.")]
         public bool countsForScore = true;
 
@@ -38,17 +42,60 @@ namespace EduGallery
         /// <summary>True when the hint appeared before the player touched the puzzle: it costs no points.</summary>
         public bool HintIsFree { get; private set; }
 
+        /// <summary>True when the player is in VR and this puzzle has a VR hint: Marcus says its own recording.</summary>
+        public bool UsesVRHint => IsVR && !string.IsNullOrWhiteSpace(vrHint);
+
+        /// <summary>The hint for the platform of the player (in English: Marcus and the label translate it).</summary>
+        public string Hint => UsesVRHint ? vrHint : hint;
+
+        /// <summary>The instructions for the platform of the player (in English).</summary>
+        protected string Instructions => IsVR && !string.IsNullOrWhiteSpace(vrInstructions) ? vrInstructions : instructions;
+
+        /// <summary>What the label shows before the hint, in the language of the player. Puzzles with steps show the current step.</summary>
+        protected virtual string CurrentInstructions => Localization.T(Instructions);
+
+        protected static bool IsVR => PlayerRig.Current is VRPlayer;
+
         private bool started;
         private float idleSeconds;
+
+        private bool listensToLanguage;
 
         /// <summary>Called by the room when the player enters it.</summary>
         public void Activate()
         {
             if (IsSolved) return;
             IsActive = true;
-            SetStatus(instructions);
             OnActivated();
+            RefreshStatus();
+            if (!listensToLanguage)
+            {
+                listensToLanguage = true;
+                GameSettings.Changed += OnSettingsChanged;
+            }
         }
+
+        // The label is written again in the new language. (Not OnEnable: several puzzles have their own.)
+        private void OnSettingsChanged()
+        {
+            if (this == null)
+            {
+                GameSettings.Changed -= OnSettingsChanged;
+                return;
+            }
+            if (IsActive || IsSolved) RefreshStatus();
+        }
+
+        /// <summary>The text of the label now: instructions, then the hint once it is shown, or the solved text.</summary>
+        protected virtual string StatusText()
+        {
+            if (IsSolved) return Localization.T(string.IsNullOrEmpty(solvedText) ? "Solved!" : solvedText);
+            return HintWasShown
+                ? $"{CurrentInstructions}\n\n{Localization.T("Hint:")} {Localization.T(Hint)}"
+                : CurrentInstructions;
+        }
+
+        protected void RefreshStatus() => SetStatus(StatusText());
 
         protected virtual void OnActivated() { }
 
@@ -79,7 +126,7 @@ namespace EduGallery
         {
             if (IsSolved) return;
             IsSolved = true;
-            SetStatus(string.IsNullOrEmpty(solvedText) ? "Solved!" : solvedText);
+            RefreshStatus();
             GameEvents.RaisePuzzleSolved(this);
         }
 
@@ -94,7 +141,7 @@ namespace EduGallery
         private void ShowHint()
         {
             HintWasShown = true;
-            SetStatus($"{instructions}\n\nHint: {hint}");
+            RefreshStatus();
             GameEvents.RaiseHintShown(this);
         }
 

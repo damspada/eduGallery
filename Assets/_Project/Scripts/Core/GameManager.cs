@@ -78,6 +78,9 @@ namespace EduGallery
             ElapsedSeconds = save.checkpointSeconds;
             ScoreManager.Instance.SetScore(save.checkpointScore);
             if (SessionTracker.Instance != null) SessionTracker.Instance.Restore(save.checkpointRun);
+            // The golden letters of the rooms finished before the checkpoint are needed for the final word.
+            for (int i = 1; i < save.checkpointRoom; i++) rooms[i].ShowLetter();
+            ScoreManager.Instance.RestoreReadArtworks(save.checkpointRun?.artworkIds);
             BeginAt(save.checkpointRoom);
         }
 
@@ -96,7 +99,11 @@ namespace EduGallery
             // The player walks through the door: the rooms are next to each other.
             EnterRoom(next, false);
             bool isFinalHall = next == rooms.Length - 1;
-            if (isFinalHall) SetState(GameState.Finished);
+            // The final hall has a last lock: the game ends when it is open.
+            if (isFinalHall)
+            {
+                if (CurrentRoom.puzzles.Length == 0) SetState(GameState.Finished);
+            }
             else
             {
                 SaveSystem.SaveCheckpoint(next, ScoreManager.Instance.Score, ElapsedSeconds,
@@ -175,7 +182,17 @@ namespace EduGallery
             foreach (RoomManager room in rooms) room.Space.SetLit(lit.Contains(room.Space));
         }
 
-        private void OnRoomCompleted(RoomManager room) => UpdateLights();
+        private void OnRoomCompleted(RoomManager room)
+        {
+            UpdateLights();
+            // A moment later: the score and the session record take the last puzzle first, and the player sees it open.
+            if (room == rooms[rooms.Length - 1] && State == GameState.Playing) Invoke(nameof(FinishGame), 1.5f);
+        }
+
+        private void FinishGame()
+        {
+            if (State == GameState.Playing) SetState(GameState.Finished);
+        }
 
         private void SetState(GameState state)
         {

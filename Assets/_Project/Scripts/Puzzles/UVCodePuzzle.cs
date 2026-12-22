@@ -1,5 +1,5 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
@@ -14,7 +14,7 @@ namespace EduGallery
         [Tooltip("Keys 0-9, in order.")]
         public Clickable[] digitKeys;
         public Clickable clearKey;
-        public Text display;
+        public TMP_Text display;
 
         private string typed = "";
 

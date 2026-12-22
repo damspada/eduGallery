@@ -13,20 +13,32 @@ namespace EduGallery
 
         public RunRecord CurrentRun { get; private set; } = new RunRecord();
         public SaveData LastSave { get; private set; }
+        /// <summary>The best score before this game was saved: beating it is a new record.</summary>
+        public int PreviousBestScore { get; private set; }
 
-        private readonly HashSet<ArtworkData> artworksRead = new HashSet<ArtworkData>();
-        private int artworksReadBefore;    // artworks read before the checkpoint of a continued game
+        private readonly HashSet<string> artworksRead = new HashSet<string>();
 
         private void Awake()
         {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(this);
+                return;
+            }
             Instance = this;
             LastSave = SaveSystem.Load();
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
         }
 
         /// <summary>The run so far, to store in a checkpoint.</summary>
         public RunRecord Snapshot()
         {
-            CurrentRun.artworksRead = artworksReadBefore + artworksRead.Count;
+            CurrentRun.artworkIds = new List<string>(artworksRead);
+            CurrentRun.artworksRead = artworksRead.Count;
             return CurrentRun;
         }
 
@@ -34,7 +46,8 @@ namespace EduGallery
         public void Restore(RunRecord run)
         {
             CurrentRun = run ?? new RunRecord();
-            artworksReadBefore = CurrentRun.artworksRead;
+            artworksRead.Clear();
+            if (CurrentRun.artworkIds != null) artworksRead.UnionWith(CurrentRun.artworkIds);
         }
 
         private void OnEnable()
@@ -64,7 +77,10 @@ namespace EduGallery
             });
         }
 
-        private void OnArtworkInspected(ArtworkData artwork) => artworksRead.Add(artwork);
+        private void OnArtworkInspected(ArtworkData artwork)
+        {
+            if (artwork != null) artworksRead.Add(artwork.name);
+        }
 
         private void OnGameStateChanged(GameState state)
         {
@@ -72,7 +88,8 @@ namespace EduGallery
             CurrentRun.date = System.DateTime.Now.ToString("yyyy-MM-dd HH:mm");
             CurrentRun.score = ScoreManager.Instance.Score;
             CurrentRun.seconds = GameManager.Instance.ElapsedSeconds;
-            CurrentRun.artworksRead = artworksReadBefore + artworksRead.Count;
+            Snapshot();
+            PreviousBestScore = SaveSystem.Load().bestScore;
             LastSave = SaveSystem.SaveRun(CurrentRun);
         }
     }

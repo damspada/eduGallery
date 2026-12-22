@@ -19,9 +19,36 @@ namespace EduGallery
 
         public int Score { get; private set; }
 
-        private readonly HashSet<ArtworkData> artworksRead = new HashSet<ArtworkData>();
+        private readonly HashSet<string> artworksRead = new HashSet<string>();
 
-        private void Awake() => Instance = this;
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(this);
+                return;
+            }
+            Instance = this;
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
+        /// <summary>A continued game: the artworks read before the checkpoint give no points again.</summary>
+        public void RestoreReadArtworks(IEnumerable<string> artworkIds)
+        {
+            artworksRead.Clear();
+            if (artworkIds != null) artworksRead.UnionWith(artworkIds);
+        }
+
+        /// <summary>The points for one solved puzzle: a fixed part, plus a bonus that goes down with the time spent.</summary>
+        public static int PointsForSolving(float seconds, int basePoints, int maxBonus, float bonusSeconds)
+        {
+            float speed = 1f - Mathf.Clamp01(seconds / bonusSeconds);
+            return basePoints + Mathf.RoundToInt(maxBonus * speed);
+        }
 
         private void OnEnable()
         {
@@ -48,8 +75,7 @@ namespace EduGallery
         private void OnPuzzleSolved(PuzzleBase puzzle)
         {
             if (!puzzle.countsForScore) return;
-            float speed = 1f - Mathf.Clamp01(puzzle.SecondsSpent / speedBonusSeconds);
-            SetScore(Score + pointsForSolving + Mathf.RoundToInt(maxSpeedBonus * speed));
+            SetScore(Score + PointsForSolving(puzzle.SecondsSpent, pointsForSolving, maxSpeedBonus, speedBonusSeconds));
         }
 
         private void OnWrongAnswer(PuzzleBase puzzle)
@@ -65,7 +91,7 @@ namespace EduGallery
         private void OnArtworkInspected(ArtworkData artwork)
         {
             // Reading about an artwork gives points only the first time.
-            if (artworksRead.Add(artwork)) SetScore(Score + pointsForReadingArtwork);
+            if (artwork != null && artworksRead.Add(artwork.name)) SetScore(Score + pointsForReadingArtwork);
         }
     }
 }

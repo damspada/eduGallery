@@ -43,11 +43,21 @@ namespace EduGallery
             set => SetBool("smoothTurn", value);
         }
 
-        /// <summary>VR: walk with the left stick. Off: the left stick teleports.</summary>
+        /// <summary>
+        /// VR: walk with the left stick. Off (the default): the left stick teleports, which does not make
+        /// beginners feel sick.
+        /// </summary>
         public static bool SmoothMove
         {
-            get => PlayerPrefs.GetInt("smoothMove", 1) == 1;
+            get => PlayerPrefs.GetInt("smoothMove", 0) == 1;
             set => SetBool("smoothMove", value);
+        }
+
+        /// <summary>VR: the edges of the view get dark while the player walks, turns or teleports.</summary>
+        public static bool ComfortVignette
+        {
+            get => PlayerPrefs.GetInt("comfortVignette", 1) == 1;
+            set => SetBool("comfortVignette", value);
         }
 
         /// <summary>
@@ -66,6 +76,19 @@ namespace EduGallery
         }
 
         public const int MaxHeightBoost = 40;
+
+        /// <summary>English or French. The first time, the language of the device.</summary>
+        public static Language Language
+        {
+            get => (Language)PlayerPrefs.GetInt("language",
+                Application.systemLanguage == SystemLanguage.French ? (int)Language.French : (int)Language.English);
+            set
+            {
+                PlayerPrefs.SetInt("language", (int)value);
+                PlayerPrefs.Save();
+                Changed?.Invoke();
+            }
+        }
 
         private static void SetFloat(string key, float value)
         {

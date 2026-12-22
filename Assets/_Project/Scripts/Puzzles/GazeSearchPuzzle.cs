@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 namespace EduGallery
@@ -35,45 +34,18 @@ namespace EduGallery
         private float wrongHoldTime;
         private bool vr;
         private NearFarInteractor[] pointers;
-        private InputAction leftTrigger, rightTrigger;
         private Vector3[] markerScales;
 
         private void Awake()
         {
-            leftTrigger = new InputAction("FindLeft", InputActionType.Button, "<XRController>{LeftHand}/{TriggerButton}");
-            rightTrigger = new InputAction("FindRight", InputActionType.Button, "<XRController>{RightHand}/{TriggerButton}");
             markerScales = new Vector3[markers.Length];
             for (int i = 0; i < markers.Length; i++) markerScales[i] = markers[i].transform.localScale;
         }
 
-        private void OnEnable()
-        {
-            leftTrigger.Enable();
-            rightTrigger.Enable();
-        }
-
-        private void OnDisable()
-        {
-            leftTrigger.Disable();
-            rightTrigger.Disable();
-        }
-
-        private void OnDestroy()
-        {
-            leftTrigger.Dispose();
-            rightTrigger.Dispose();
-        }
-
         protected override void OnActivated()
         {
-            vr = PlayerRig.Current is VRPlayer;
-            if (vr)
-            {
-                pointers = PlayerRig.Current.GetComponentsInChildren<NearFarInteractor>(true);
-                hint = "Point at the detail with a controller and hold the trigger until the ring is full. " +
-                       "The signature is in the bottom left corner.";
-            }
-            ShowCurrentClue();
+            vr = IsVR;
+            if (vr) pointers = PlayerRig.Current.GetComponentsInChildren<NearFarInteractor>(true);
         }
 
         protected override void Tick()
@@ -100,8 +72,7 @@ namespace EduGallery
             foreach (NearFarInteractor pointer in pointers)
             {
                 if (pointer == null || !pointer.isActiveAndEnabled) continue;
-                InputAction trigger = pointer.handedness == InteractorHandedness.Left ? leftTrigger : rightTrigger;
-                if (!trigger.IsPressed()) continue;
+                if (!VRTriggers.IsPressed(pointer.handedness)) continue;
                 Transform origin = pointer.curveOrigin != null ? pointer.curveOrigin : pointer.transform;
                 if (PointsAt(origin, details[current].position)) holdingOnDetail = true;
                 else if (PointsNear(origin, details[current].position)) holdingElsewhere = true;
@@ -154,14 +125,13 @@ namespace EduGallery
             else ShowCurrentClue();
         }
 
-        private void ShowCurrentClue()
-        {
-            instructions = vr
-                ? $"Find on the painting ({current + 1}/{details.Length}):\n{clues[current]}\n" +
-                  "Point at it and hold the trigger."
-                : $"Look at the painting and find ({current + 1}/{details.Length}):\n{clues[current]}";
-            // A hint that was already shown stays visible for the next details.
-            SetStatus(HintWasShown ? $"{instructions}\n\nHint: {hint}" : instructions);
-        }
+        protected override string CurrentInstructions => vr
+            ? Localization.F("Find on the painting ({0}/{1}):", current + 1, details.Length) + "\n" +
+              Localization.T(clues[current]) + "\n" + Localization.T("Point at it and hold the trigger.")
+            : Localization.F("Look at the painting and find ({0}/{1}):", current + 1, details.Length) + "\n" +
+              Localization.T(clues[current]);
+
+        // A hint that was already shown stays visible for the next details.
+        private void ShowCurrentClue() => RefreshStatus();
     }
 }

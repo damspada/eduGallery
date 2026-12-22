@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -29,24 +30,28 @@ namespace EduGallery
         [Tooltip("When the player turns farther than this from the menu, it moves back in front of them.")]
         [SerializeField] private float followAngle = 50f;
 
-        private const float PanelWidth = 860f, PanelHeight = 1080f;
+        private const float PanelWidth = 860f, PanelHeight = 1140f;
         private const float ButtonWidth = 620f, ButtonHeight = 80f, ButtonGap = 16f;
+        private const float RowStep = 80f;   // options page: distance between two rows
 
         private MenuStyle style;
         private CanvasGroup group;
         private Transform panel;
         private GameObject mainPage, optionsPage;
-        private Text info, footer;
+        private TMP_Text info, footer;
         private MenuButton restartRoomButton, restartGameButton, recoverButton, mainMenuButton;
         private readonly List<MenuButton> buttons = new List<MenuButton>();
         private readonly List<Behaviour> frozen = new List<Behaviour>();
         private readonly Dictionary<string, Image[]> bars = new Dictionary<string, Image[]>();
         private MenuButton subtitlesButton, turnButton, moveButton;
-        private GameObject turnRow, moveRow, heightRow;
-        private MenuButton heightButton;
+        private GameObject turnRow, moveRow, vignetteRow, heightRow;
+        private MenuButton vignetteButton, heightButton, languageButton;
+        // Fixed labels (title, names of the options) with their English text, written again when the language changes.
+        private readonly List<(TMP_Text label, string english)> fixedLabels = new List<(TMP_Text, string)>();
+        private string footerEnglish = "";
         private MenuButton backButton;
 
-        private InputAction toggleAction, leftTrigger, rightTrigger;
+        private InputAction toggleAction;
         private bool open;
         private bool vr;
         private float appear;
@@ -81,8 +86,6 @@ namespace EduGallery
             toggleAction.AddBinding("<XRController>{LeftHand}/{MenuButton}");
             toggleAction.AddBinding("<Keyboard>/escape");
             toggleAction.AddBinding("<Gamepad>/start");
-            leftTrigger = new InputAction("MenuPressLeft", InputActionType.Button, "<XRController>{LeftHand}/{TriggerButton}");
-            rightTrigger = new InputAction("MenuPressRight", InputActionType.Button, "<XRController>{RightHand}/{TriggerButton}");
         }
 
         private void Start()
@@ -91,27 +94,24 @@ namespace EduGallery
             if (vr) foreach (MenuButton button in buttons) button.EnableVR();
             turnRow.SetActive(vr);
             moveRow.SetActive(vr);
+            vignetteRow.SetActive(vr);
             heightRow.SetActive(vr);
             // Below the last row: the VR rows are only there in VR.
-            ((RectTransform)backButton.transform).anchoredPosition = new Vector2(0f, vr ? -400f : -130f);
-            footer.text = vr ? "Press the menu button  ≡  on the left controller to go back to the game"
-                             : "Press Esc to go back to the game";
-            ApplyLocomotionSettings();
+            ((RectTransform)backButton.transform).anchoredPosition = new Vector2(0f, vr ? -440f : -125f);
+            footerEnglish = vr ? "Press the menu button on the left controller to go back to the game"
+                               : "Press Esc to go back to the game";
+            TranslateLabels();
         }
 
         private void OnEnable()
         {
             toggleAction.Enable();
-            leftTrigger.Enable();
-            rightTrigger.Enable();
             GameSettings.Changed += OnSettingsChanged;
         }
 
         private void OnDisable()
         {
             toggleAction.Disable();
-            leftTrigger.Disable();
-            rightTrigger.Disable();
             GameSettings.Changed -= OnSettingsChanged;
         }
 
@@ -119,8 +119,6 @@ namespace EduGallery
         {
             if (open) SetPaused(false);
             toggleAction.Dispose();
-            leftTrigger.Dispose();
-            rightTrigger.Dispose();
             if (Instance == this) Instance = null;
         }
 
@@ -130,16 +128,12 @@ namespace EduGallery
 
         private void Update()
         {
-            if (toggleAction.WasPressedThisFrame())
-            {
-                if (open) Close();
-                else Open();
-            }
+            if (toggleAction.WasPressedThisFrame()) Toggle();
             if (!open) return;
 
             // VR: the trigger presses the button the controller points at (the grip works too).
-            if (leftTrigger.WasPressedThisFrame()) PressHovered(InteractorHandedness.Left);
-            if (rightTrigger.WasPressedThisFrame()) PressHovered(InteractorHandedness.Right);
+            if (VRTriggers.WasPressedThisFrame(InteractorHandedness.Left)) PressHovered(InteractorHandedness.Left);
+            if (VRTriggers.WasPressedThisFrame(InteractorHandedness.Right)) PressHovered(InteractorHandedness.Right);
 
             appear = Mathf.MoveTowards(appear, 1f, Time.unscaledDeltaTime / 0.18f);
             float eased = Mathf.SmoothStep(0f, 1f, appear);
@@ -147,6 +141,12 @@ namespace EduGallery
             panel.localScale = Vector3.one * (0.92f + 0.08f * eased);
             FollowTheHead();
             info.text = Time.unscaledTime < messageUntil ? message : Status();
+        }
+
+        public void Toggle()
+        {
+            if (open) Close();
+            else Open();
         }
 
         public void Open()
@@ -291,9 +291,11 @@ namespace EduGallery
         private string Status()
         {
             GameManager game = GameManager.Instance;
-            if (game == null || game.State == GameState.MainMenu) return "Welcome to EduGallery";
-            string room = game.CurrentRoom.roomName;
-            string score = ScoreManager.Instance != null ? $"   ·   Score {ScoreManager.Instance.Score}" : "";
+            if (game == null || game.State == GameState.MainMenu) return Localization.T("Welcome to EduGallery");
+            string room = Localization.T(game.CurrentRoom.roomName);
+            string score = ScoreManager.Instance != null
+                ? "   ·   " + Localization.F("Score {0}", ScoreManager.Instance.Score)
+                : "";
             return $"{room}   ·   {TimeFormat.Clock(game.ElapsedSeconds)}{score}";
         }
 
@@ -308,7 +310,7 @@ namespace EduGallery
             int count = Grabbable.RecoverAllIn(GameManager.Instance.CurrentRoom);
             if (count == 0)
             {
-                ShowMessage("Nothing is lost in this room");
+                ShowMessage(Localization.T("Nothing is lost in this room"));
                 return;
             }
             // Close the menu so the player sees the objects come back.
@@ -325,6 +327,12 @@ namespace EduGallery
         // Options
         // ------------------------------------------------------------------
 
+        private void TranslateLabels()
+        {
+            foreach ((TMP_Text label, string english) in fixedLabels) label.text = Localization.T(english);
+            footer.text = Localization.T(footerEnglish);
+        }
+
         private void OnSettingsChanged()
         {
             UpdateBar("music", GameSettings.MusicVolume);
@@ -333,25 +341,12 @@ namespace EduGallery
             subtitlesButton.SetText(GameSettings.Subtitles ? "On" : "Off");
             turnButton.SetText(GameSettings.SmoothTurn ? "Smooth" : "In steps");
             moveButton.SetText(GameSettings.SmoothMove ? "Walk" : "Teleport");
-            heightButton.SetText(GameSettings.HeightBoost == 0 ? "Real height" : $"+{GameSettings.HeightBoost} cm taller");
-            ApplyLocomotionSettings();
-        }
-
-        /// <summary>
-        /// Tells the controllers of the VR rig (XRI starter assets) how to turn and move. The rig is found by the
-        /// name of its component, so the game does not depend on the sample code.
-        /// </summary>
-        private static void ApplyLocomotionSettings()
-        {
-            foreach (MonoBehaviour behaviour in FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            {
-                System.Type type = behaviour.GetType();
-                if (type.Name != "ControllerInputActionManager") continue;
-                type.GetProperty("smoothTurnEnabled")?.SetValue(behaviour, GameSettings.SmoothTurn);
-                // Only the left hand walks: the right stick keeps teleport and turning.
-                if (behaviour.name.Contains("Left"))
-                    type.GetProperty("smoothMotionEnabled")?.SetValue(behaviour, GameSettings.SmoothMove);
-            }
+            vignetteButton.SetText(GameSettings.ComfortVignette ? "On" : "Off");
+            heightButton.SetText(GameSettings.HeightBoost == 0
+                ? "Real height"
+                : Localization.F("+{0} cm taller", GameSettings.HeightBoost));
+            languageButton.SetText(Localization.NameOf(GameSettings.Language));
+            TranslateLabels();
         }
 
         private static float Step(float value, int direction) => Mathf.Clamp01(Mathf.Round(value * 10f + direction) / 10f);
@@ -376,7 +371,7 @@ namespace EduGallery
             var canvas = canvasObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvas.sortingOrder = 100;
-            canvasObject.AddComponent<CanvasScaler>().dynamicPixelsPerUnit = 3f;
+            canvas.additionalShaderChannels = AdditionalCanvasShaderChannels.TexCoord1;   // for TextMesh Pro
             group = canvasObject.AddComponent<CanvasGroup>();
             var rect = (RectTransform)panel;
             rect.sizeDelta = new Vector2(PanelWidth, PanelHeight);
@@ -396,12 +391,12 @@ namespace EduGallery
             paper.texture = style.panelTexture;
             paper.color = style.panelTint;
 
-            Label("Title", content, new Vector2(0f, 440f), new Vector2(760f, 110f), "Paused", style.headingFont, 84,
-                style.accentColor);
-            info = Label("Info", content, new Vector2(0f, 362f), new Vector2(780f, 50f), "", style.bodyFont, 34,
+            Fixed(Label("Title", content, new Vector2(0f, 470f), new Vector2(760f, 110f), "Paused", style.headingFont, 84,
+                style.accentColor));
+            info = Label("Info", content, new Vector2(0f, 392f), new Vector2(780f, 50f), "", style.bodyFont, 34,
                 style.textColor);
-            Box("Line", content, new Vector2(0f, 322f), new Vector2(560f, 3f), style.frameColor);
-            footer = Label("Footer", content, new Vector2(0f, -490f), new Vector2(780f, 50f), "", style.bodyFont, 26,
+            Box("Line", content, new Vector2(0f, 352f), new Vector2(560f, 3f), style.frameColor);
+            footer = Label("Footer", content, new Vector2(0f, -522f), new Vector2(780f, 50f), "", style.bodyFont, 26,
                 style.textColor);
 
             BuildMainPage(content);
@@ -427,17 +422,23 @@ namespace EduGallery
         {
             optionsPage = Page("Options", content);
             Transform page = optionsPage.transform;
-            float y = 270f;
+            float y = 295f;
             VolumeRow(page, "music", "Music", ref y, () => GameSettings.MusicVolume, v => GameSettings.MusicVolume = v);
             VolumeRow(page, "effects", "Sounds", ref y, () => GameSettings.EffectsVolume, v => GameSettings.EffectsVolume = v);
             VolumeRow(page, "voice", "Marcus's voice", ref y, () => GameSettings.VoiceVolume, v => GameSettings.VoiceVolume = v);
             subtitlesButton = ChoiceRow(page, "Subtitles", ref y, () => GameSettings.Subtitles = !GameSettings.Subtitles).button;
+            languageButton = ChoiceRow(page, "Language", ref y, () => GameSettings.Language =
+                GameSettings.Language == Language.English ? Language.French : Language.English).button;
             var turn = ChoiceRow(page, "Turning", ref y, () => GameSettings.SmoothTurn = !GameSettings.SmoothTurn);
             turnButton = turn.button;
             turnRow = turn.row;
             var move = ChoiceRow(page, "Left stick", ref y, () => GameSettings.SmoothMove = !GameSettings.SmoothMove);
             moveButton = move.button;
             moveRow = move.row;
+            var comfort = ChoiceRow(page, "Comfort mode", ref y,
+                () => GameSettings.ComfortVignette = !GameSettings.ComfortVignette);
+            vignetteButton = comfort.button;
+            vignetteRow = comfort.row;
             var height = ChoiceRow(page, "My height", ref y, () =>
                 GameSettings.HeightBoost = GameSettings.HeightBoost >= GameSettings.MaxHeightBoost
                     ? 0 : GameSettings.HeightBoost + 10);
@@ -450,15 +451,15 @@ namespace EduGallery
             System.Func<float> get, System.Action<float> set)
         {
             Transform row = Row(page, title, y);
-            MenuButton minus = SmallButton(row, "−", new Vector2(40f, 0f), () => set(Step(get(), -1)));
-            MenuButton plus = SmallButton(row, "+", new Vector2(370f, 0f), () => set(Step(get(), +1)));
+            MenuButton minus = SmallButton(row, "−", new Vector2(75f, 0f), () => set(Step(get(), -1)));
+            MenuButton plus = SmallButton(row, "+", new Vector2(335f, 0f), () => set(Step(get(), +1)));
             var segments = new Image[10];
             for (int i = 0; i < segments.Length; i++)
-                segments[i] = Box("Bar" + i, row, new Vector2(97f + i * 25f, 0f), new Vector2(19f, 44f), style.frameColor);
+                segments[i] = Box("Bar" + i, row, new Vector2(124f + i * 18f, 0f), new Vector2(13f, 44f), style.frameColor);
             bars[key] = segments;
             buttons.Add(minus);
             buttons.Add(plus);
-            y -= 92f;
+            y -= RowStep;
         }
 
         private (GameObject row, MenuButton button) ChoiceRow(Transform page, string title, ref float y, System.Action toggle)
@@ -467,7 +468,7 @@ namespace EduGallery
             MenuButton choice = Button(row, "", toggle);
             Resize(choice, new Vector2(330f, 70f));
             ((RectTransform)choice.transform).anchoredPosition = new Vector2(205f, 0f);
-            y -= 92f;
+            y -= RowStep;
             return (row.gameObject, choice);
         }
 
@@ -476,8 +477,8 @@ namespace EduGallery
             var row = new GameObject(title, typeof(RectTransform)).transform;
             row.SetParent(page, false);
             ((RectTransform)row).anchoredPosition = new Vector2(0f, y);
-            Label(title + "Label", row, new Vector2(-200f, 0f), new Vector2(300f, 70f), title, style.bodyFont, 38,
-                style.textColor, TextAnchor.MiddleLeft);
+            Fixed(Label(title + "Label", row, new Vector2(-200f, 0f), new Vector2(300f, 70f), title, style.bodyFont, 38,
+                style.textColor, TextAlignmentOptions.Left));
             return row;
         }
 
@@ -522,7 +523,7 @@ namespace EduGallery
             Image background = Box("Background", frame.transform, Vector2.zero, new Vector2(ButtonWidth, ButtonHeight),
                 style.buttonColor);
             background.rectTransform.anchorMin = background.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-            Text label = Label("Label", root.transform, Vector2.zero, new Vector2(ButtonWidth - 20f, ButtonHeight),
+            TMP_Text label = Label("Label", root.transform, Vector2.zero, new Vector2(ButtonWidth - 20f, ButtonHeight),
                 text, style.buttonFont, 36, style.buttonTextColor);
 
             // The collider makes the button found by the desktop pointer and by the VR controllers.
@@ -568,10 +569,16 @@ namespace EduGallery
             return image;
         }
 
-        private static Text Label(string labelName, Transform parent, Vector2 position, Vector2 size, string text,
-            Font font, int fontSize, Color color, TextAnchor anchor = TextAnchor.MiddleCenter)
+        private TMP_Text Fixed(TMP_Text label)
         {
-            var label = new GameObject(labelName, typeof(RectTransform)).AddComponent<Text>();
+            fixedLabels.Add((label, label.text));
+            return label;
+        }
+
+        private static TMP_Text Label(string labelName, Transform parent, Vector2 position, Vector2 size, string text,
+            TMP_FontAsset font, int fontSize, Color color, TextAlignmentOptions anchor = TextAlignmentOptions.Center)
+        {
+            var label = new GameObject(labelName, typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
             label.transform.SetParent(parent, false);
             label.rectTransform.sizeDelta = size;
             label.rectTransform.anchoredPosition = position;
@@ -580,8 +587,8 @@ namespace EduGallery
             label.color = color;
             label.alignment = anchor;
             label.text = text;
-            label.horizontalOverflow = HorizontalWrapMode.Overflow;
-            label.verticalOverflow = VerticalWrapMode.Overflow;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.overflowMode = TextOverflowModes.Overflow;
             label.raycastTarget = false;
             return label;
         }

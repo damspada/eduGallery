@@ -22,6 +22,8 @@ namespace EduGallery
         // Score and learning
         public static event Action<int> ScoreChanged;
         public static event Action<ArtworkData> ArtworkInspected;
+        /// <summary>The information panel of an artwork was closed.</summary>
+        public static event Action<ArtworkData> ArtworkClosed;
 
         // Objects (used for sound and touch feedback)
         public static event Action<Grabbable> ObjectGrabbed;
@@ -49,5 +51,6 @@ namespace EduGallery
         public static void RaiseGameStateChanged(GameState state) => GameStateChanged?.Invoke(state);
         public static void RaiseScoreChanged(int score) => ScoreChanged?.Invoke(score);
         public static void RaiseArtworkInspected(ArtworkData artwork) => ArtworkInspected?.Invoke(artwork);
+        public static void RaiseArtworkClosed(ArtworkData artwork) => ArtworkClosed?.Invoke(artwork);
     }
 }

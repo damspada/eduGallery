@@ -1,5 +1,5 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
@@ -14,7 +14,7 @@ namespace EduGallery
         [TextArea(2, 4)] public string sentence;
         public string correctWord;
         public SnapSocket socket;
-        public Text sentenceLabel;
+        public TMP_Text sentenceLabel;
         [SerializeField] private float ejectDelay = 0.8f;
 
         private const string Blank = "____";
@@ -23,15 +23,28 @@ namespace EduGallery
 
         private void OnDisable() => socket.Snapped -= OnTilePlaced;
 
-        private void Start() => sentenceLabel.text = sentence;
+        private void Start()
+        {
+            ShowSentence();
+            GameSettings.Changed += ShowSentence;
+        }
+
+        private void OnDestroy() => GameSettings.Changed -= ShowSentence;
+
+        // The sentence and the word tiles are translated; the word goes in the blank once it is found.
+        private void ShowSentence()
+        {
+            string text = Localization.T(sentence);
+            sentenceLabel.text = IsSolved ? text.Replace(Blank, Localization.T(correctWord).ToUpper()) : text;
+        }
 
         private void OnTilePlaced(SnapSocket placedSocket, Grabbable tile)
         {
             if (tile.id == correctWord)
             {
                 socket.Locked = true;
-                sentenceLabel.text = sentence.Replace(Blank, correctWord.ToUpper());
                 Solve();
+                ShowSentence();
             }
             else
             {

@@ -3,6 +3,8 @@
     "rootNamespace": "EduGallery.Tests",
     "references": [
         "EduGallery",
+        "Unity.TextMeshPro",
+        "Unity.XR.Interaction.Toolkit",
         "UnityEngine.TestRunner",
         "UnityEngine.UI"
     ],

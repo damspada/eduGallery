@@ -53,6 +53,7 @@ namespace EduGallery
         private float aimedDistance;
         private IInteractable aimedInteractable;
         private SnapSocket aimedSocket;
+        private bool aimedAtTakenPlace;
         private IToolTarget aimedToolTarget;
         private Vector3 aimedPoint;
 
@@ -157,6 +158,7 @@ namespace EduGallery
             aimedGrabbable = null;
             aimedInteractable = null;
             aimedSocket = null;
+            aimedAtTakenPlace = false;
             aimedToolTarget = null;
             currentPrompt = "";
             if (held != null && !held.gameObject.activeInHierarchy) held = null;
@@ -189,7 +191,7 @@ namespace EduGallery
             }
 
             SetHovered(hitSomething ? hit.collider.GetComponentInParent<Highlightable>() : null);
-            if (aimedGrabbable != null) currentPrompt = "Click: grab";
+            if (aimedGrabbable != null) currentPrompt = Localization.T("Click: grab");
             else if (aimedInteractable != null) currentPrompt = aimedInteractable.Prompt;
         }
 
@@ -216,7 +218,7 @@ namespace EduGallery
                 if (System.Array.IndexOf(heldColliders, hit.collider) >= 0) continue;
 
                 var socket = hit.collider.GetComponent<SnapSocket>();
-                if (socket != null && socket.Accepts(held))
+                if (socket != null && socket.Fits(held))
                 {
                     // Places can be side by side (a jigsaw): keep looking, the best one is chosen below.
                     places.Add(socket);
@@ -237,45 +239,45 @@ namespace EduGallery
                 }
             }
 
-            // Of the places the pointer goes through, the one nearest to the point it lands on wins.
+            // Aim assist: pointing next to the right place (or at the statue under it) is enough.
+            if (places.Count == 0 && aimedToolTarget == null)
+            {
+                foreach (RaycastHit hit in Physics.SphereCastAll(ray, socketAssistRadius, Mathf.Min(reach, solidDistance + 0.3f),
+                             SightMask, QueryTriggerInteraction.Collide))
+                {
+                    var socket = hit.collider.GetComponent<SnapSocket>();
+                    if (socket != null && socket.Fits(held)) places.Add(socket);
+                }
+            }
+
+            // The place the pointer is nearest to. If it is taken the object stays in the hand: it does not go in the
+            // place next to it.
             if (places.Count > 0 && aimedToolTarget == null)
             {
-                Vector3 landing = ray.GetPoint(solidDistance);
+                SnapSocket nearest = null;
                 float best = float.MaxValue;
                 foreach (SnapSocket place in places)
                 {
                     Vector3 middle = place.GetComponent<Collider>().bounds.center;
-                    float distance = solidDistance < reach
-                        ? Vector3.Distance(middle, landing)
-                        : Vector3.Cross(ray.direction, middle - ray.origin).magnitude;
+                    float distance = Vector3.Cross(ray.direction, middle - ray.origin).magnitude;
                     if (distance >= best) continue;
                     best = distance;
-                    aimedSocket = place;
+                    nearest = place;
                 }
-                aimedSocket.ShowAim();
+                aimedAtTakenPlace = nearest.Occupant != null;
+                if (!aimedAtTakenPlace)
+                {
+                    aimedSocket = nearest;
+                    aimedSocket.ShowAim();
+                }
             }
             places.Clear();
 
-            // Aim assist: pointing next to the right place (or at the statue under it) is enough.
-            if (aimedSocket == null && aimedToolTarget == null)
-            {
-                RaycastHit[] near = Physics.SphereCastAll(ray, socketAssistRadius, Mathf.Min(reach, solidDistance + 0.3f),
-                    SightMask, QueryTriggerInteraction.Collide);
-                System.Array.Sort(near, (a, b) => a.distance.CompareTo(b.distance));
-                foreach (RaycastHit hit in near)
-                {
-                    var socket = hit.collider.GetComponent<SnapSocket>();
-                    if (socket == null || !socket.Accepts(held)) continue;
-                    aimedSocket = socket;
-                    socket.ShowAim();
-                    break;
-                }
-            }
-
-            if (aimedSocket != null) currentPrompt = "Click: put it here";
-            else if (aimedToolTarget != null) currentPrompt = aimedToolTarget.PromptFor(held);
-            else currentPrompt = (held.throwOnRelease ? "Click: throw" : "Click: let go") +
-                                 "    Wheel: closer / farther    Hold R + mouse: turn";
+            if (aimedSocket != null) currentPrompt = Localization.T("Click: put it here");
+            else if (aimedAtTakenPlace) currentPrompt = Localization.T("This place is taken");
+            else if (aimedToolTarget != null) currentPrompt = Localization.T(aimedToolTarget.PromptFor(held));
+            else currentPrompt = Localization.T(held.throwOnRelease ? "Click: throw" : "Click: let go") + "    " +
+                                 Localization.T("Wheel: closer / farther    Hold R + mouse: turn");
         }
 
         /// <summary>Does what a left click does: grab, press, use the held object, or let it go.</summary>
@@ -302,7 +304,7 @@ namespace EduGallery
                 useUntil = Time.time + UseSeconds;
                 aimedToolTarget.UseTool(held);
             }
-            else
+            else if (!aimedAtTakenPlace)
             {
                 ReleaseHeld(true);
             }
@@ -341,6 +343,7 @@ namespace EduGallery
             // In the hand the object is not a physical body: it cannot get stuck, shake or push the player.
             held.Body.isKinematic = true;
             held.NotifyGrabbed();
+            held.PlacedByPointing = true;
         }
 
         private void ReleaseHeld(bool allowThrow)
@@ -442,19 +445,21 @@ namespace EduGallery
             Cursor.visible = !locked;
         }
 
+        // Created once: a new style in every OnGUI call would make garbage every frame.
+        private GUIStyle pointerStyle, promptStyle;
+
         // Pointer and prompt. OnGUI keeps the desktop HUD independent from the scene UI.
         private void OnGUI()
         {
+            pointerStyle ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
+            promptStyle ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 18 };
             bool canAct = held != null || !string.IsNullOrEmpty(currentPrompt);
-            var pointer = new GUIStyle(GUI.skin.label)
-            {
-                alignment = TextAnchor.MiddleCenter, fontSize = canAct ? 26 : 16
-            };
-            pointer.normal.textColor = canAct ? new Color(1f, 0.85f, 0.4f) : Color.white;
-            GUI.Label(new Rect(Screen.width / 2f - 20, Screen.height / 2f - 20, 40, 40), canAct ? "◎" : "•", pointer);
+            pointerStyle.fontSize = canAct ? 26 : 16;
+            pointerStyle.normal.textColor = canAct ? new Color(1f, 0.85f, 0.4f) : Color.white;
+            GUI.Label(new Rect(Screen.width / 2f - 20, Screen.height / 2f - 20, 40, 40), canAct ? "◎" : "•", pointerStyle);
 
             if (string.IsNullOrEmpty(currentPrompt)) return;
-            var prompt = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 18 };
+            GUIStyle prompt = promptStyle;
             var area = new Rect(Screen.width / 2f - 350, Screen.height / 2f + 30, 700, 30);
             GUI.color = new Color(0f, 0f, 0f, 0.55f);
             GUI.DrawTexture(new Rect(area.x + 150, area.y, 400, area.height), Texture2D.whiteTexture);
