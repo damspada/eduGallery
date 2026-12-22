@@ -36,6 +36,7 @@ namespace EduGallery
         /// <summary>The text in the language of the player.</summary>
         public static string T(string english)
         {
+            english = TouchTexts.For(english);   // only changes something on a phone
             if (!IsFrench || string.IsNullOrWhiteSpace(english)) return english;
             LoadFrench();
             return french.TryGetValue(Key(english), out string translated) && !string.IsNullOrEmpty(translated)

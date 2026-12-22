@@ -47,6 +47,7 @@ namespace EduGallery
         private Highlightable hovered;
         private float pitch;
         private string currentPrompt = "";
+        private TouchControls touch;   // only on a phone, null on a PC
 
         // What the player is pointing at in this frame.
         private Grabbable aimedGrabbable;
@@ -73,10 +74,19 @@ namespace EduGallery
             gameObject.layer = IgnoreRaycastLayer;
         }
 
-        private void Start() => LockCursor(true);
+        private void Start()
+        {
+            LockCursor(true);
+            if (TouchControls.Active) touch = gameObject.AddComponent<TouchControls>();
+        }
 
         private void Update()
         {
+            if (touch != null)
+            {
+                UpdateWithTouch();
+                return;
+            }
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
             if (keyboard == null || mouse == null) return;
@@ -91,7 +101,7 @@ namespace EduGallery
             if (PauseMenu.IsOpen)
             {
                 Look(mouse);
-                AimAtMenu();
+                AimAtMenu(PointerRay);
                 if (mouse.leftButton.wasPressedThisFrame && MenuButton.DesktopHovered != null)
                     MenuButton.DesktopHovered.Interact();
                 return;
@@ -112,12 +122,53 @@ namespace EduGallery
             if (mouse.leftButton.wasPressedThisFrame) Click();
         }
 
+        /// <summary>The same game with the fingers, on a phone (see <see cref="TouchControls"/>).</summary>
+        private void UpdateWithTouch()
+        {
+            touch.Read(held != null);
+            LookBy(touch.Look);
+            Ray finger = playerCamera.ScreenPointToRay(touch.TapPoint);
+            if (PauseMenu.IsOpen)
+            {
+                MenuButton.DesktopHovered = null;
+                if (touch.Tapped) AimAtMenu(finger);
+                currentPrompt = "";
+                if (MenuButton.DesktopHovered != null) MenuButton.DesktopHovered.Interact();
+                return;
+            }
+
+            MoveBy(touch.Walk.x, touch.Walk.y);
+            if (held != null)
+            {
+                TurnHeld(touch.Turn.y, -touch.Turn.x);
+                holdDistance = Mathf.Clamp(holdDistance + touch.Step * 0.1f, minHoldDistance, maxHoldDistance);
+            }
+            if (touch.Tapped)
+            {
+                // With an object in the hand the place that glows wins: the object goes exactly there, wherever the
+                // finger lands. Otherwise what is under the finger, or else what the pointer in the middle shows.
+                UpdateAim();
+                if (aimedSocket == null && aimedToolTarget == null)
+                {
+                    AimAlong(finger);
+                    bool useful = aimedGrabbable != null || aimedInteractable != null || aimedSocket != null || aimedToolTarget != null;
+                    if (!useful) UpdateAim();
+                }
+                Click();
+            }
+            UpdateAim();
+        }
+
         private void LateUpdate() => CarryHeldObject();
 
         private void Look(Mouse mouse)
         {
             if (Cursor.lockState != CursorLockMode.Locked) return;
-            Vector2 delta = mouse.delta.ReadValue() * lookSensitivity;
+            LookBy(mouse.delta.ReadValue() * lookSensitivity);
+        }
+
+        private void LookBy(Vector2 delta)
+        {
             pitch = Mathf.Clamp(pitch - delta.y, -85f, 85f);
             transform.Rotate(0f, delta.x, 0f);
             playerCamera.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
@@ -129,6 +180,11 @@ namespace EduGallery
                       (Pressed(keyboard.aKey, keyboard.leftArrowKey) ? 1f : 0f);
             float z = (Pressed(keyboard.wKey, keyboard.upArrowKey) ? 1f : 0f) -
                       (Pressed(keyboard.sKey, keyboard.downArrowKey) ? 1f : 0f);
+            MoveBy(x, z);
+        }
+
+        private void MoveBy(float x, float z)
+        {
             Vector3 direction = Vector3.ClampMagnitude(transform.right * x + transform.forward * z, 1f);
             controller.SimpleMove(direction * moveSpeed);
         }
@@ -140,11 +196,13 @@ namespace EduGallery
         // Pointing: what is under the pointer, and what a click would do
         // ------------------------------------------------------------------
 
+        /// <summary>From the eyes through the pointer, in the middle of the screen.</summary>
+        private Ray PointerRay => new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+
         /// <summary>While the game is paused only the buttons of the menu can be pointed at.</summary>
-        private void AimAtMenu()
+        private void AimAtMenu(Ray ray)
         {
             SetHovered(null);
-            var ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
             MenuButton button = null;
             if (Physics.Raycast(ray, out RaycastHit hit, reach, SightMask, QueryTriggerInteraction.Ignore))
                 button = hit.collider.GetComponent<MenuButton>();
@@ -153,7 +211,9 @@ namespace EduGallery
         }
 
         /// <summary>Finds what the player points at and updates the glow and the prompt.</summary>
-        public void UpdateAim()
+        public void UpdateAim() => AimAlong(PointerRay);
+
+        private void AimAlong(Ray ray)
         {
             aimedGrabbable = null;
             aimedInteractable = null;
@@ -163,7 +223,6 @@ namespace EduGallery
             currentPrompt = "";
             if (held != null && !held.gameObject.activeInHierarchy) held = null;
 
-            var ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
             if (held != null) AimWithObjectInHand(ray);
             else AimWithEmptyHand(ray);
         }
@@ -454,15 +513,17 @@ namespace EduGallery
             pointerStyle ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter };
             promptStyle ??= new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = 18 };
             bool canAct = held != null || !string.IsNullOrEmpty(currentPrompt);
-            pointerStyle.fontSize = canAct ? 26 : 16;
+            float scale = TouchControls.Scale;   // 1 on a PC
+            pointerStyle.fontSize = Mathf.RoundToInt((canAct ? 26 : 16) * scale);
+            promptStyle.fontSize = Mathf.RoundToInt(18 * scale);
             pointerStyle.normal.textColor = canAct ? new Color(1f, 0.85f, 0.4f) : Color.white;
-            GUI.Label(new Rect(Screen.width / 2f - 20, Screen.height / 2f - 20, 40, 40), canAct ? "◎" : "•", pointerStyle);
+            GUI.Label(new Rect(Screen.width / 2f - 20 * scale, Screen.height / 2f - 20 * scale, 40 * scale, 40 * scale), canAct ? "◎" : "•", pointerStyle);
 
             if (string.IsNullOrEmpty(currentPrompt)) return;
             GUIStyle prompt = promptStyle;
-            var area = new Rect(Screen.width / 2f - 350, Screen.height / 2f + 30, 700, 30);
+            var area = new Rect(Screen.width / 2f - 350 * scale, Screen.height / 2f + 30 * scale, 700 * scale, 30 * scale);
             GUI.color = new Color(0f, 0f, 0f, 0.55f);
-            GUI.DrawTexture(new Rect(area.x + 150, area.y, 400, area.height), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(area.x + 150 * scale, area.y, 400 * scale, area.height), Texture2D.whiteTexture);
             GUI.color = Color.white;
             GUI.Label(area, currentPrompt, prompt);
         }

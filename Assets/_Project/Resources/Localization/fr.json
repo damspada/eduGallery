@@ -975,6 +975,66 @@
 {
 "en": "Every room is in order again.\n\nOne last lock: the word on the lectern.",
 "fr": "Toutes les salles sont de nouveau en ordre.\n\nUn dernier cadenas : le mot sur le pupitre."
+},
+{
+"en": "Tap: grab",
+"fr": "Touche : prendre"
+},
+{
+"en": "Tap: put it here",
+"fr": "Touche : poser ici"
+},
+{
+"en": "Tap: throw",
+"fr": "Touche : lancer"
+},
+{
+"en": "Tap: let go",
+"fr": "Touche : lâcher"
+},
+{
+"en": "Tap:",
+"fr": "Touche :"
+},
+{
+"en": "Tap: wash the brush",
+"fr": "Touche : laver le pinceau"
+},
+{
+"en": "Tap: dip the brush",
+"fr": "Touche : tremper le pinceau"
+},
+{
+"en": "Tap: paint here",
+"fr": "Touche : peindre ici"
+},
+{
+"en": "Turn",
+"fr": "Tourner"
+},
+{
+"en": "Buttons on the right: farther, turn, closer",
+"fr": "Boutons à droite : éloigner, tourner, rapprocher"
+},
+{
+"en": "Tap the button in the corner to go back to the game",
+"fr": "Touche le bouton dans le coin pour revenir au jeu"
+},
+{
+"en": "<b>HOW TO PLAY</b>\n\nLeft thumb: walk      Right thumb: look\nTap: take, press, read a plaque\nHolding an object: point the dot where it goes and tap\nDrag the Turn button: turn the object you hold\nButton in the corner: pause, options, restart",
+"fr": "<b>COMMENT JOUER</b>\n\nPouce gauche : marcher      Pouce droit : regarder\nToucher : prendre, appuyer, lire une plaque\nObjet en main : vise sa place avec le point et touche\nGlisser le bouton Tourner : tourner l'objet en main\nBouton dans le coin : pause, options, recommencer"
+},
+{
+"en": "Walk with your left thumb and look around with your right thumb. Tap to take things, press buttons and open the plaques. The button in the corner pauses the game.",
+"fr": "Marche avec le pouce gauche et regarde autour de toi avec le pouce droit. Touche pour prendre les objets, appuyer sur les boutons et ouvrir les plaques. Le bouton dans le coin met le jeu en pause."
+},
+{
+"en": "Tap the key to take it. Then point the dot at the red cushion and tap to put it down.",
+"fr": "Touche la clé pour la prendre. Puis vise le coussin rouge avec le point et touche pour la poser."
+},
+{
+"en": "Go closer to the canvas before you throw. Aim with the pointer in the middle and tap to throw a ball.",
+"fr": "Approche-toi de la toile avant de lancer. Vise avec le pointeur au milieu et touche pour lancer une boule."
 }
 ]
 }

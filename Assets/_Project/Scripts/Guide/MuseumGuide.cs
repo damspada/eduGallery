@@ -274,7 +274,10 @@ namespace EduGallery
                 if (sentence.Length > 0) sentences.Enqueue(sentence);
 
             // With a recorded voice the subtitles follow the length of the recording.
-            AudioClip clip = Resources.Load<AudioClip>($"{Localization.VoiceFolder}/{line.id}");
+            // (A line that is different on a phone has no recording: only the subtitles.)
+            AudioClip clip = TouchTexts.For(line.text) == line.text
+                ? Resources.Load<AudioClip>($"{Localization.VoiceFolder}/{line.id}")
+                : null;
             secondsPerLetterNow = secondsPerLetter;
             if (clip != null)
             {

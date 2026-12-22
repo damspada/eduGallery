@@ -29,7 +29,9 @@ namespace EduGallery
                        Localization.F("Score: {0}", shownScore) + "\n" +
                        Localization.F("Time: {0}", TimeFormat.Clock(game.ElapsedSeconds));
             }
-            GUI.Label(new Rect(16, 12, 400, 90), text, style);
+            float scale = TouchControls.Scale;   // 1 on a PC
+            style.fontSize = Mathf.RoundToInt(18 * scale);
+            GUI.Label(new Rect(Screen.safeArea.xMin + 16 * scale, 12 * scale, 400 * scale, 90 * scale), text, style);
         }
     }
 }

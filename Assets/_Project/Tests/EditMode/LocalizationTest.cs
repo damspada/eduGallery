@@ -53,6 +53,36 @@ namespace EduGallery.Tests
             }
         }
 
+        /// <summary>On a phone there is no mouse and no keyboard: no text may ask for them.</summary>
+        [Test]
+        public void TextsForMouseAndKeyboard_HaveATouchVersion()
+        {
+            const string desktopWords = @"\b(click|mouse|wheel|esc|escape|arrows)\b";
+            var desktopTexts = Entries().Select(e => e.en).Where(t => Regex.IsMatch(t, desktopWords, RegexOptions.IgnoreCase)).ToList();
+            Assert.IsNotEmpty(desktopTexts);
+            foreach (string text in desktopTexts)
+                Assert.AreEqual(text, TouchTexts.For(text), "On a PC and on the Quest the text stays the same.");
+
+            var player = new GameObject("Player").AddComponent<DesktopPlayer>();
+            try
+            {
+                typeof(PlayerRig).GetProperty(nameof(PlayerRig.Current)).SetValue(null, player);
+                TouchControls.Simulated = true;
+                foreach (string text in desktopTexts)
+                {
+                    string touch = TouchTexts.For(text);
+                    StringAssert.DoesNotMatch("(?i)" + desktopWords, touch);
+                    Assert.IsTrue(Localization.HasFrench(touch), $"No French for \"{touch}\"");
+                }
+            }
+            finally
+            {
+                TouchControls.Simulated = false;
+                typeof(PlayerRig).GetProperty(nameof(PlayerRig.Current)).SetValue(null, null);
+                Object.DestroyImmediate(player.gameObject);
+            }
+        }
+
         [Test]
         public void EveryArtworkAndPuzzle_HasFrench()
         {
