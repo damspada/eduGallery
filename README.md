@@ -13,6 +13,14 @@ Team Arcadia (Team 2) · IG.3504 3D and Immersive Reality · ISEP 2026 · [Miro 
 3. Install the build: `adb install -r EduGallery.apk`, or in Unity: *File → Build Profiles → Meta Quest → Build And Run*.
 4. On the headset: *Library → Unknown sources → EduGallery*.
 
+**On an Android phone (this branch only, to try the game without a headset)**
+
+This branch is `main` plus touch controls: left thumb walks, right thumb looks, a tap takes, presses and puts down. Close the project and build the app with:
+
+`Unity -batchmode -projectPath . -buildTarget Android -executeMethod PhoneBuild.Build`
+
+The app is `Builds/EduGallery-phone.apk`. The script changes the project settings (no OpenXR, another app name): do not commit those changes. The version for the headset is on `main`.
+
 **On a computer (Unity editor)**
 
 Open `Assets/_Project/Scenes/Museum.unity` and press Play. The `PlatformSwitcher` object starts the VR player when a headset is running and the desktop player otherwise (set its *Mode* to force one).
