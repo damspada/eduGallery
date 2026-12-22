@@ -30,6 +30,9 @@ namespace EduGallery
         [Header("Parts")]
         [Tooltip("The bust. It nods and spins inside the guide, which only moves and turns to the player.")]
         public Transform body;
+        [Tooltip("The lamp of the face: from above and from one side, so the features have shadows.")]
+        public Light faceLight;
+        [Tooltip("A warm edge of light from behind. It pulses with the voice.")]
         public Light glow;
         public GameObject subtitlePanel;
         public TMP_Text subtitle;
@@ -55,6 +58,11 @@ namespace EduGallery
         [SerializeField] private float turnSpeed = 4f;
         [SerializeField] private float bobHeight = 0.04f;
         [SerializeField] private float secondsPerLetter = 0.06f;
+
+        [Header("Light")]
+        [SerializeField] private float faceIntensity = 0.55f;
+        [SerializeField] private float glowSilent = 0.4f;
+        [SerializeField] private float glowTalking = 1.1f;
 
         private struct Line
         {
@@ -134,6 +142,7 @@ namespace EduGallery
             transform.SetPositionAndRotation(restPoint.position, restPoint.rotation);
             subtitlePanel.SetActive(false);
             glow.intensity = 0f;
+            faceLight.intensity = 0f;
             ApplySettings();
         }
 
@@ -345,7 +354,9 @@ namespace EduGallery
             float tilt = Mathf.Sin(Time.time * 2.3f) * 3f;
             body.localRotation = Quaternion.Euler(nod, spinLeft, tilt);
             body.localScale = Vector3.one * (1f + 0.04f * talk * loudness);
-            glow.intensity = Mathf.Lerp(glow.intensity, 0.5f + 1.3f * talk * loudness, Time.deltaTime * 8f);
+            float blend = Time.deltaTime * 8f;
+            faceLight.intensity = Mathf.Lerp(faceLight.intensity, faceIntensity, blend);
+            glow.intensity = Mathf.Lerp(glow.intensity, Mathf.Lerp(glowSilent, glowTalking, talk * loudness), blend);
         }
 
         /// <summary>How loud the voice is right now (0 to 1). Without a recording: a steady rhythm.</summary>
