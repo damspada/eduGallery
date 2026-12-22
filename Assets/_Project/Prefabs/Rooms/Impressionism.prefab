@@ -803,31 +803,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 267909210016345845}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.78, b: 0.3, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: c6b8aad745570d5fc9f2e294ef871d78, type: 3}
-    m_FontSize: 84
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 84
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 1
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1
-  m_Text: S
+  m_text: S
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 2ea6c1c961bc852dfa27aa70cbeee929, type: 2}
+  m_sharedMaterial: {fileID: -4050963533894221256, guid: 2ea6c1c961bc852dfa27aa70cbeee929, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4283222015
+  m_fontColor: {r: 1, g: 0.78, b: 0.3, a: 1}
+  m_fontSize: 84
+  m_fontSizeBase: 84
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 5
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 0
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!1 &317106123806116640
 GameObject:
   m_ObjectHideFlags: 0
@@ -1408,8 +1419,6 @@ GameObject:
   - component: {fileID: 4440411853109039708}
   - component: {fileID: 7897206637165278735}
   - component: {fileID: 2833210754219941359}
-  - component: {fileID: 3077447659842926208}
-  - component: {fileID: 6341162954128379670}
   - component: {fileID: 7925003293443326506}
   m_Layer: 0
   m_Name: Text
@@ -1454,63 +1463,44 @@ MonoBehaviour:
   m_GameObject: {fileID: 528680940774763592}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
-    m_FontSize: 9
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 9
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: 'Water Lilies
+  m_text: 'Water Lilies
 
     Claude Monet, 1906'
---- !u!114 &3077447659842926208
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 528680940774763592}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 22
-  letterWidth: 0.47
-  keepSize: 0
---- !u!114 &6341162954128379670
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 528680940774763592}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.45, y: -0.45}
-  m_UseGraphicAlpha: 1
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8297f1726647dde92a23cfb173aba1a3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: ed1b1c8eec3af6e07a14520a0ff96950, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 22
+  m_fontSizeBase: 22
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 22
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &7925003293443326506
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1534,8 +1524,6 @@ GameObject:
   - component: {fileID: 768057725462606238}
   - component: {fileID: 6786303622052306930}
   - component: {fileID: 1565914665791787455}
-  - component: {fileID: 4313392532287969121}
-  - component: {fileID: 6041297470641235494}
   - component: {fileID: 5117059111527376211}
   m_Layer: 0
   m_Name: Text
@@ -1580,61 +1568,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 677870871388948990}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 7f2095864338a7bb8a4ed2ae2d444c97, type: 3}
-    m_FontSize: 8
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 8
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: blue
---- !u!114 &4313392532287969121
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 677870871388948990}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 14
-  letterWidth: 0.5
-  keepSize: 0
---- !u!114 &6041297470641235494
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 677870871388948990}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.45, y: -0.45}
-  m_UseGraphicAlpha: 1
+  m_text: blue
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 11817c45eb23c9703bba4189bde68e3f, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 39ba23dee0d55ec139164070e0ed9a0d, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 14
+  m_fontSizeBase: 14
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 14
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &5117059111527376211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1658,8 +1627,6 @@ GameObject:
   - component: {fileID: 8252449663494827345}
   - component: {fileID: 1966044299559970989}
   - component: {fileID: 8146279496734687583}
-  - component: {fileID: 5055430010598295527}
-  - component: {fileID: 5379697959376574329}
   - component: {fileID: 8366942455599334672}
   m_Layer: 0
   m_Name: Text
@@ -1704,61 +1671,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 709799029665149306}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 7f2095864338a7bb8a4ed2ae2d444c97, type: 3}
-    m_FontSize: 8
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 8
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: red
---- !u!114 &5055430010598295527
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 709799029665149306}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 14
-  letterWidth: 0.5
-  keepSize: 0
---- !u!114 &5379697959376574329
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 709799029665149306}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.45, y: -0.45}
-  m_UseGraphicAlpha: 1
+  m_text: red
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 11817c45eb23c9703bba4189bde68e3f, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 39ba23dee0d55ec139164070e0ed9a0d, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 14
+  m_fontSizeBase: 14
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 14
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &8366942455599334672
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3193,7 +3141,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -3412,8 +3360,6 @@ GameObject:
   - component: {fileID: 817167972890979250}
   - component: {fileID: 924577302861876620}
   - component: {fileID: 4238491791010642560}
-  - component: {fileID: 8680239104214860054}
-  - component: {fileID: 2268080269543056040}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -3457,61 +3403,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 1373833117162190536}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
-    m_FontSize: 22
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 0
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: 
---- !u!114 &8680239104214860054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1373833117162190536}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 22
-  letterWidth: 0.47
-  keepSize: 0
---- !u!114 &2268080269543056040
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1373833117162190536}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.495, y: -0.495}
-  m_UseGraphicAlpha: 1
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8297f1726647dde92a23cfb173aba1a3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: ed1b1c8eec3af6e07a14520a0ff96950, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 22
+  m_fontSizeBase: 22
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 22
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!1 &1378254128858402978
 GameObject:
   m_ObjectHideFlags: 0
@@ -3659,7 +3586,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -4621,7 +4548,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -4706,7 +4633,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -4947,8 +4874,6 @@ GameObject:
   - component: {fileID: 1245020602720328350}
   - component: {fileID: 6120259549651468755}
   - component: {fileID: 7987627214624965390}
-  - component: {fileID: 940287524611768174}
-  - component: {fileID: 3696111008511058613}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -4992,63 +4917,44 @@ MonoBehaviour:
   m_GameObject: {fileID: 2224817858695916214}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
-    m_FontSize: 24
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 0
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: '1870-1900, France.
+  m_text: '1870-1900, France.
 
     Painted outdoors, fast, to catch the light of one moment.'
---- !u!114 &940287524611768174
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2224817858695916214}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 29
-  letterWidth: 0.47
-  keepSize: 0
---- !u!114 &3696111008511058613
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2224817858695916214}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.54, y: -0.54}
-  m_UseGraphicAlpha: 1
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8297f1726647dde92a23cfb173aba1a3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: ed1b1c8eec3af6e07a14520a0ff96950, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 29
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!1 &2226527057299618359
 GameObject:
   m_ObjectHideFlags: 0
@@ -6260,7 +6166,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -6299,8 +6205,6 @@ GameObject:
   - component: {fileID: 3663053807967973674}
   - component: {fileID: 4971866443499097997}
   - component: {fileID: 3421517547637097264}
-  - component: {fileID: 6600816264450506034}
-  - component: {fileID: 889572992997691924}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -6344,61 +6248,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 2654631173910870801}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
-    m_FontSize: 25
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: Look at the big painting and find the details.
---- !u!114 &6600816264450506034
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2654631173910870801}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 25
-  letterWidth: 0.47
-  keepSize: 0
---- !u!114 &889572992997691924
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2654631173910870801}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.5625, y: -0.5625}
-  m_UseGraphicAlpha: 1
+  m_text: Look at the big painting and find the details.
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8297f1726647dde92a23cfb173aba1a3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: ed1b1c8eec3af6e07a14520a0ff96950, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 25
+  m_fontSizeBase: 25
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 25
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!1 &2675584783346117485
 GameObject:
   m_ObjectHideFlags: 0
@@ -6814,8 +6699,6 @@ GameObject:
   - component: {fileID: 5766964174981642508}
   - component: {fileID: 4713910171093540857}
   - component: {fileID: 5891230026079497747}
-  - component: {fileID: 8792380685304547656}
-  - component: {fileID: 7699035152792709392}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -6859,61 +6742,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 2816310357312095204}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1, g: 0.35, b: 0.2, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 7f2095864338a7bb8a4ed2ae2d444c97, type: 3}
-    m_FontSize: 29
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: 
---- !u!114 &8792380685304547656
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2816310357312095204}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 29
-  letterWidth: 0.5
-  keepSize: 0
---- !u!114 &7699035152792709392
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2816310357312095204}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.65250003, y: -0.65250003}
-  m_UseGraphicAlpha: 1
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 11817c45eb23c9703bba4189bde68e3f, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 39ba23dee0d55ec139164070e0ed9a0d, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4281555226
+  m_fontColor: {r: 0.1, g: 0.35, b: 0.2, a: 1}
+  m_fontSize: 29
+  m_fontSizeBase: 29
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 29
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!1 &2852122309715931385
 GameObject:
   m_ObjectHideFlags: 0
@@ -6925,8 +6789,6 @@ GameObject:
   - component: {fileID: 8334537146910346967}
   - component: {fileID: 8739211046350131085}
   - component: {fileID: 5772991914264256621}
-  - component: {fileID: 8267687655904964899}
-  - component: {fileID: 5401821044158751141}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -6970,61 +6832,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 2852122309715931385}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
-    m_FontSize: 22
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 0
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: 
---- !u!114 &8267687655904964899
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2852122309715931385}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 22
-  letterWidth: 0.47
-  keepSize: 0
---- !u!114 &5401821044158751141
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2852122309715931385}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.495, y: -0.495}
-  m_UseGraphicAlpha: 1
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8297f1726647dde92a23cfb173aba1a3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: ed1b1c8eec3af6e07a14520a0ff96950, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 22
+  m_fontSizeBase: 22
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 22
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!1 &2888355454664478611
 GameObject:
   m_ObjectHideFlags: 0
@@ -7216,8 +7059,6 @@ GameObject:
   - component: {fileID: 3542682905912517347}
   - component: {fileID: 2347306240797393552}
   - component: {fileID: 367577694280256269}
-  - component: {fileID: 2068162371779664508}
-  - component: {fileID: 8736411181748174183}
   - component: {fileID: 5044951740102626107}
   m_Layer: 0
   m_Name: Text
@@ -7262,61 +7103,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 2983323629357600643}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 7f2095864338a7bb8a4ed2ae2d444c97, type: 3}
-    m_FontSize: 8
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 8
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: yellow
---- !u!114 &2068162371779664508
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2983323629357600643}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 14
-  letterWidth: 0.5
-  keepSize: 0
---- !u!114 &8736411181748174183
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2983323629357600643}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.45, y: -0.45}
-  m_UseGraphicAlpha: 1
+  m_text: yellow
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 11817c45eb23c9703bba4189bde68e3f, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 39ba23dee0d55ec139164070e0ed9a0d, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 14
+  m_fontSizeBase: 14
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 14
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &5044951740102626107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7566,7 +7388,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -8043,9 +7865,6 @@ GameObject:
   - component: {fileID: 3367665610255866926}
   - component: {fileID: 5119371691293797529}
   - component: {fileID: 3486346194000572330}
-  - component: {fileID: 4875961507365289184}
-  - component: {fileID: 1101461366123667002}
-  - component: {fileID: 4722343087303642537}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -8089,76 +7908,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 3186816949662540985}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.45, g: 0.12, b: 0.1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: c6b8aad745570d5fc9f2e294ef871d78, type: 3}
-    m_FontSize: 28
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: Impressionism
---- !u!114 &4875961507365289184
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3186816949662540985}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 61
-  letterWidth: 0.84
-  keepSize: 0
---- !u!114 &1101461366123667002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3186816949662540985}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.63, y: -0.63}
-  m_UseGraphicAlpha: 1
---- !u!114 &4722343087303642537
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3186816949662540985}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.85, g: 0.68, b: 0.3, a: 0.55}
-  m_EffectDistance: {x: 0.42000002, y: 0.42000002}
-  m_UseGraphicAlpha: 1
+  m_text: Impressionism
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 2ea6c1c961bc852dfa27aa70cbeee929, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: bded431ceac430116bf10a2130075763, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279902067
+  m_fontColor: {r: 0.45, g: 0.12, b: 0.1, a: 1}
+  m_fontSize: 28
+  m_fontSizeBase: 28
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 28
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!1 &3190252478161551715
 GameObject:
   m_ObjectHideFlags: 0
@@ -8632,7 +8417,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -8761,8 +8546,6 @@ GameObject:
   - component: {fileID: 7355568758097530869}
   - component: {fileID: 51703523238414725}
   - component: {fileID: 6865283429855767581}
-  - component: {fileID: 7775343554480087580}
-  - component: {fileID: 528509730526817663}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -8806,61 +8589,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 3520260680370509250}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
-    m_FontSize: 23
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: The Thinker is in three pieces! Rebuild it on the pedestal, from the bottom to the top.
---- !u!114 &7775343554480087580
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3520260680370509250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 23
-  letterWidth: 0.47
-  keepSize: 0
---- !u!114 &528509730526817663
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3520260680370509250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.5175, y: -0.5175}
-  m_UseGraphicAlpha: 1
+  m_text: The Thinker is in three pieces! Rebuild it on the pedestal, from the bottom to the top.
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8297f1726647dde92a23cfb173aba1a3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: ed1b1c8eec3af6e07a14520a0ff96950, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 23
+  m_fontSizeBase: 23
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 23
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!1 &3524985382716624219
 GameObject:
   m_ObjectHideFlags: 0
@@ -9142,8 +8906,6 @@ GameObject:
   - component: {fileID: 2872467428023905869}
   - component: {fileID: 1118439596742389322}
   - component: {fileID: 9039383878542807707}
-  - component: {fileID: 628766185928507680}
-  - component: {fileID: 2894602730989602124}
   - component: {fileID: 7784710467343973269}
   m_Layer: 0
   m_Name: Text
@@ -9188,61 +8950,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 3671326968667840191}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 7f2095864338a7bb8a4ed2ae2d444c97, type: 3}
-    m_FontSize: 13
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: green
---- !u!114 &628766185928507680
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3671326968667840191}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 20
-  letterWidth: 0.5
-  keepSize: 0
---- !u!114 &2894602730989602124
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3671326968667840191}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.45, y: -0.45}
-  m_UseGraphicAlpha: 1
+  m_text: green
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 11817c45eb23c9703bba4189bde68e3f, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 39ba23dee0d55ec139164070e0ed9a0d, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 20
+  m_fontSizeBase: 20
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 20
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &7784710467343973269
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9854,7 +9597,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -9939,7 +9682,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -9978,8 +9721,6 @@ GameObject:
   - component: {fileID: 6403122198146586877}
   - component: {fileID: 3421500435628653097}
   - component: {fileID: 808352521249295422}
-  - component: {fileID: 2393440333858910064}
-  - component: {fileID: 5692590667921943087}
   - component: {fileID: 4823657955897470449}
   m_Layer: 0
   m_Name: Text
@@ -10024,63 +9765,44 @@ MonoBehaviour:
   m_GameObject: {fileID: 3799448972738214456}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
-    m_FontSize: 9
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 9
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: 'Dance at Le Moulin de la Galette
+  m_text: 'Dance at Le Moulin de la Galette
 
     Pierre-Auguste Renoir, 1876'
---- !u!114 &2393440333858910064
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3799448972738214456}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 22
-  letterWidth: 0.47
-  keepSize: 0
---- !u!114 &5692590667921943087
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3799448972738214456}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.45, y: -0.45}
-  m_UseGraphicAlpha: 1
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8297f1726647dde92a23cfb173aba1a3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: ed1b1c8eec3af6e07a14520a0ff96950, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 22
+  m_fontSizeBase: 22
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 22
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &4823657955897470449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11303,9 +11025,6 @@ GameObject:
   - component: {fileID: 4566166647336095365}
   - component: {fileID: 6446426150176458295}
   - component: {fileID: 2152492856415786369}
-  - component: {fileID: 6040648496238799550}
-  - component: {fileID: 1437217237588515860}
-  - component: {fileID: 694839607345598753}
   - component: {fileID: 6169249159979159236}
   m_Layer: 0
   m_Name: Text
@@ -11350,76 +11069,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 4250443751901823558}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.85, g: 0.68, b: 0.3, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: c6b8aad745570d5fc9f2e294ef871d78, type: 3}
-    m_FontSize: 16
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: Modern Art
---- !u!114 &6040648496238799550
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4250443751901823558}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 58
-  letterWidth: 0.84
-  keepSize: 0
---- !u!114 &1437217237588515860
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4250443751901823558}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.8}
-  m_EffectDistance: {x: 1, y: -1}
-  m_UseGraphicAlpha: 1
---- !u!114 &694839607345598753
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4250443751901823558}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
-  m_EffectColor: {r: 0.3, g: 0.18, b: 0.04, a: 0.9}
-  m_EffectDistance: {x: 0.3, y: 0.3}
-  m_UseGraphicAlpha: 1
+  m_text: Modern Art
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 2ea6c1c961bc852dfa27aa70cbeee929, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 4a782245f4340585b85c913355d0a7ee, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4283215321
+  m_fontColor: {r: 0.85, g: 0.68, b: 0.3, a: 1}
+  m_fontSize: 58
+  m_fontSizeBase: 58
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 58
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &6169249159979159236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12475,7 +12160,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -12869,7 +12554,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -13336,7 +13021,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -14718,7 +14403,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -15054,7 +14739,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -15093,8 +14778,6 @@ GameObject:
   - component: {fileID: 6130985036027216466}
   - component: {fileID: 7309097495856001640}
   - component: {fileID: 382622642828425837}
-  - component: {fileID: 2898041309151734955}
-  - component: {fileID: 2855101407551164758}
   - component: {fileID: 1909117250118019299}
   m_Layer: 0
   m_Name: Text
@@ -15139,63 +14822,44 @@ MonoBehaviour:
   m_GameObject: {fileID: 5846767639640783358}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
-    m_FontSize: 9
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 9
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: 'Impression, Sunrise
+  m_text: 'Impression, Sunrise
 
     Claude Monet, 1872'
---- !u!114 &2898041309151734955
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5846767639640783358}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 22
-  letterWidth: 0.47
-  keepSize: 0
---- !u!114 &2855101407551164758
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5846767639640783358}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.45, y: -0.45}
-  m_UseGraphicAlpha: 1
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8297f1726647dde92a23cfb173aba1a3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: ed1b1c8eec3af6e07a14520a0ff96950, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 22
+  m_fontSizeBase: 22
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 22
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &1909117250118019299
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15355,7 +15019,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -15807,7 +15471,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -16026,8 +15690,6 @@ GameObject:
   - component: {fileID: 5576569850151801667}
   - component: {fileID: 5622236185443846720}
   - component: {fileID: 445498199575939149}
-  - component: {fileID: 8225074766374758821}
-  - component: {fileID: 559767721632440275}
   - component: {fileID: 5853435278488210128}
   m_Layer: 0
   m_Name: Text
@@ -16072,61 +15734,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 6093836176774973394}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 7f2095864338a7bb8a4ed2ae2d444c97, type: 3}
-    m_FontSize: 8
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 8
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: water
---- !u!114 &8225074766374758821
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6093836176774973394}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 14
-  letterWidth: 0.5
-  keepSize: 0
---- !u!114 &559767721632440275
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6093836176774973394}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.45, y: -0.45}
-  m_UseGraphicAlpha: 1
+  m_text: water
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 11817c45eb23c9703bba4189bde68e3f, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 39ba23dee0d55ec139164070e0ed9a0d, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 14
+  m_fontSizeBase: 14
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 14
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &5853435278488210128
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16905,7 +16548,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -20247,7 +19890,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -20512,7 +20155,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -20709,7 +20352,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -20748,8 +20391,6 @@ GameObject:
   - component: {fileID: 8970291692600023862}
   - component: {fileID: 7908646066269541539}
   - component: {fileID: 1236501906986979478}
-  - component: {fileID: 474293937607653359}
-  - component: {fileID: 1168797735658789928}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -20793,61 +20434,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 8048482179688583480}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
-    m_FontSize: 22
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 0
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: 
---- !u!114 &474293937607653359
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8048482179688583480}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 22
-  letterWidth: 0.47
-  keepSize: 0
---- !u!114 &1168797735658789928
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8048482179688583480}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.495, y: -0.495}
-  m_UseGraphicAlpha: 1
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8297f1726647dde92a23cfb173aba1a3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: ed1b1c8eec3af6e07a14520a0ff96950, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 22
+  m_fontSizeBase: 22
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 22
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!1 &8062436328332462637
 GameObject:
   m_ObjectHideFlags: 0
@@ -21291,8 +20913,6 @@ GameObject:
   - component: {fileID: 8018569469550368227}
   - component: {fileID: 606481156071326300}
   - component: {fileID: 4359367630276847394}
-  - component: {fileID: 1941105552635059031}
-  - component: {fileID: 8667318299151674830}
   - component: {fileID: 523384866599347534}
   m_Layer: 0
   m_Name: Text
@@ -21337,61 +20957,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 8374294746857543941}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 7f2095864338a7bb8a4ed2ae2d444c97, type: 3}
-    m_FontSize: 13
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: violet
---- !u!114 &1941105552635059031
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8374294746857543941}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 20
-  letterWidth: 0.5
-  keepSize: 0
---- !u!114 &8667318299151674830
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8374294746857543941}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.45, y: -0.45}
-  m_UseGraphicAlpha: 1
+  m_text: violet
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 11817c45eb23c9703bba4189bde68e3f, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 39ba23dee0d55ec139164070e0ed9a0d, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 20
+  m_fontSizeBase: 20
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 20
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &523384866599347534
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21505,8 +21106,6 @@ GameObject:
   - component: {fileID: 123894678658196910}
   - component: {fileID: 3755786295868046127}
   - component: {fileID: 8199393339960133006}
-  - component: {fileID: 2848528593488409012}
-  - component: {fileID: 4811561210254151630}
   - component: {fileID: 3102197563095269453}
   m_Layer: 0
   m_Name: Text
@@ -21551,61 +21150,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 8453530131237167842}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 7f2095864338a7bb8a4ed2ae2d444c97, type: 3}
-    m_FontSize: 13
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: orange
---- !u!114 &2848528593488409012
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8453530131237167842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 20
-  letterWidth: 0.5
-  keepSize: 0
---- !u!114 &4811561210254151630
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8453530131237167842}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.45, y: -0.45}
-  m_UseGraphicAlpha: 1
+  m_text: orange
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 11817c45eb23c9703bba4189bde68e3f, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 39ba23dee0d55ec139164070e0ed9a0d, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 20
+  m_fontSizeBase: 20
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 20
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &3102197563095269453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21629,8 +21209,6 @@ GameObject:
   - component: {fileID: 7677308213036819350}
   - component: {fileID: 3226483604932849852}
   - component: {fileID: 5270947467150300010}
-  - component: {fileID: 7731769918499319555}
-  - component: {fileID: 5565317863633586066}
   - component: {fileID: 2758830754085623059}
   m_Layer: 0
   m_Name: Text
@@ -21675,63 +21253,44 @@ MonoBehaviour:
   m_GameObject: {fileID: 8548929824822918925}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
-    m_FontSize: 9
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 9
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: 'The Thinker
+  m_text: 'The Thinker
 
     Auguste Rodin, 1904'
---- !u!114 &7731769918499319555
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8548929824822918925}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 18
-  letterWidth: 0.47
-  keepSize: 0
---- !u!114 &5565317863633586066
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8548929824822918925}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.45, y: -0.45}
-  m_UseGraphicAlpha: 1
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8297f1726647dde92a23cfb173aba1a3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: ed1b1c8eec3af6e07a14520a0ff96950, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 18
+  m_fontSizeBase: 18
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 18
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!114 &2758830754085623059
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22670,8 +22229,6 @@ GameObject:
   - component: {fileID: 1931167234774968936}
   - component: {fileID: 3919077162103188532}
   - component: {fileID: 5990462226593510478}
-  - component: {fileID: 3175252962667866629}
-  - component: {fileID: 5736461615788535499}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -22715,61 +22272,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 9039208366347567897}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: aed923754bcd51d758e50f3d8b7074ba, type: 3}
-    m_FontSize: 23
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.1
-  m_Text: Three patches are white. Dip the brush in TWO pots to mix a colour, then paint the patch with that name. Water cleans the brush.
---- !u!114 &3175252962667866629
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9039208366347567897}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 847005eea869f8cf8af211d34ae388c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EduGallery::EduGallery.FittedText
-  maxSize: 23
-  letterWidth: 0.47
-  keepSize: 0
---- !u!114 &5736461615788535499
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9039208366347567897}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
-  m_EffectColor: {r: 1, g: 0.97, b: 0.88, a: 0.4}
-  m_EffectDistance: {x: 0.5175, y: -0.5175}
-  m_UseGraphicAlpha: 1
+  m_text: Three patches are white. Dip the brush in TWO pots to mix a colour, then paint the patch with that name. Water cleans the brush.
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8297f1726647dde92a23cfb173aba1a3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: ed1b1c8eec3af6e07a14520a0ff96950, type: 2}
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4279047977
+  m_fontColor: {r: 0.16, g: 0.09, b: 0.05, a: 1}
+  m_fontSize: 23
+  m_fontSizeBase: 23
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 5
+  m_fontSizeMax: 23
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_paragraphSpacing: 0
+  m_TextWrappingMode: 1
+  m_overflowMode: 0
+  m_isRichText: 1
 --- !u!1 &9054262102064285826
 GameObject:
   m_ObjectHideFlags: 0
@@ -22861,7 +22399,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0
@@ -22948,7 +22486,7 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
   m_UseReflectionProbes: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0

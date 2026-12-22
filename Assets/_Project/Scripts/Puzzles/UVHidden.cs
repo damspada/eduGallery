@@ -1,12 +1,12 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
     /// <summary>A text that is invisible until the UV flashlight points at it.</summary>
     public class UVHidden : MonoBehaviour
     {
-        public Text label;
+        public TMP_Text label;
         public UVFlashlight flashlight;
         [SerializeField] private float revealAngle = 14f;
         [SerializeField] private float revealDistance = 5f;

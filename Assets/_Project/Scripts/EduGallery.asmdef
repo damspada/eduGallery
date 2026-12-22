@@ -3,6 +3,7 @@
     "rootNamespace": "EduGallery",
     "references": [
         "Unity.InputSystem",
+        "Unity.TextMeshPro",
         "Unity.XR.Interaction.Toolkit",
         "UnityEngine.UI"
     ],

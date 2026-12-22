@@ -1,5 +1,5 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
@@ -14,7 +14,7 @@ namespace EduGallery
         [TextArea(2, 4)] public string sentence;
         public string correctWord;
         public SnapSocket socket;
-        public Text sentenceLabel;
+        public TMP_Text sentenceLabel;
         [SerializeField] private float ejectDelay = 0.8f;
 
         private const string Blank = "____";

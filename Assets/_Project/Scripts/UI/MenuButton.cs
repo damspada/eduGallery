@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -16,7 +17,7 @@ namespace EduGallery
         public static MenuButton DesktopHovered { get; set; }
 
         public Image background;
-        public Text label;
+        public TMP_Text label;
         public MenuStyle style;
         public Action Pressed;
         [Tooltip("Asks \"Sure?\" before doing it.")]

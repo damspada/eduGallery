@@ -1,5 +1,5 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
@@ -10,9 +10,9 @@ namespace EduGallery
     public class RoomBoard : MonoBehaviour
     {
         public RoomManager room;
-        public Text titleLabel;
-        public Text bodyLabel;
-        public Text statsLabel;
+        public TMP_Text titleLabel;
+        public TMP_Text bodyLabel;
+        public TMP_Text statsLabel;
 
         // What the board shows now: the text is built again only when one of these changes.
         private int shownSolved = -1, shownScore = -1, shownSecond = -1;

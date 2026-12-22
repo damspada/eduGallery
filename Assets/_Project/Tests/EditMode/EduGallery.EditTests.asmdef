@@ -4,6 +4,7 @@
     "references": [
         "EduGallery",
         "EduGallery.Tests",
+        "Unity.TextMeshPro",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

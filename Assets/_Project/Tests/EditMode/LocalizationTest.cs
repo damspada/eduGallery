@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 
@@ -34,6 +35,21 @@ namespace EduGallery.Tests
                 foreach (string pattern in new[] { @"\{\d\}", "<b>", "</b>", "\n", "____" })
                     Assert.AreEqual(Regex.Matches(entry.en, pattern).Count, Regex.Matches(entry.fr, pattern).Count,
                         $"\"{pattern}\" differs in \"{entry.en}\"");
+            }
+        }
+
+        /// <summary>The fonts hold a fixed set of letters: a letter outside it would be shown as an empty box.</summary>
+        [Test]
+        public void EveryLetter_IsInTheFonts()
+        {
+            string letters = new string(Entries().SelectMany(e => e.en + e.fr).Distinct().Where(c => c != '\n').ToArray());
+            var fonts = AssetDatabase.FindAssets("t:TMP_FontAsset", new[] { "Assets/_Project/Art/Fonts" })
+                .Select(guid => AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(AssetDatabase.GUIDToAssetPath(guid))).ToList();
+            Assert.IsNotEmpty(fonts);
+            foreach (TMP_FontAsset font in fonts)
+            {
+                string missing = new string(letters.Where(c => !font.HasCharacter(c)).ToArray());
+                Assert.IsEmpty(missing, $"{font.name} does not have: {missing}");
             }
         }
 

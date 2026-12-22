@@ -1,5 +1,5 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
@@ -7,15 +7,15 @@ namespace EduGallery
     /// A fixed text of the scene (a title, a sign, a label) shown in the language of the player.
     /// Texts written by the code (scores, hints, plaques) are translated by the code itself.
     /// </summary>
-    [RequireComponent(typeof(Text))]
+    [RequireComponent(typeof(TMP_Text))]
     public class LocalizedText : MonoBehaviour
     {
-        private Text label;
+        private TMP_Text label;
         private string english;
 
         private void Awake()
         {
-            label = GetComponent<Text>();
+            label = GetComponent<TMP_Text>();
             english = label.text;
         }
 

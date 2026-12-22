@@ -1,5 +1,5 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
@@ -9,13 +9,13 @@ namespace EduGallery
     /// </summary>
     public class ControlsBoard : MonoBehaviour
     {
-        public Text label;
+        public TMP_Text label;
         [TextArea(4, 10)] public string vrText;
         [TextArea(4, 10)] public string desktopText;
 
         private void Start()
         {
-            if (label == null) label = GetComponent<Text>();
+            if (label == null) label = GetComponent<TMP_Text>();
             Show();
         }
 

@@ -1,5 +1,5 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
@@ -9,7 +9,7 @@ namespace EduGallery
         public ArtworkData artwork;
         [Tooltip("The panel with the description. Hidden until the artwork is selected.")]
         public GameObject infoPanel;
-        public Text infoLabel;
+        public TMP_Text infoLabel;
 
         public string Prompt => infoPanel.activeSelf
             ? Localization.T("Close")

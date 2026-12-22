@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 namespace EduGallery
@@ -10,9 +11,9 @@ namespace EduGallery
     public class MenuStyle : ScriptableObject
     {
         [Header("Fonts")]
-        public Font headingFont;
-        public Font bodyFont;
-        public Font buttonFont;
+        public TMP_FontAsset headingFont;
+        public TMP_FontAsset bodyFont;
+        public TMP_FontAsset buttonFont;
 
         [Header("Panel")]
         public Texture panelTexture;
@@ -33,7 +34,7 @@ namespace EduGallery
         {
             MenuStyle style = Resources.Load<MenuStyle>("UI/MenuStyle");
             if (style == null) style = CreateInstance<MenuStyle>();
-            Font fallback = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            TMP_FontAsset fallback = TMP_Settings.defaultFontAsset;
             if (style.headingFont == null) style.headingFont = fallback;
             if (style.bodyFont == null) style.bodyFont = fallback;
             if (style.buttonFont == null) style.buttonFont = fallback;

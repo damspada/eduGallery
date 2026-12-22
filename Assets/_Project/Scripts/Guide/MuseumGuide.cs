@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
@@ -32,7 +32,7 @@ namespace EduGallery
         public Transform body;
         public Light glow;
         public GameObject subtitlePanel;
-        public Text subtitle;
+        public TMP_Text subtitle;
         public AudioSource voice;
         [Tooltip("Where the guide sleeps before the game starts.")]
         public Transform restPoint;

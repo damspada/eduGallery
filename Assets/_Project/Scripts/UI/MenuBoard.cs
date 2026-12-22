@@ -1,12 +1,12 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
     /// <summary>The start menu, shown on a board in the lobby.</summary>
     public class MenuBoard : MonoBehaviour
     {
-        public Text infoLabel;
+        public TMP_Text infoLabel;
         public Clickable startButton;
         public Clickable continueButton;
         public Clickable quitButton;

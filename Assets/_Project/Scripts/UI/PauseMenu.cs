@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -37,7 +38,7 @@ namespace EduGallery
         private CanvasGroup group;
         private Transform panel;
         private GameObject mainPage, optionsPage;
-        private Text info, footer;
+        private TMP_Text info, footer;
         private MenuButton restartRoomButton, restartGameButton, recoverButton, mainMenuButton;
         private readonly List<MenuButton> buttons = new List<MenuButton>();
         private readonly List<Behaviour> frozen = new List<Behaviour>();
@@ -46,7 +47,7 @@ namespace EduGallery
         private GameObject turnRow, moveRow, vignetteRow, heightRow;
         private MenuButton vignetteButton, heightButton, languageButton;
         // Fixed labels (title, names of the options) with their English text, written again when the language changes.
-        private readonly List<(Text label, string english)> fixedLabels = new List<(Text, string)>();
+        private readonly List<(TMP_Text label, string english)> fixedLabels = new List<(TMP_Text, string)>();
         private string footerEnglish = "";
         private MenuButton backButton;
 
@@ -97,7 +98,7 @@ namespace EduGallery
             heightRow.SetActive(vr);
             // Below the last row: the VR rows are only there in VR.
             ((RectTransform)backButton.transform).anchoredPosition = new Vector2(0f, vr ? -440f : -125f);
-            footerEnglish = vr ? "Press the menu button  ≡  on the left controller to go back to the game"
+            footerEnglish = vr ? "Press the menu button on the left controller to go back to the game"
                                : "Press Esc to go back to the game";
             TranslateLabels();
         }
@@ -326,7 +327,7 @@ namespace EduGallery
 
         private void TranslateLabels()
         {
-            foreach ((Text label, string english) in fixedLabels) label.text = Localization.T(english);
+            foreach ((TMP_Text label, string english) in fixedLabels) label.text = Localization.T(english);
             footer.text = Localization.T(footerEnglish);
         }
 
@@ -368,7 +369,7 @@ namespace EduGallery
             var canvas = canvasObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.WorldSpace;
             canvas.sortingOrder = 100;
-            canvasObject.AddComponent<CanvasScaler>().dynamicPixelsPerUnit = 3f;
+            canvas.additionalShaderChannels = AdditionalCanvasShaderChannels.TexCoord1;   // for TextMesh Pro
             group = canvasObject.AddComponent<CanvasGroup>();
             var rect = (RectTransform)panel;
             rect.sizeDelta = new Vector2(PanelWidth, PanelHeight);
@@ -475,7 +476,7 @@ namespace EduGallery
             row.SetParent(page, false);
             ((RectTransform)row).anchoredPosition = new Vector2(0f, y);
             Fixed(Label(title + "Label", row, new Vector2(-200f, 0f), new Vector2(300f, 70f), title, style.bodyFont, 38,
-                style.textColor, TextAnchor.MiddleLeft));
+                style.textColor, TextAlignmentOptions.Left));
             return row;
         }
 
@@ -520,7 +521,7 @@ namespace EduGallery
             Image background = Box("Background", frame.transform, Vector2.zero, new Vector2(ButtonWidth, ButtonHeight),
                 style.buttonColor);
             background.rectTransform.anchorMin = background.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-            Text label = Label("Label", root.transform, Vector2.zero, new Vector2(ButtonWidth - 20f, ButtonHeight),
+            TMP_Text label = Label("Label", root.transform, Vector2.zero, new Vector2(ButtonWidth - 20f, ButtonHeight),
                 text, style.buttonFont, 36, style.buttonTextColor);
 
             // The collider makes the button found by the desktop pointer and by the VR controllers.
@@ -566,16 +567,16 @@ namespace EduGallery
             return image;
         }
 
-        private Text Fixed(Text label)
+        private TMP_Text Fixed(TMP_Text label)
         {
             fixedLabels.Add((label, label.text));
             return label;
         }
 
-        private static Text Label(string labelName, Transform parent, Vector2 position, Vector2 size, string text,
-            Font font, int fontSize, Color color, TextAnchor anchor = TextAnchor.MiddleCenter)
+        private static TMP_Text Label(string labelName, Transform parent, Vector2 position, Vector2 size, string text,
+            TMP_FontAsset font, int fontSize, Color color, TextAlignmentOptions anchor = TextAlignmentOptions.Center)
         {
-            var label = new GameObject(labelName, typeof(RectTransform)).AddComponent<Text>();
+            var label = new GameObject(labelName, typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
             label.transform.SetParent(parent, false);
             label.rectTransform.sizeDelta = size;
             label.rectTransform.anchoredPosition = position;
@@ -584,8 +585,8 @@ namespace EduGallery
             label.color = color;
             label.alignment = anchor;
             label.text = text;
-            label.horizontalOverflow = HorizontalWrapMode.Overflow;
-            label.verticalOverflow = VerticalWrapMode.Overflow;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.overflowMode = TextOverflowModes.Overflow;
             label.raycastTarget = false;
             return label;
         }

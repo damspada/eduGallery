@@ -1,5 +1,5 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
@@ -29,7 +29,7 @@ namespace EduGallery
 
         [Header("Scene references")]
         [Tooltip("Text near the puzzle that shows instructions, hint and result.")]
-        public Text statusLabel;
+        public TMP_Text statusLabel;
         [Tooltip("Tutorial puzzles do not change the score.")]
         public bool countsForScore = true;
 

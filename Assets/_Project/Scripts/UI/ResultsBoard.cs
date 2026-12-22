@@ -1,15 +1,15 @@
 using System.Collections.Generic;
 using System.Text;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace EduGallery
 {
     /// <summary>The final screen: score, time, medals, records, how each puzzle went and one piece of advice.</summary>
     public class ResultsBoard : MonoBehaviour
     {
-        public Text summaryLabel;
-        public Text detailsLabel;
+        public TMP_Text summaryLabel;
+        public TMP_Text detailsLabel;
         public Clickable playAgainButton;
         public Clickable quitButton;
         [Tooltip("The boards and buttons of the results: hidden until the game is finished.")]
