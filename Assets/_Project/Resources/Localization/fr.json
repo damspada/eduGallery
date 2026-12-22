@@ -281,8 +281,8 @@
 "fr": "<b>COMMENT JOUER</b>\n\nZ Q S D ou flèches : marcher      Souris : regarder\nClic gauche : prendre, appuyer, lire une plaque\nObjet en main : vise sa place et clique\nR + souris : tourner l'objet en main\nÉchap : pause, options, recommencer"
 },
 {
-"en": "<b>HOW TO PLAY</b>\n\nGrip (side button): take, and let go\nTrigger (index finger): press, read a plaque\nStick forward: aim at the floor, let go to move\nRight stick left or right: turn\nMenu button (left controller): pause, options",
-"fr": "<b>COMMENT JOUER</b>\n\nGâchette latérale (grip) : prendre et lâcher\nGâchette (index) : appuyer, lire une plaque\nJoystick vers l'avant : viser le sol, lâcher pour bouger\nJoystick droit à gauche ou à droite : tourner\nBouton menu (manette gauche) : pause, options"
+"en": "<b>HOW TO PLAY</b>\n\nGrip (side button): take, and let go\nTrigger (index finger): press, read a plaque\nStick forward: aim at the floor, let go to move\nRight stick left or right: turn\nMenu button (left controller): pause, options\n<b>No controllers?</b> Pinch: take, press. Palm up, thumb and index open, then pinch: move",
+"fr": "<b>COMMENT JOUER</b>\n\nGâchette latérale (grip) : prendre et lâcher\nGâchette (index) : appuyer, lire une plaque\nJoystick vers l'avant : viser le sol, lâcher pour bouger\nJoystick droit à gauche ou à droite : tourner\nBouton menu (manette gauche) : pause, options\n<b>Sans manettes ?</b> Pince les doigts : prendre, appuyer. Paume en haut, pouce et index ouverts, puis pince : se déplacer"
 },
 {
 "en": "Marcus\nRoman portrait bust",

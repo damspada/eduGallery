@@ -37632,7 +37632,10 @@ MonoBehaviour:
 
     Right stick left or right: turn
 
-    Menu button (left controller): pause, options'
+    Menu button (left controller): pause, options
+
+    <b>No controllers?</b> Pinch: take, press. Palm up, thumb and index open, then
+    pinch: move'
   desktopText: '<b>HOW TO PLAY</b>
 
 

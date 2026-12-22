@@ -128,11 +128,7 @@ namespace EduGallery
 
         private void Update()
         {
-            if (toggleAction.WasPressedThisFrame())
-            {
-                if (open) Close();
-                else Open();
-            }
+            if (toggleAction.WasPressedThisFrame()) Toggle();
             if (!open) return;
 
             // VR: the trigger presses the button the controller points at (the grip works too).
@@ -145,6 +141,12 @@ namespace EduGallery
             panel.localScale = Vector3.one * (0.92f + 0.08f * eased);
             FollowTheHead();
             info.text = Time.unscaledTime < messageUntil ? message : Status();
+        }
+
+        public void Toggle()
+        {
+            if (open) Close();
+            else Open();
         }
 
         public void Open()

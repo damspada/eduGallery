@@ -19,18 +19,20 @@ Open `Assets/_Project/Scenes/Museum.unity` and press Play. The `PlatformSwitcher
 
 ## Controls
 
-| Action | Quest controllers | Desktop |
-|---|---|---|
-| Move | Push a stick forward, aim at the floor, let go (teleport). Walking is an option. | W A S D or arrows |
-| Turn / look | Right stick left or right | Mouse |
-| Take and let go | Grip (side button) | Left click |
-| Press a button, read a plaque | Trigger (or grip) | Left click |
-| Turn the object you hold | Turn your hand | R + mouse |
-| Pause menu: restart, options, bring back lost objects | Menu button on the left controller | Esc |
+| Action | Quest controllers | Quest hands | Desktop |
+|---|---|---|---|
+| Move | Push a stick forward, aim at the floor, let go (teleport). Walking is an option. | Palm up, thumb and index open, then pinch | W A S D or arrows |
+| Turn / look | Right stick left or right | Turn your body | Mouse |
+| Take and let go | Grip (side button) | Pinch, and open the fingers | Left click |
+| Press a button, read a plaque | Trigger (or grip) | Point and pinch | Left click |
+| Turn the object you hold | Turn your hand | Turn your hand | R + mouse |
+| Pause menu: restart, options, bring back lost objects | Left palm towards you, pinch | Esc |
+
+The controllers are the main way to play. Put them down and the headset switches to the hands (hand tracking must be on in the headset settings).
 
 The lobby has a "How to play" board with the controls of the platform in use, and Marcus explains them at the start.
 
-Comfort options (pause menu → Options): teleport or walk, turning in steps or smooth, a comfort vignette while moving, a height boost for short players, volumes and subtitles.
+Comfort options (pause menu → Options): teleport or walk, turning in steps or smooth, a comfort vignette while moving, a height boost for short players, volumes, subtitles and the language (English or French).
 
 ## Game flow
 
@@ -70,8 +72,8 @@ The systems do not call each other: they raise and listen to events in `GameEven
 
 *Window → General → Test Runner*:
 
-- **EditMode**: rules without a scene (points, medals, colour mixing, save file, CSV).
-- **PlayMode**: plays the whole game from the menu to the results, the pause menu, restarting a room, continuing a saved game, lost objects coming back, every voice and sound file present.
+- **EditMode**: rules without a scene (points, medals, colour mixing, save file, CSV), the French texts and the letters of the fonts.
+- **PlayMode**: plays the whole game from the menu to the results, the pause menu, restarting a room, continuing a saved game, lost objects coming back, every voice and sound file present, and the VR rig (controllers and hands) without a headset.
 
 The tests save into a temporary folder, so they never change the real save file or the play-test data.
 
@@ -115,6 +117,5 @@ git config --global merge.unityyamlmerge.driver '"<Unity install>/Editor/Data/To
 
 ## Known limitations
 
-- Lighting is realtime (no baked lightmaps yet).
-- Hand tracking is not supported: the game needs the controllers.
-- The game is in English only.
+- Hand tracking and foveated rendering are set up but have not been tried on the headset yet.
+- After moving walls, lamps or furniture, bake the lights again: *Window → Rendering → Lighting → Generate Lighting* (about 5 minutes).

@@ -93,6 +93,15 @@ namespace EduGallery
             lastOffsetY = local.y;
         }
 
+        /// <summary>
+        /// Hand tracking: the menu gesture of the headset (left palm towards the face, pinch). The hand of the rig
+        /// calls it (MetaSystemGestureDetector); with the controllers the menu button does the same.
+        /// </summary>
+        public void ToggleMenu()
+        {
+            if (PauseMenu.Instance != null) PauseMenu.Instance.Toggle();
+        }
+
         public override void TeleportTo(Vector3 position, Quaternion rotation)
         {
             // Turn the rig so the player faces the wanted direction...

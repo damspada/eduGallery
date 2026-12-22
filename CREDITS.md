@@ -26,7 +26,7 @@ Add a line for every external asset you import (images, models, audio, fonts). P
 | Friedrich, *Wanderer above the Sea of Fog* (`Art/Artworks/Wanderer.jpg`) | Wikimedia Commons (File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg) | Public domain |
 | Monet, *Water Lilies* (`Art/Artworks/WaterLilies.jpg`) | Wikimedia Commons (File:Claude_Monet_-_Water_Lilies_-_1906,_Ryerson.jpg) | Public domain |
 | Fonts Lato, Crimson Text, Cinzel Decorative | Google Fonts | SIL Open Font License |
-| XR Interaction Toolkit Starter Assets and Interaction Simulator (`Assets/Samples`) | Unity Technologies | Unity Companion License |
+| XR Interaction Toolkit Starter Assets, Hands Interaction Demo and Interaction Simulator, XR Hands visualizer (`Assets/Samples`) | Unity Technologies | Unity Companion License |
 | Marcus's voice (`Resources/Voice`) | Generated with Kokoro TTS (hexgrad/Kokoro-82M), voices bm_george + bm_fable | Apache 2.0 |
 | Marcus's French voice (`Resources/Voice/fr`) | Generated with Piper TTS (GPL-3.0) and the voice fr_FR-tom-medium by Tjiho (forge.lutaines.eu/Tjiho/French-tts-model-piper) | AGPL-3.0 (voice model) |
 
